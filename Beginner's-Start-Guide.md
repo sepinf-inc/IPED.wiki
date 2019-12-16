@@ -84,6 +84,8 @@ All features of forensic are enabled, plus nudity detection, photoDNA (if you ar
 
 ### fastmode
 
+Fastest processing mode to be used at crime scenes to preview data. All features that need access to file content are disabled, like hash computation, signature analysis, indexing, carving, regex scanning, thumbnail generation. It basically does ls on file system tree. But files are still categorized based on extension, you can preview file content, browse file system tree, use the image gallery and apply filters based on any file metadata, like name, path, size or mac times.
+
 ### triage
 
 ### blind
