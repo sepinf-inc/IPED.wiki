@@ -1,3 +1,5 @@
+# Basic Configuration
+
 After you have built or downloaded the tool, it is recommended to set up its local configuration file "LocalConfig.txt". It basically contains environment information about your computer.
 
 It is recommended to change the "indexTemp" processing folder, "default" value uses the user's temporary directory. Put it on a volume different of your operating system volume, not monitored by antivirus, system indexing or restoring. Using a SSD disk is highly recommended, if you configure it on a SSD, enable "indexTempOnSSD".
