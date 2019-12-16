@@ -16,9 +16,9 @@ Put it on a volume different of your operating system volume, not monitored by a
 
 Optionally, you may want to configure _kffDb_, where the hash index database will be stored. It is a full path to kff.db file, that will be created when you import a [NIST NSRL hash database](https://www.nist.gov/itl/ssd/software-quality-group/national-software-reference-library-nsrl/nsrl-download/current-rds). To import NSRL hashes, after you have configured _kffDb_, downloaded and decompressed NSRL zip file, use the following command:
 
-`iped.exe -importkff NSRLFile.txt_parent`
+`iped.exe -importkff NSRLFile_parent`
 
-where _NSRLFile.txt_parent_ is the parent folder of NSRLFile.txt file.
+where _NSRLFile_parent_ is the parent folder of NSRLFile.txt file.
 
 # Starting a new case
 
