@@ -12,7 +12,7 @@ _default_ value uses the user's temporary directory. If you use \ (backslash), y
 
 Put it on a volume different of your operating system volume, not monitored by antivirus, system indexing or restoring. Using a SSD disk is highly recommended, if you configure it on a SSD, enable _indexTempOnSSD_ option.
 
-## NIST NSRL Import (optional)
+## NIST NSRL Importing (optional)
 
 Optionally, you may want to configure _kffDb_, where the hash index database will be stored. It is a full path to kff.db file, that will be created when you import a [NIST NSRL hash database](https://www.nist.gov/itl/ssd/software-quality-group/national-software-reference-library-nsrl/nsrl-download/current-rds). To import NSRL hashes, after you have configured _kffDb_, downloaded and decompressed NSRL zip file, use the following command:
 
@@ -72,11 +72,11 @@ If you does not specify a profile, the default one will be used. Bellow there is
 
 ### default
 
-Default features are enabled, like hash, signature analysis, container expansion, file indexing, thumbnail generation and regex scanning. Data carving is not enabled. File slacks and unallocated space are not processed. Although, file recovery based on file system tables is done.
+Default features are enabled, like hash computation, signature analysis, container expansion, file indexing, thumbnail generation and regex scanning. Data carving is not enabled. File slacks and unallocated space are not processed. Although, file recovery based on file system tables is done.
 
 ### forensic
 
-All features enabled in default profile plus data carving, file slack and unallocated space processing. NSRL hash database lookup is also enabled, you need to configure NSRL hash index database, refer to [NIST NSRL Import](https://github.com/lfcnassif/IPED/wiki/Beginner's-Start-Guide#nist-nsrl-import-optional)
+All features enabled in default profile, plus data carving, file slack and unallocated space processing. NSRL hash database lookup is also enabled, you need to configure NSRL hash index database, refer to [NIST NSRL Importing](https://github.com/lfcnassif/IPED/wiki/Beginner's-Start-Guide#nist-nsrl-import-optional)
 
 ### pedo
 
