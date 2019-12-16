@@ -1,3 +1,5 @@
+If you are on a Linux system, please first refer to the Linux section. After that, use `java -jar iped.jar` instead of `iped.exe` for all commands bellow.
+
 # Basic Configuration (optional)
 
 After you have built or downloaded the tool, it is recommended to set up its local configuration file _LocalConfig.txt_. It basically contains environment information about your computer.
@@ -14,7 +16,7 @@ Optionally, you may want to configure _kffDb_, where the hash index database wil
 
 `iped.exe -importkff NSRLFile.txt_parent`
 
-where _NSRLFile.txt_parent_ is the parent folder of NSRLFile.txt file. On Linux systems, use `java -jar iped.jar` instead of `iped.exe`.
+where _NSRLFile.txt_parent_ is the parent folder of NSRLFile.txt file.
 
 # Starting a new case
 
@@ -50,7 +52,7 @@ The tool comes with some pre built-in profiles. You can specify a processing pro
 
 If you does not specify a profile, the default one will be used. Bellow there is a summary of the built-in profiles.
 
-## default
+### default
 
 ## forensic
 
