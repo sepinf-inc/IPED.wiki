@@ -8,7 +8,7 @@ It is recommended, but not mandatory, to change the temporary processing folder:
 
 _default_ value uses the user's temporary directory. Put it on a volume different of your operating system volume, not monitored by antivirus, system indexing or restoring. Using a SSD disk is highly recommended, if you configure it on a SSD, enable _indexTempOnSSD_ option.
 
-# NIST NSRL Import (optional)
+## NIST NSRL Import (optional)
 
 Optionally, you may want to configure _kffDb_, where the hash index database will be stored. It is a full path to kff.db file, that will be created when you import a NIST NSRL hash database (https://www.nist.gov/itl/ssd/software-quality-group/national-software-reference-library-nsrl). To import NSRL hashes, after you have configured _kffDb_, downloaded and decompressed NSRL zip file, use the following command:
 
