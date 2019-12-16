@@ -4,9 +4,9 @@ The database is built by one or more of txt files stored inside a directory. Eac
 
 MD5 *MD5_first_64K *Edonkey *SHA1 *MD5_first_512 *FileSize *FileName *MD5_first_1MB *SHA256
 
-MD5_first_64K is the md5 of the first 64KB of the file
-MD5_first_512 is the md5 of the first 512 bytes of the file
-MD5_first_1MB is the md5 of the first 1MB of the file
+* MD5_first_64K is the md5 of the first 64KB of the file
+* MD5_first_512 is the md5 of the first 512 bytes of the file
+* MD5_first_1MB is the md5 of the first 1MB of the file
 
 Those partial hashes are used by LED software for fast hash lookup in crime scenes, without the need to compute full file hashes.
 
