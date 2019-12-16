@@ -20,24 +20,44 @@ where _NSRLFile.txt_parent_ is the parent folder of NSRLFile.txt file. On Linux 
 
 To start a new case with the default processing options, simply run:
 
-`iped.exe -d image.dd -o output_folder`
+`iped.exe -d image.dd -o output`
 
-where _image.dd_ is the full path to the forensic image you want to process and _output_folder_ is the folder where the case will be created. It must not exists or must be an empty folder.
+where _image.dd_ is the full path to the forensic image you want to process and _output_ is the folder where the case will be created. It must not exists or must be an empty folder.
 
-After the case is processed, you can open the _IPEDSearchApp.exe_ program located inside the _output_folder_ to start the case analysis.
+After the case is processed, you can open the _IPEDSearchApp.exe_ program located inside the _output_ folder to start the case analysis.
 
-# Additional commands
+## Additional commands
 
 If you want to use an alias for the image name:
 
-`iped.exe -d image.dd -dname alias -o output_folder`
+`iped.exe -d image.dd -dname alias -o output`
 
 If you want to add more than one image at the same time:
 
-`iped.exe -d image1.dd -d image2.dd -o output_folder`
+`iped.exe -d image1.dd -d image2.dd -o output`
 
 If you want to add an image to an existing case:
 
-`iped.exe -d image1.dd -o output_folder --append`
+`iped.exe -d image1.dd -o output --append`
 
-where _output_folder_ is the path to the existing case.
+where _output_ is the folder path to the existing case.
+
+# Processing profiles
+
+The tool comes with some pre built-in profiles. You can specify a processing profile by:
+
+`iped.exe -d image.dd -o output -profile profile`
+
+If you does not specify a profile, the default one will be used. Bellow there is a summary of the built-in profiles.
+
+## default
+
+## forensic
+
+## pedo
+
+## fastmode
+
+## triage
+
+## blind
