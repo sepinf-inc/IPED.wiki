@@ -1,4 +1,4 @@
-If you are on a Linux system, please first refer to the Linux section. After that, use `java -jar iped.jar` instead of `iped.exe` for all commands bellow.
+If you are on a Linux system, please first refer to the [Linux section](https://github.com/lfcnassif/IPED/wiki/Linux). After that, use `java -jar iped.jar` instead of `iped.exe` for all commands bellow.
 
 # Basic Configuration (optional)
 
