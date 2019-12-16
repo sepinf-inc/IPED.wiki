@@ -88,4 +88,8 @@ Fastest processing mode to be used at crime scenes to preview data. All features
 
 ### triage
 
+Like the fastmode, but index file content of some file formats (office, pdf, html, emails, txt...) in common user directories. So you can do some index searches in triage scenarios. Time to finish processing is very unpredictable, depends a lot on user data volume. This profile is considered experimental to be used in the field, still unstable when executed in computers with limited resources.
+
 ### blind
+
+Profile for automatic data extraction. It automatically generates a HTML report and a portable case with file categories configured in conf/Catego
