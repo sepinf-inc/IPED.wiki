@@ -76,9 +76,11 @@ Default features are enabled, like hash, signature analysis, container expansion
 
 ### forensic
 
-All features enabled in default profile plus data carving, file slack and unallocated space processing. NSRL hash database lookup is also enabled, you need to import and configure NSRL hash index database.
+All features enabled in default profile plus data carving, file slack and unallocated space processing. NSRL hash database lookup is also enabled, you need to configure NSRL hash index database, refer to [NIST NSRL Import](https://github.com/lfcnassif/IPED/wiki/Quick-Start-Guide#nist-nsrl-import-optional)
 
 ### pedo
+
+All features of forensic are enabled, plus nudity detection, photoDNA (if you are law enforcement, contact sepinf.inc@dpf.gov.br), child porn hash database lookup (refer to ...), child porn hash database based data carving and emule known.met carving. Data carving for videos is also better configured.
 
 ### fastmode
 
