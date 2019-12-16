@@ -28,6 +28,8 @@ To start a new case with the default processing options, simply run:
 
 where _image.dd_ is the full path to the forensic image you want to process and _output_ is the folder where the case will be created. It must not exists or must be an empty folder.
 
+Currently the following image formats are supported: dd/raw, e01, aff, iso, vhd, vmdk, ad1. UFDR reports are also supported.
+
 After the case is processed, you can open the _IPEDSearchApp.exe_ program located inside the _output_ folder to start the case analysis.
 
 ## Timezone
@@ -58,7 +60,7 @@ where _output_ is the folder path to the existing case.
 
 All the main processing options can be found in the _IPEDConfig.txt_ file. For example, you can enable or disable hash computation, hash lookup, signature analysis, container expansion, data carving, indexing, regex search, OCR...
 
-Please refer to the comments inside _IPEDConfig.txt_ file, they describe each processing option. There are many of them to explain in a quick start guide.
+Please refer to the comments inside _IPEDConfig.txt_ file, they describe each processing option. There are many of them to describe in a quick start guide.
 
 ## Profiles
 
@@ -70,7 +72,11 @@ If you does not specify a profile, the default one will be used. Bellow there is
 
 ### default
 
+Default features are enabled, like hash, signature analysis, container expansion, file indexing, thumbnail generation and regex scanning. Data carving is not enabled. File slacks and unallocated space are not processed. Although, file recovery based on file system tables is done.
+
 ### forensic
+
+All features enabled in default profile plus data carving, file slack and unallocated space processing. NSRL hash database lookup is also enabled, you need to import and configure NSRL hash index database.
 
 ### pedo
 
