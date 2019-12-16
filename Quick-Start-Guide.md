@@ -10,7 +10,7 @@ _default_ value uses the user's temporary directory. Put it on a volume differen
 
 ## NIST NSRL Import
 
-Optionally, you may want to configure _kffDb_, where the hash index database will be stored. It is a full path to kff.db file, that will be created when you import a NIST NSRL hash database (https://www.nist.gov/itl/ssd/software-quality-group/national-software-reference-library-nsrl). To import NSRL hashes, after you have configured _kffDb_, downloaded and decompressed NSRL zip file, use the following command:
+Optionally, you may want to configure _kffDb_, where the hash index database will be stored. It is a full path to kff.db file, that will be created when you import a [NIST NSRL hash database](https://www.nist.gov/itl/ssd/software-quality-group/national-software-reference-library-nsrl/nsrl-download/current-rds). To import NSRL hashes, after you have configured _kffDb_, downloaded and decompressed NSRL zip file, use the following command:
 
 `iped.exe -importkff NSRLFile.txt_parent`
 
