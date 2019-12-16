@@ -76,7 +76,7 @@ Default features are enabled, like hash, signature analysis, container expansion
 
 ### forensic
 
-All features enabled in default profile plus data carving, file slack and unallocated space processing. NSRL hash database lookup is also enabled, you need to configure NSRL hash index database, refer to [NIST NSRL Import](https://github.com/lfcnassif/IPED/wiki/Quick-Start-Guide#nist-nsrl-import-optional)
+All features enabled in default profile plus data carving, file slack and unallocated space processing. NSRL hash database lookup is also enabled, you need to configure NSRL hash index database, refer to [NIST NSRL Import](https://github.com/lfcnassif/IPED/wiki/Beginner's-Start-Guide#nist-nsrl-import-optional)
 
 ### pedo
 
