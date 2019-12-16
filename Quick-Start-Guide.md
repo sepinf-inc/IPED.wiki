@@ -44,9 +44,13 @@ If you want to add an image to an existing case:
 
 where _output_ is the folder path to the existing case.
 
+# Processing options
+
+All the main processing options can be found in the _IPEDConfig.txt_ file. For example, you can enable or disable hash computation, hash lookup, signature analysis, container expansion, data carving, indexing, regex search, OCR... Please refer to the comments inside _IPEDConfig.txt_ file, they describe each processing option. There are many of them to explain in a quick start guide.
+
 # Processing profiles
 
-The tool comes with some pre built-in profiles. You can specify a processing profile by:
+The tool comes with some pre built-in profiles. Each profile has different options enabled or disabled in _IPEDConfig.txt_ and other advanced configuration files. You can specify a processing profile by:
 
 `iped.exe -d image.dd -o output -profile profile`
 
