@@ -28,6 +28,14 @@ where _image.dd_ is the full path to the forensic image you want to process and 
 
 After the case is processed, you can open the _IPEDSearchApp.exe_ program located inside the _output_ folder to start the case analysis.
 
+## Timezone
+
+If you are going to process an image with a FAT file system from (used at) a different timezone, you have to specify its timezone:
+
+`iped.exe -d image.dd -tz GMT-3 -o output`
+
+If unspecified, local system timezone is applied.
+
 ## Additional commands
 
 If you want to use an alias for the image name:
@@ -46,9 +54,11 @@ where _output_ is the folder path to the existing case.
 
 # Processing options
 
-All the main processing options can be found in the _IPEDConfig.txt_ file. For example, you can enable or disable hash computation, hash lookup, signature analysis, container expansion, data carving, indexing, regex search, OCR... Please refer to the comments inside _IPEDConfig.txt_ file, they describe each processing option. There are many of them to explain in a quick start guide.
+All the main processing options can be found in the _IPEDConfig.txt_ file. For example, you can enable or disable hash computation, hash lookup, signature analysis, container expansion, data carving, indexing, regex search, OCR...
 
-# Processing profiles
+Please refer to the comments inside _IPEDConfig.txt_ file, they describe each processing option. There are many of them to explain in a quick start guide.
+
+## Profiles
 
 The tool comes with some pre built-in profiles. Each profile has different options enabled or disabled in _IPEDConfig.txt_ and other advanced configuration files. You can specify a processing profile by:
 
