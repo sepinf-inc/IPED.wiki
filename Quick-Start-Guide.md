@@ -1,1 +1,0 @@
-After you have built or downloaded the tool, it is recommended to set up its local configuration file "LocalConfig.txt". It basically contains environment information about your processing computer.
