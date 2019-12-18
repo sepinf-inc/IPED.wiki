@@ -22,8 +22,9 @@ requester:"Prosecutor John",
 labCaseNumber:"001/2019",
 labCaseDate:"01/12/2019",
 evidences:[{id:"1",desc:"Computer 001"},{id:"2",desc:"External hard disk 001"},{id:"3",desc:"Thumbdrive 002"}]
-}
-`
+}`
 
-Finally, just click on _Create_ button. It will generate a HTML report with selected bookmarks and a portable case with the items included in those selected bookmarks, so you can send the portable case to the report requester. He/She will be able to open the case and view analysed data the same way the examiner or investigator did. It will be possible to do keyword searches on the portable case and perform additional analysis too.
+Finally, just click on _Create_ button. It will generate a HTML report with selected bookmarks and a portable case with the items included in those bookmarks, so you can send the portable case to the report requester.
+
+He/She will be able to open the case and view analysed data the same way the examiner or investigator did. It will be possible to do keyword searches on the portable case and perform additional analysis too.
 
