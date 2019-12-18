@@ -10,7 +10,7 @@ Default features are enabled, like hash computation, signature analysis, contain
 
 ### forensic
 
-All features enabled in default profile, plus data carving, file slack and unallocated space processing. NSRL hash database lookup is also enabled, you need to configure NSRL hash index database, refer to [NIST NSRL Importing](https://github.com/lfcnassif/IPED/wiki/Beginner's-Start-Guide#nist-nsrl-importing-optional)
+All features enabled in default profile, plus data carving, file slack and unallocated space processing. NSRL hash database lookup is also enabled, you need to configure NSRL hash index database, refer to [NIST NSRL Importing](https://github.com/lfcnassif/IPED/wiki/NIST-NSRL-Importing)
 
 ### pedo
 
