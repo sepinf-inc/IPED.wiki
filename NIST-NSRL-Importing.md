@@ -3,3 +3,5 @@ To import a [NIST NSRL hash database](https://www.nist.gov/itl/ssd/software-qual
 `iped.exe -importkff NSRLFile_parent`
 
 where _NSRLFile_parent_ is the parent folder of NSRLFile.txt file.
+
+You should configure the _conf/KFFTaskConfig.txt_ file, where programs that will receive **alert** status should be listed. All other programs not listed will receive **ignore** status.
