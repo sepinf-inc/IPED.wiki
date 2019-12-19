@@ -14,7 +14,7 @@ All features enabled in default profile, plus data carving, file slack and unall
 
 ### pedo
 
-All features of forensic are enabled, plus nudity detection, photoDNA (if you are law enforcement, contact sepinf.inc@dpf.gov.br), [child porn hash database](https://github.com/lfcnassif/IPED/wiki/Child-porn-hash-database) lookup, child porn hash database based data carving and emule known.met carving. Data carving for videos is also enhanced.
+All features of forensic are enabled, plus nudity detection, photoDNA (if you are law enforcement, contact sepinf.inc@dpf.gov.br), [child porn hash database](https://github.com/lfcnassif/IPED/wiki/Child-porn-hashes-and-KFFCarving) lookup, child porn hash database based data carving and emule known.met carving. Data carving for videos is also enhanced.
 
 ### fastmode
 
