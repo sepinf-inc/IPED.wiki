@@ -23,3 +23,7 @@ After a the new mimetype is defined, you can add all files identified as 'applic
 ```
 New Category = application/x-new-mimetype
 ```
+
+## Configuring a new parser
+
+If you know a command line tool that already decodes the new artifact, you can configure IPED to automatically run that tool and import its output in conf/ExternalParsers.xml file. See details in https://github.com/lfcnassif/IPED/wiki/User-Manual#External-Tools-Integration
