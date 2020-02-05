@@ -13,17 +13,19 @@ Currently IPED is built and tested with Oracle java 8. If you use OpenJDK 8, Jav
 # Additional dependencies
 
 To use all IPED features, the following dependencies should be installed or compiled:
-- Libewf, libvmdk and libvhdi to decode e01, vmdk and vhd respectively
+- Libewf, libvmdk and libvhdi to decode e01, vmdk and vhd images respectively
 - Tesseract version 4 and at least dictionaries for english and OSD (orientation and script detection)
 - Imagemagick tool, to support hundreds of image formats not supported by java
-- Mplayer tool, to extract video thumbnails
+- Mplayer tool to extract video thumbnails
 - LibreOffice version 6, to support rendering dozens of formats. You need to install libreoffice-java-common and libreoffice-gtk2 packages and set environment variable SAL_USE_VCLPLUGIN='gtk'
 - Libpff to decode Outlook OST 2013 format and to recover deleted mails from PST mailboxes (https://github.com/libyal/libpff/)
 - Libesedb to decode windows EDB databases (https://github.com/libyal/libesedb)
-- Perl module Parse::Win32Registry, used by RegRipper tool. to install:
+- Perl module Parse::Win32Registry, used by RegRipper tool. To install:
 `perl -MCPAN -e 'install Parse::Win32Registry'`
 - Libmsiecf to decode Internet Explorer <= 9 histories (https://github.com/libyal/libmsiecf)
 - Libscca to decode Windows prefetch files (https://github.com/libyal/libscca)
 - Libagdb to decode Windows Superfetch files (https://github.com/libyal/libagdb)
 - Libevt and libevtx to decode Windows event logs
 - Rifiuti and rifiuti-vista do decode Windows recycle bin files (https://github.com/abelcheung/rifiuti2)
+
+It is recommended to disable Linux swap or to decrease Linux willingness to swap (set swappiness = 10). Most distributions prefer to free memory to use it as IO cache, and as hundreds or thousands of gigabytes are read from images while they are ingested, IPED and other auxiliary processes could be paged to disk.
