@@ -26,7 +26,7 @@ New Category = application/x-new-mimetype
 
 ## Creating a new parser
 
-If you are lucky and know a command line tool that already decodes the new artifact, you can configure IPED to automatically run that tool and import its output in conf/ExternalParsers.xml file.
+If you are lucky and know a command line tool that already decodes the new artifact, you can configure IPED to automatically run that tool and import its output in conf/ExternalParsers.xml file. See details in [User Manual](https://github.com/lfcnassif/IPED/wiki/User-Manual#External-Tool-Integration)
 
 If not, you will need to create a new java parser implementing Tika interface org.apache.tika.parser.AbstractParser and installing your new parser in conf/ParserConfig.xml. AbstractParser interface has 2 methods:
 ```
