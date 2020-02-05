@@ -29,3 +29,7 @@ To use all IPED features, the following dependencies should be installed or comp
 - Rifiuti and rifiuti-vista do decode Windows recycle bin files (https://github.com/abelcheung/rifiuti2)
 
 It is recommended to disable Linux swap or to decrease Linux willingness to swap (set swappiness = 10). Most distributions prefer to free memory to use it as IO cache, and as hundreds or thousands of gigabytes are read from images while they are ingested, IPED and other auxiliary processes could be paged to disk.
+
+# IPED Docker
+
+Instead of building or installing all above dependencies, you could try the iped-docker project (https://github.com/iped-docker/iped). Please report any issues found directly to that project.
