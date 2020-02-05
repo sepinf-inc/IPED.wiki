@@ -51,6 +51,10 @@ It is possible to write regex validators, to verify checksums, using javascript 
 
 Regex patterns are configured in conf/RegexConfig.txt file and you can look at conf/regex_validators folder for a regex script validator example.
 
+# Nudity Detection
+
+soon
+
 # Data Carving
 
 Currently IPED is able to recover more than 40 file formats:
