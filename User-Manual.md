@@ -1,6 +1,6 @@
 # Command line options
 
-# Profiles
+## -profile
 
 The tool comes with some pre built-in profiles. Each profile has different options enabled or disabled in _IPEDConfig.txt_ and other advanced configuration files. You can specify a processing profile running:
 
