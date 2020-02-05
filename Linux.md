@@ -25,7 +25,7 @@ To use all IPED features, the following dependencies should be installed or comp
 - Libmsiecf to decode Internet Explorer <= 9 histories (https://github.com/libyal/libmsiecf)
 - Libscca to decode Windows prefetch files (https://github.com/libyal/libscca)
 - Libagdb to decode Windows Superfetch files (https://github.com/libyal/libagdb)
-- Libevt and libevtx to decode Windows event logs
+- Libevt (https://github.com/libyal/libevt) and libevtx (https://github.com/libyal/libevtx) to decode Windows event logs
 - Rifiuti and rifiuti-vista do decode Windows recycle bin files (https://github.com/abelcheung/rifiuti2)
 
 It is recommended to disable Linux swap or to decrease Linux willingness to swap (set swappiness = 10). Most distributions prefer to free memory to use it as IO cache, and as hundreds or thousands of gigabytes are read from images while they are ingested, IPED and other auxiliary processes could be paged to disk.
