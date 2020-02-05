@@ -91,7 +91,7 @@ You should configure the _conf/KFFTaskConfig.txt_ file, where programs that will
 
 ### LED Child Porn database
 
-Currently IPED supports a specific child porn hash database format of another software called LED, developed by Wladimir Leite, used to triage data in the field. The path to that database must be configured in 'ledWkffPath' parameter in __LocalConfig.txt__ file.
+Currently IPED supports a specific child porn hash database format of another software called LED, developed by Wladimir Leite, used to triage data in the field. The path to that database must be configured in __ledWkffPath__ parameter in __LocalConfig.txt__ file.
 
 The database is built by one or more of txt files stored inside a directory. Each txt file, named as you want, should contain one line of information about each file in the database. Each line contains different hash values and other file info, separated by " *" (1 space and 1 star, without the quotes), as follows:
 
