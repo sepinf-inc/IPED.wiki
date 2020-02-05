@@ -105,20 +105,26 @@ Those partial hashes are used by LED software for fast hash lookup at crime scen
 
 ### PhotoDNA database
 
+To enable photoDNA database lookup, first you need to put into the plugin folder (optional_jars) all photoDNA jars. If you are Law Enforcement and investigate child exploitation cases, ask for them at iped@dpf.gov.br.
+
+The path to photoDNA database must be configured in __photoDNAHashDatabase__ parameter in __LocalConfig.txt__ file. The database format is simply one photoDNA per line. It may have other file info in the same line (eg: file name, md5), * should be used as separator.
+
 ## Encryption Detection
 ## Indexing
 ## OCR
 ## Image and Video Thumbnails
 ## Language detection
 ## Named entity recognition
+## Similar Document Search
 ## Nudity Detection
 ## Automatic file extraction
+### Based on categories
+### Based on keywords
 ## Multicases
+## External Tools Integration
 ## Scripting
 
 # Analysis Interface
-
-
 
 ## Table Tab
 ## Gallery Tab
