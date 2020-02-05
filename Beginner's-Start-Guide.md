@@ -48,6 +48,8 @@ If you want to add an image to an existing case:
 
 where _output_ is the folder path to the existing case.
 
+Please run `iped.exe --help` to see all command line options.
+
 ## Processing options
 
 All the main processing options can be found in the _IPEDConfig.txt_ file. For example, you can enable or disable hash computation, hash lookup, signature analysis, container expansion, data carving, indexing, regex scan, OCR...
