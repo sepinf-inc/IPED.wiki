@@ -4,10 +4,11 @@ About new features, for sure the most needed and most challenging one is parsing
 
 To support a new artifact, first you need to detect it. You should add a new mimetype definition in conf/CustomSignatures.xml file. It can be based on known file signature or, if non existent, on file name or extension. For example, lets define a new non-standard mimetype 'application/x-new-mimetype':
 
-```<mime-type type="application/x-new-mimetype">
+```
+<mime-type type="application/x-new-mimetype">
     	<magic priority="50">
       		<match value="SIGNATURE" type="string" offset="0"/>
     	</magic>
     	<glob pattern="*.newext"/>
-  	</mime-type>
+</mime-type>
 ```
