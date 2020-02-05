@@ -123,7 +123,7 @@ The path to photoDNA database must be configured in __photoDNAHashDatabase__ par
 ### Based on categories
 ### Based on keywords
 ## Multicases
-## External Tools Integration
+## External Tool Integration
 ## Scripting
 
 # Analysis Interface
