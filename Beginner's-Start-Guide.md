@@ -54,4 +54,4 @@ All the main processing options can be found in the _IPEDConfig.txt_ file. For e
 
 Please refer to the comments inside _IPEDConfig.txt_ file, they describe each processing option. There are too many to describe in a quick start guide.
 
-The tool comes with some pre built-in processing profiles. Refer to [Profile](https://github.com/lfcnassif/IPED/wiki/Profiles) section for details.
+The tool comes with some pre built-in processing profiles. Refer to [Profiles](https://github.com/lfcnassif/IPED/wiki/User-Manual#Profiles) section for details.
