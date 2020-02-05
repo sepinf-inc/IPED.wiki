@@ -24,6 +24,38 @@ After a the new mimetype is defined, you can add all files identified as 'applic
 New Category = application/x-new-mimetype
 ```
 
-## Configuring a new parser
+## Creating a new parser
 
-If you know a command line tool that already decodes the new artifact, you can configure IPED to automatically run that tool and import its output in conf/ExternalParsers.xml file. See details in https://github.com/lfcnassif/IPED/wiki/User-Manual#External-Tools-Integration
+If you are lucky and know a command line tool that already decodes the new artifact, you can configure IPED to automatically run that tool and import its output in conf/ExternalParsers.xml file.
+
+If not, you will need to create a new java parser implementing Tika interface org.apache.tika.parser.AbstractParser and installing your new parser in conf/ParserConfig.xml. AbstractParser interface has 2 methods:
+```
+public Set<MediaType> getSupportedTypes(ParseContext context){
+    return MediaType.parse("application/x-new-mimetype");
+}
+
+```
+That means all files identified as 'application/x-new-mimetype' will be processed by the new parser. The second method:
+```
+public void parse(InputStream stream, ContentHandler handler, Metadata metadata, ParseContext context)
+            throws IOException, SAXException, TikaException
+```
+must do the hard work of file decoding. Bellow the parameters are detailed:
+
+- stream: it is the file content inputstream that will be processed;
+- metadata: it provides metadata information about the file, such as original filename, filepath, contentType, filesize. You can also use it to store internal metadata extracted from the file in the parsing process, such as number of tables if it is a database, or exif info if it is an image;
+- handler: it will collect SAX events produced by the parser. It is commonly used to collect text extracted from the file that will be indexed or searched for regex patterns by another module. You can also output formatted html, instead of plain text, that can be rendered as a html report of the artifact by the html viewer.
+- context: it provides context information about the parsing, like parser configuration options;
+
+A parser can also extract subitems from container formats like zip, mbox or sqlite. Many file formats can contain both subitems and text to be indexed, like EML, PPT, PDF. For that reason, the parser is also responsible for extracting subitems, so the artifact is decoded only once. To extract a subitem from an artifact, first you need to get the subitem extractor from the context:
+```
+EmbeddedDocumentExtractor extractor = context.get(EmbeddedDocumentExtractor.class,
+                new ParsingEmbeddedDocumentExtractor(context));
+```
+If the file type is configured to be expanded, IPED will return you an extractor that will create a new item for the subitem and send it automatically to the processing queue with the command bellow:
+```
+extractor.parseEmbedded(subitemInputStream, handler, subitemMetadata, isHtml);
+```
+If the file type is not configured to be expanded, the default extractor (ParsingEmbeddedDocumentExtractor) will be used. It simply parses the subitems, using the right parser, and concatenates their text to the parent container text.
+
+Take a look at iped-parsers module, it contains lots of parsers to be used as examples.
