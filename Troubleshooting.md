@@ -49,4 +49,4 @@ Often this error is caused by bugs in native libraries, sometimes in The Sleuthk
 
 Note: A very good side effect of enabling **robustImageReading** is that processing E01 images will be a lot faster, because files decompression will be done in parallel by all external processes. Without it, sleuthkit must synchronize all reads from E01 images because libewf is not thread safe.
 
-Finally, sometimes this error is caused by bugs in other native libraries used by file parsers (SevenZipParser, EdgeWebCacheParser, SQLiteParser). Turning **enableExternalParsing** on should solve this cases.
+Finally, sometimes this error is caused by bugs in other native libraries used by file parsers (SevenZipParser, EdgeWebCacheParser, SQLiteParser). Turning **enableExternalParsing** on should solve these cases.
