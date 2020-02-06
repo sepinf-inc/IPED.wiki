@@ -26,3 +26,27 @@ function process(item){
 That script must be installed as the **first** task in profiles/[lang]/conf/TaskInstaller.xml so other modules will not try to process the file. Unfortunatelly, you will need to stop and restart the processing.
 
 # JVM Crashes
+
+Rarely the java virtual machine may crash with a message like this:
+```
+# A fatal error has been detected by the Java Runtime Environment:
+#
+#  SIGSEGV (0xb) at pc=0x00007f0d05d43315, pid=2219, tid=0x00007f0d0423e700
+#
+# JRE version: Java(TM) SE Runtime Environment (8.0_131-b31) (build 1.8.0_131-b31)
+# Java VM: Java HotSpot(TM) 64-Bit Server VM (25.131-b31 mixed mode linux-amd64 compressed oops)
+# Problematic frame:
+# V  [libjvm.so+0x5c5315]  G1ParScanThreadState::copy_to_survivor_space(InCSetState, oopDesc*, markOopDesc*)+0x45
+#
+# Core dump written. Default location: /aem/author core.2219
+#
+# If you would like to submit a bug report, please visit:
+#   http://bugreport.java.com/bugreport/crash.jsp
+```
+When it happens a file named hs_err_pidXXX.log is created with error details in user current directory.
+
+Often this error is caused by bugs in native libraries, sometimes in The Sleuthkit. It can be solved by enabling **robustImageReading** option in profiles/[lang]/conf/AdvancedConfig.txt. It will open and use external processes to read image (dd/e01) contents. If sleuthkit crashes, only the auxiliary processes will crash, and will be restarted by the main process. You can adjust the number of external processes with numImageReaders option.
+
+Note: A very good side effect of enabling **robustImageReading** is that processing E01 images will be a lot faster, because files decompression will be done in parallel by all external processes. Without it, sleuthkit must synchronize all reads from E01 images because libewf is not thread safe.
+
+Finally, sometimes this error is caused by bugs in other native libraries used by file parsers (SevenZipParser, EdgeWebCacheParser, SQLiteParser). Turning **enableExternalParsing** on should solve this cases.
