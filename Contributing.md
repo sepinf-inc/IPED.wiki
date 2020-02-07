@@ -28,7 +28,7 @@ New Category = application/x-new-mimetype
 
 If you are lucky and know a command line tool that already decodes the new artifact, you can configure IPED to automatically run that tool and import its output in conf/ExternalParsers.xml file. See details in [User Manual](https://github.com/lfcnassif/IPED/wiki/User-Manual#External-Tool-Integration)
 
-If not, you will need to create a new java parser implementing Tika interface **org.apache.tika.parser.AbstractParser** and installing your new parser in conf/ParserConfig.xml. AbstractParser interface has 2 methods:
+If not, you will need to create a new java parser implementing **org.apache.tika.parser.AbstractParser** interface and install your new parser in conf/ParserConfig.xml. AbstractParser interface has 2 methods:
 ```
 public Set<MediaType> getSupportedTypes(ParseContext context){
     return MediaType.parse("application/x-new-mimetype");
@@ -40,7 +40,7 @@ That means all files identified as 'application/x-new-mimetype' will be processe
 public void parse(InputStream stream, ContentHandler handler, Metadata metadata, ParseContext context)
             throws IOException, SAXException, TikaException
 ```
-must do the hard work of file decoding. Bellow the parameters are detailed:
+must do the hard work of file decoding. Below the parameters are detailed:
 
 - stream: it is the file content inputstream that will be processed;
 - metadata: it provides metadata information about the file, such as original filename, filepath, contentType, filesize. You can also use it to store internal metadata extracted from the file in the parsing process, such as number of tables if it is a database, or exif info if it is an image;
@@ -54,7 +54,7 @@ A parser can also extract subitems from container formats like zip, mbox or sqli
 EmbeddedDocumentExtractor extractor = context.get(EmbeddedDocumentExtractor.class,
                 new ParsingEmbeddedDocumentExtractor(context));
 ```
-If the file type is configured to be expanded, IPED will return you an extractor that will create a new item for the subitem and send it automatically to the processing queue with the command bellow:
+If the file type is configured to be expanded, IPED will return you an extractor that will create a new item into the case corresponding to the subitem and will send it automatically to the processing queue with the command below:
 ```
 extractor.parseEmbedded(subitemInputStream, handler, subitemMetadata, isHtml);
 ```
