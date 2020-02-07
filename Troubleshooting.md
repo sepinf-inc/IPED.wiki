@@ -10,7 +10,7 @@ In some very rare cases, it was observed that **robustImageReading** option, exp
 
 If none of the solutions above work, maybe the memory leak was caused by an internal IPED module. Please, check if a *.hprof heap dump file was created in your current directory. If not, run the processing again with -XX:+HeapDumpOnOutOfMemoryError java option. Open an issue, attach the processing log and a link to the compressed heap dump, it will be too large to attach to the issue.
 
-# Processing freezed
+# Processing frozen
 
 It rarely occurs, because problematic modules already have timeout control. But, sometimes, new version of libraries have new bugs and very simple tasks, without timeout control, like checking file signatures, could freeze. It will be solved in the future when timeout control is generalized for all modules. Please report the issue, taking a screenshot of the processing window and a thread dump (using jvisualvm or jstack) and attach them to the new issue.
 
