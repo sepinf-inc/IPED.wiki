@@ -29,15 +29,15 @@ To use all IPED features, the following dependencies should be installed or comp
 - Imagemagick tool, to support hundreds of image formats not supported by java
 - Mplayer tool to extract video thumbnails
 - LibreOffice version 6, to support rendering dozens of formats. You need to install libreoffice-java-common and libreoffice-gtk2 packages and set environment variable **SAL_USE_VCLPLUGIN='gtk'**
-- Libpff to decode Outlook OST 2013 format and to recover deleted mails from PST mailboxes. Please make sure a version equal or newer than 20131028 is installed to have OST 2013 support (https://github.com/libyal/libpff/)
-- Libesedb to decode windows EDB databases (https://github.com/libyal/libesedb)
-- Perl module Parse::Win32Registry, used by RegRipper tool. To install:
+- Libpff to decode Outlook OST 2013 format and to recover deleted mails from PST mailboxes. Please make sure a version equal or newer than 20130722 is installed to have OST 2013 support (https://github.com/libyal/libpff/)
+- libesedb-utils to decode windows EDB databases (https://github.com/libyal/libesedb)
+- Perl module Parse::Win32Registry, used by RegRipper tool. Install libparse-win32registry-perl or run:
 `perl -MCPAN -e 'install Parse::Win32Registry'`
-- Libmsiecf to decode Internet Explorer <= 9 histories (https://github.com/libyal/libmsiecf)
-- Libscca to decode Windows prefetch files (https://github.com/libyal/libscca)
-- Libevt (https://github.com/libyal/libevt) and libevtx (https://github.com/libyal/libevtx) to decode Windows event logs
-- Rifiuti and rifiuti-vista do decode Windows recycle bin files (https://github.com/abelcheung/rifiuti2)
-- Libagdb to decode Windows Superfetch files (https://github.com/libyal/libagdb)
+- libmsiecf-utils to decode Internet Explorer <= 9 histories (https://github.com/libyal/libmsiecf)
+- libscca-utils to decode Windows prefetch files (https://github.com/libyal/libscca)
+- libevt-utils (https://github.com/libyal/libevt) and libevtx-utils (https://github.com/libyal/libevtx) to decode Windows event logs
+- rifiuti and rifiuti2 do decode Windows recycle bin files (https://github.com/abelcheung/rifiuti2)
+- Compile libagdb to decode Windows Superfetch files (https://github.com/libyal/libagdb)
 
 It is recommended to disable Linux swap or to decrease Linux willingness to swap (set swappiness = 10). Most distributions prefer to prioritize IO cache, and as hundreds or thousands of gigabytes are read from images while they are ingested, some processes, like those related to X11, could be paged to disk.
 
@@ -47,7 +47,7 @@ Instead of building or installing all above dependencies, you could try the iped
 
 # Running
 
-After building, to show the tool help type:
+After building, to show the tool help run:
 ```
 java -jar iped.jar
 ```
