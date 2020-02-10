@@ -22,7 +22,7 @@ where _image.dd_ is the full path to the forensic image you want to process and 
 
 Currently the following image formats are supported: dd/raw, e01, aff, iso, vhd, vmdk, ad1. UFDR reports are also supported.
 
-After the case is processed, you can open the **IPEDSearchApp.exe** program located inside the _output_ folder to start the case analysis (or run java -jar [output]/indexador/lib/iped-search-app.jar in on Linux).
+After the case is processed, you can open the **IPEDSearchApp.exe** program located inside the _output_ folder to start the case analysis (or run java -jar [output]/indexador/lib/iped-search-app.jar on Linux).
 
 ## Timezone
 
