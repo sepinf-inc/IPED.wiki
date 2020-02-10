@@ -2,7 +2,7 @@
 
 ## Java 8  with JavaFx
 
-Currently IPED is built and tested with Oracle Java 8 and we recommend using it for now. If you use OpenJDK 8, OpenJFX must be installed and configured to compile from source or to run the user graphics interface, but that is beyond this guidelines.
+Currently IPED is built and tested with Oracle JDK 8 and we recommend using it for now. If you use OpenJDK 8, OpenJFX must be installed and configured to compile from source or to run the user graphics interface, but that is beyond this guidelines.
 
 ## The Sleuthkit
 
