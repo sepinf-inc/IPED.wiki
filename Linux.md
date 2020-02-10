@@ -1,14 +1,25 @@
 # Basic dependencies
 
-## The Sleuthkit
-
-Currently, to use IPED on a Linux system, it is needed to compile The Sleuthkit Library with Java support. The following fork is suggested, but not mandatory: https://github.com/lfcnassif/sleuthkit-APFS. It is based on sleuthkit-4.6.5, with APFS support integrated, fixes of sleuthkit-4.6.6 back ported, and some optimization patches used by IPED already applied.
-
-After compilation it should generate a bindings/java/dist/sleuthkit-4.6.5.jar artifact. Its path must be configured in 'tskJarPath' parameter in IPED LocalConfig.txt file.
-
 ## Java 8  with JavaFx
 
-Currently IPED is built and tested with Oracle java 8. If you use OpenJDK 8, JavaFx must be installed because it is used by the Map feature and by the HTML and EML viewers.
+Currently IPED is built and tested with Oracle java 8. If you use OpenJDK 8, OpenJFX must be installed to compile from source and to run the user graphics interface.
+
+## The Sleuthkit
+
+To use IPED on a Linux system, it is needed to compile The Sleuthkit Library with Java support enabled. The following fork is suggested, but not mandatory: https://github.com/lfcnassif/sleuthkit-APFS. It is based on sleuthkit-4.6.5, with APFS support integrated, fixes of sleuthkit-4.6.6 back ported, and some optimization patches used by IPED already applied.
+
+Before compiling, you must have **ant** installed. Try the following commands to get and configure that fork:
+```
+git clone https://github.com/lfcnassif/sleuthkit-APFS.git
+./bootstrap
+./configure
+```
+After configure, make sure java support is enabled in the summary result. After that:
+```
+make
+make install
+```
+After building it should generate a **bindings/java/dist/sleuthkit-4.6.5.jar** artifact. Its path must be configured in **tskJarPath** parameter in IPED LocalConfig.txt file.
 
 # Additional dependencies
 
@@ -17,18 +28,18 @@ To use all IPED features, the following dependencies should be installed or comp
 - Tesseract version 4 and at least dictionaries for english and OSD (orientation and script detection)
 - Imagemagick tool, to support hundreds of image formats not supported by java
 - Mplayer tool to extract video thumbnails
-- LibreOffice version 6, to support rendering dozens of formats. You need to install libreoffice-java-common and libreoffice-gtk2 packages and set environment variable SAL_USE_VCLPLUGIN='gtk'
-- Libpff to decode Outlook OST 2013 format and to recover deleted mails from PST mailboxes (https://github.com/libyal/libpff/)
+- LibreOffice version 6, to support rendering dozens of formats. You need to install libreoffice-java-common and libreoffice-gtk2 packages and set environment variable set
+- Libpff to decode Outlook OST 2013 format and to recover deleted mails from PST mailboxes. Please make sure a version equal or newer than 20131028 is installed to have OST 2013 support (https://github.com/libyal/libpff/)
 - Libesedb to decode windows EDB databases (https://github.com/libyal/libesedb)
 - Perl module Parse::Win32Registry, used by RegRipper tool. To install:
 `perl -MCPAN -e 'install Parse::Win32Registry'`
 - Libmsiecf to decode Internet Explorer <= 9 histories (https://github.com/libyal/libmsiecf)
 - Libscca to decode Windows prefetch files (https://github.com/libyal/libscca)
-- Libagdb to decode Windows Superfetch files (https://github.com/libyal/libagdb)
 - Libevt (https://github.com/libyal/libevt) and libevtx (https://github.com/libyal/libevtx) to decode Windows event logs
 - Rifiuti and rifiuti-vista do decode Windows recycle bin files (https://github.com/abelcheung/rifiuti2)
+- Libagdb to decode Windows Superfetch files (https://github.com/libyal/libagdb)
 
-It is recommended to disable Linux swap or to decrease Linux willingness to swap (set swappiness = 10). Most distributions prefer to prioritize IO cache, and as hundreds or thousands of gigabytes are read from images while they are ingested, IPED and other auxiliary processes could be paged to disk.
+It is recommended to disable Linux swap or to decrease Linux willingness to swap (set swappiness = 10). Most distributions prefer to prioritize IO cache, and as hundreds or thousands of gigabytes are read from images while they are ingested, some processes, like those related to X11, could be paged to disk.
 
 # IPED Docker
 
