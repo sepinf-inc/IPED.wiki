@@ -28,7 +28,7 @@ To use all IPED features, the following dependencies should be installed or comp
 - Tesseract version 4 and at least dictionaries for english and OSD (orientation and script detection)
 - Imagemagick tool, to support hundreds of image formats not supported by java
 - Mplayer tool to extract video thumbnails
-- LibreOffice version 6, to support rendering dozens of formats. You need to install libreoffice-java-common and libreoffice-gtk2 packages and set environment variable set
+- LibreOffice version 6, to support rendering dozens of formats. You need to install libreoffice-java-common and libreoffice-gtk2 packages and set environment variable **SAL_USE_VCLPLUGIN='gtk'**
 - Libpff to decode Outlook OST 2013 format and to recover deleted mails from PST mailboxes. Please make sure a version equal or newer than 20131028 is installed to have OST 2013 support (https://github.com/libyal/libpff/)
 - Libesedb to decode windows EDB databases (https://github.com/libyal/libesedb)
 - Perl module Parse::Win32Registry, used by RegRipper tool. To install:
