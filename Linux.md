@@ -44,3 +44,14 @@ It is recommended to disable Linux swap or to decrease Linux willingness to swap
 # IPED Docker
 
 Instead of building or installing all above dependencies, you could try the iped-docker project (https://github.com/iped-docker/iped). Please report any issues found directly to that project.
+
+# Running
+
+After building, to show the tool help type:
+```
+java -jar iped.jar
+```
+To open a case after processing, from inside the output folder run:
+```
+java -jar indexador/lib/iped-search-app.jar
+```
