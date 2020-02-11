@@ -24,8 +24,8 @@ After building it should generate a **bindings/java/dist/sleuthkit-4.6.5.jar** a
 # Additional dependencies
 
 To use all IPED features, the following dependencies should be installed or compiled:
-- libewf-dev version 20140808 or older (https://github.com/libyal/libewf-legacy/releases)
-- libvmdk and libvhdi to decode e01, vmdk and vhd images respectively
+- libewf-dev version 20140808 or older to decode E01 images (https://github.com/libyal/libewf-legacy/releases)
+- libvmdk and libvhdi to decode vmdk and vhd images respectively
 - Tesseract version 4 and at least dictionaries for english and OSD (orientation and script detection)
 - Imagemagick tool, to support hundreds of image formats not supported by java
 - Mplayer tool to extract video thumbnails
