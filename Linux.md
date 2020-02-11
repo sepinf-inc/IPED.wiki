@@ -24,14 +24,15 @@ After building it should generate a **bindings/java/dist/sleuthkit-4.6.5.jar** a
 # Additional dependencies
 
 To use all IPED features, the following dependencies should be installed or compiled:
-- Libewf, libvmdk and libvhdi to decode e01, vmdk and vhd images respectively
+- libewf-dev version 20140808 or older (https://github.com/libyal/libewf-legacy/releases)
+- libvmdk and libvhdi to decode e01, vmdk and vhd images respectively
 - Tesseract version 4 and at least dictionaries for english and OSD (orientation and script detection)
 - Imagemagick tool, to support hundreds of image formats not supported by java
 - Mplayer tool to extract video thumbnails
 - LibreOffice version 6, to support rendering dozens of formats. You need to install libreoffice-java-common and libreoffice-gtk2 packages and set environment variable **SAL_USE_VCLPLUGIN='gtk'**
 - Libpff to decode Outlook OST 2013 format and to recover deleted mails from PST mailboxes. Please make sure a version equal or newer than 20130722 is installed to have OST 2013 support (https://github.com/libyal/libpff/)
 - libesedb-utils to decode windows EDB databases (https://github.com/libyal/libesedb)
-- Perl module Parse::Win32Registry, used by RegRipper tool. Install libparse-win32registry-perl or run:
+- Perl module Parse::Win32Registry, used by RegRipper tool. Install **libparse-win32registry-perl** or run:
 `perl -MCPAN -e 'install Parse::Win32Registry'`
 - libmsiecf-utils to decode Internet Explorer <= 9 histories (https://github.com/libyal/libmsiecf)
 - libscca-utils to decode Windows prefetch files (https://github.com/libyal/libscca)
