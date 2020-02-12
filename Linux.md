@@ -6,7 +6,7 @@ Currently IPED is built and tested with Oracle JDK 8 and we recommend using it f
 
 ## The Sleuthkit
 
-To use IPED on a Linux system, it is needed to compile The Sleuthkit Library with Java support enabled. The following fork is suggested, but not mandatory: https://github.com/lfcnassif/sleuthkit-APFS. It is based on sleuthkit-4.6.5, with APFS support integrated, fixes of sleuthkit-4.6.6 back ported, and some optimization patches used by IPED already applied.
+To use IPED on a Linux system, it is needed to compile The Sleuthkit Library with Java support enabled. The following fork is recommended, but not mandatory: https://github.com/lfcnassif/sleuthkit-APFS. It is based on sleuthkit-4.6.5, with APFS support integrated, fixes of sleuthkit-4.6.6 back ported, and some optimization patches used by IPED already applied.
 
 Please read the **INSTALL** file of sleuthkit for requirements. You also must have **ant** installed to enable java support. Then try the following commands to get and configure that fork:
 ```
@@ -24,12 +24,12 @@ After building it should generate a **bindings/java/dist/sleuthkit-4.6.5.jar** a
 # Additional dependencies
 
 To use all IPED features, the following dependencies should be installed or compiled:
-- libewf-dev version 20140808 or older to decode E01 images (https://github.com/libyal/libewf-legacy/releases)
-- libvmdk and libvhdi to decode vmdk and vhd images respectively
+- libewf-dev version 20140808 or older to decode E01 images, must be installed before compiling sleuthkit. (https://github.com/libyal/libewf-legacy/releases)
+- libvmdk and libvhdi to decode vmdk and vhd images respectively, must be installed before compiling sleuthkit.
 - Tesseract version 4 and at least dictionaries for english and OSD (orientation and script detection)
 - Imagemagick tool, to support hundreds of image formats not supported by java
 - Mplayer tool to extract video thumbnails
-- LibreOffice version 6, to support rendering dozens of formats. You need to install libreoffice-java-common and libreoffice-gtk2 packages and set environment variable **SAL_USE_VCLPLUGIN='gtk'**
+- LibreOffice version 6, to support rendering dozens of formats. You need to install **libreoffice-java-common** and **libreoffice-gtk2** packages and set environment variable **SAL_USE_VCLPLUGIN='gtk'**
 - Libpff to decode Outlook OST 2013 format and to recover deleted mails from PST mailboxes. Please make sure a version equal or newer than 20130722 is installed to have OST 2013 support (https://github.com/libyal/libpff/)
 - libesedb-utils to decode windows EDB databases (https://github.com/libyal/libesedb)
 - Perl module Parse::Win32Registry, used by RegRipper tool. Install **libparse-win32registry-perl** or run:
@@ -40,7 +40,7 @@ To use all IPED features, the following dependencies should be installed or comp
 - rifiuti and rifiuti2 do decode Windows recycle bin files (https://github.com/abelcheung/rifiuti2)
 - Compile libagdb to decode Windows Superfetch files (https://github.com/libyal/libagdb)
 
-It is recommended to disable Linux swap or to decrease Linux willingness to swap (set swappiness = 10). Most distributions prefer to prioritize IO cache, and as hundreds or thousands of gigabytes are read from images while they are ingested, some processes, like those related to X11, could be paged to disk.
+It is recommended to disable Linux swap or to decrease Linux willingness to swap (set swappiness = 10). Most distributions prefer to prioritize IO cache, and as hundreds or thousands of gigabytes are read from images while they are ingested, some processes, like those related to X11, could be paged to disk, freezing your system GUI.
 
 # IPED Docker
 
