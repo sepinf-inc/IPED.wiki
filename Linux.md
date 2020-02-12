@@ -6,7 +6,7 @@ Currently IPED is built and tested with Oracle JDK 8 and we recommend using it f
 
 ## The Sleuthkit
 
-To use IPED on a Linux system, it is needed to compile The Sleuthkit Library with Java support enabled. The following fork is recommended, but not mandatory: https://github.com/lfcnassif/sleuthkit-APFS. It is based on sleuthkit-4.6.5, with APFS support integrated, fixes of sleuthkit-4.6.6 back ported, and some optimization patches used by IPED already applied.
+To use IPED on a Linux system, it is needed to compile The Sleuthkit Library with Java support enabled. The following fork is recommended: https://github.com/lfcnassif/sleuthkit-APFS. It is based on sleuthkit-4.6.5, with APFS support integrated, fixes of sleuthkit-4.6.6 back ported, and some optimization patches used by IPED already applied.
 
 Please read the **INSTALL.txt** file of sleuthkit for its requirements. The above fork needs **openssl (libssl-dev)** installed. You also must have **ant** installed to enable java support. Then try the following commands to get and configure that fork:
 ```
