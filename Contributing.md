@@ -46,7 +46,7 @@ public void parse(InputStream stream, ContentHandler handler, Metadata metadata,
 ```
 must do the hard work of file decoding. Below the parameters are detailed:
 
-- stream: it is the file content inputstream that will be processed;
+- stream: it is the file content inputStream that will be processed, not hold in memory to not use all your heap;
 - metadata: it provides metadata information about the file, such as original filename, filepath, contentType, filesize. You can also use it to store internal metadata extracted from the file in the parsing process, such as number of tables if it is a database, or exif info if it is an image;
 - handler: it will collect SAX events produced by the parser. It is commonly used to collect text extracted from the file that will be indexed or searched for regex patterns by another module. You can also output formatted html, instead of plain text, that can be rendered as a html report of the artifact by the html viewer.
 - context: it provides context information about the parsing, like parser configuration options;
@@ -62,6 +62,11 @@ If the file type is configured to be expanded, IPED will return you an extractor
 ```
 extractor.parseEmbedded(subitemInputStream, handler, subitemMetadata, isHtml);
 ```
+- subitemInputStream: it is the subitem content that you need to extract and send to the extractor, be careful to not hold large contents in memory;
+- handler: it is the same handler used by the parent item;
+- subitemMetadata: it is the subitem metadata that you need to fill in with information provided by the parent container, like internal subitem path, name and dates;
+- isHtml: flag to enable html tags to be sent to the handler, normally set to true;
+
 If the file type is not configured to be expanded, the default extractor (ParsingEmbeddedDocumentExtractor) will be used. It simply parses the subitems, using the right parser, and concatenates their text to the parent container text.
 
 Take a look at iped-parsers module, it contains lots of parsers to be used as examples.
