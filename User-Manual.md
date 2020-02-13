@@ -149,8 +149,11 @@ It is possible to configure an external command line tool to parse a specific ar
      <output-charset>ISO-8859-1</output-charset>
      <!--Number of starting lines of output to be discarded-->
      <firstLinesToIgnore>0</firstLinesToIgnore>
+     <!--If the tool output is a html report, so it will be parsed correctly-->
+     <outputIsHtml>false</outputIsHtml>
   </parser>
 ```
+If you want the tool output to be rendered as HTML report by IPED, even if it is a TXT output, configure the artifact mimetype in **supportedMimes** parameter in **conf/MakePreviewConfig.txt** configuration file.
 
 ## Scripting
 
