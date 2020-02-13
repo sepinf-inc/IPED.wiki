@@ -34,6 +34,10 @@ Profile for automatic data extraction. It automatically extracts data from an ev
 
 # Processing modules
 
+## Hashes
+## Signature Analysis
+## Categorization
+
 ## Container Expansion
 
 The tool is able to expand recursivelly dozens of container formats, including all compressed formats supported by Apache Tika. Other container formats are supported. The 'expandContainers' option in 'IPEDConfig.txt' file controls this behaviour. Bellow is a summary (not up to date) list of supported formats:
@@ -74,10 +78,6 @@ It is possible to configure new carvers in conf/CarverConfig.xml file using head
 If "LED Child Porn database" (explained bellow) is configured, its partial hashes are used by IPED for the hash based data carving, thanks to its author Wladimir Leite, enabled with _enableKFFCarving_ option in _IPEDConfig.txt_. Basically, IPED scans unallocated space, computing hashes of blocks of 512 bytes at sector boundaries. When a block hash matches some MD5_first_512 into the database, the hash of the next 64KB block is computed. If it matches a MD5_first_64K into the database, the hash of the 1MB block is computed if the file size stored in the database is greater than 1MB. If it also matches or if file size is less than 1MB, IPED uses the file size info stored in the database to carve the file.
 
 This technique allows recovering of file formats not recovered by the default data carving module, if the file is present in the database. Furthermore, it allows recovering of partially overwritten files, that had their footer overwritten for example, what is not done by the default carving module by default.
-
-## Hashes
-## Signature Analysis
-## Categorization
 
 ## Database Hash Lookup
 
@@ -123,7 +123,35 @@ The path to photoDNA database must be configured in __photoDNAHashDatabase__ par
 ### Based on categories
 ### Based on keywords
 ## Multicases
+
 ## External Tool Integration
+
+It is possible to configure an external command line tool to parse a specific artifact not supported natively. IPED will automatically run the tool and import its output as a text or html report that will be indexed and searched for regex patterns. You should configure the external tool in **conf/ExternalParser.xml** configuration file. Below is a commented example extracted from the default configuration:
+```
+<parser>
+     <!--Name of the new external parser-->
+     <name>PrefetchParser</name>
+     <!--Windows relative path of the tool. Not needed if on PATH-->
+     <win-tool-path>tools/sccainfo/</win-tool-path>
+     <check>
+       <!--Check command. If it does not work, the parser will be disabled-->
+       <command>sccainfo -V</command>
+       <error-codes>1</error-codes>
+     </check>
+     <!--Command to be executed. ${INPUT} will be replaced by a temp file path of the artifact-->
+     <!--IPED will collect the result from stdin. If the tool output its result to a file, use ${OUTPUT} parameter-->
+     <command>sccainfo ${INPUT}</command>
+     <!--All artifacts with this mime-type will be parsed by the external tool-->
+     <mime-types>
+       <mime-type>application/x-prefetch</mime-type>
+     </mime-types>
+     <!--Charset used in the output by the external tool-->
+     <output-charset>ISO-8859-1</output-charset>
+     <!--Number of starting lines of output to be discarded-->
+     <firstLinesToIgnore>0</firstLinesToIgnore>
+  </parser>
+```
+
 ## Scripting
 
 # Analysis Interface
