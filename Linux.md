@@ -21,6 +21,14 @@ make install
 ```
 After building it should generate a **bindings/java/dist/sleuthkit-4.6.5.jar** artifact. Its path must be configured in **tskJarPath** parameter in IPED LocalConfig.txt file.
 
+If you compiled an original sleuthkit source instead of above fork, you will need to compile iped from source because of https://github.com/lfcnassif/IPED/issues/16 recently fixed. Run:
+```
+git clone https://github.com/lfcnassif/IPED.git
+cd IPED
+mvn install
+```
+It will generate a snapshot version of iped in IPED/target/release folder.
+
 # Additional dependencies
 
 To use all IPED features, the following dependencies should be installed or compiled:
