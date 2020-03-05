@@ -52,7 +52,9 @@ It is recommended to disable Linux swap or to decrease Linux willingness to swap
 
 # IPED Docker
 
-Instead of building or installing all above dependencies, you could try the iped-docker project (https://github.com/iped-docker/iped). Please report any issues found directly to that project.
+Instead of building or installing all above dependencies, you could try the iped-docker project (https://github.com/iped-docker/iped). The docker images are automatically published at https://hub.docker.com/r/ipeddocker/iped/
+
+Please report any issues found directly to that project. 
 
 # Running
 
