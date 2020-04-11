@@ -83,7 +83,7 @@ This technique allows recovering of file formats not recovered by the default da
 
 ### NIST NSRL
 
-To import a [NIST NSRL hash database](https://www.nist.gov/itl/ssd/software-quality-group/national-software-reference-library-nsrl/nsrl-download/current-rds), first you must configure, in the _**LocalConfig.txt**_ file, the _kffDb_ option, where the hash index database will be stored. It is a full path to _kff.db_ file that will be created when you import the database. To import NSRL hashes, download and decompress the NSRL zip file, then use the following command:
+To import a [NIST NSRL hash database](https://www.nist.gov/itl/ssd/software-quality-group/national-software-reference-library-nsrl/nsrl-download/current-rds), first you must configure, in the _**LocalConfig.txt**_ file, the _kffDb_ option, where the hash index database will be stored. It is highly recommended to configure it on a SSD disk, or hash look up will be very slow. It is a full path to _kff.db_ file that will be created when you import the database. To import NSRL hashes, download and decompress the NSRL zip file, then use the following command:
 
 `iped.exe -importkff NSRLFile_parent`
 
@@ -123,6 +123,13 @@ The path to photoDNA database must be configured in __photoDNAHashDatabase__ par
 ### Based on categories
 ### Based on keywords
 ## Multicases
+
+If you want to analyze various cases at the same time, just start the analysis app with command below:
+
+```
+IPEDSearch-App.exe -multicases param
+```
+where **param** is the parent folder containing all case folders you want to analyze, or a txt file containing the fullpaths of all cases, one path per line. Passing a txt file is a bit faster, because IPED don't need to scan subfolders looking for cases, and you can open cases located in different mount points.
 
 ## External Tool Integration
 
