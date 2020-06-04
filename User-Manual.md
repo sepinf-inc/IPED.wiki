@@ -105,6 +105,8 @@ The database is built by one or more of txt files stored inside a directory. Eac
 
 Those partial hashes are used by LED software for fast hash lookup at crime scenes, without the need to compute full file hashes.
 
+If you have the files and want to create your own hash database in this format to use with IPED, you can use the CalcWKFF tool at https://github.com/tc-wleite/CalcWKFF
+
 ### PhotoDNA database
 
 To enable photoDNA database lookup, first you need to put into the plugin folder (optional_jars) all photoDNA jars. If you are Law Enforcement and investigate child exploitation cases, ask for them at iped@dpf.gov.br.
