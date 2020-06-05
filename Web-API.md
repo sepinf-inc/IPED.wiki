@@ -1,15 +1,17 @@
-To start an IPED case (or multicase) in server mode, run java -jar lib/iped-webapi.jar with parameters below.
+To open an IPED case (or multicase) in server mode, run java -jar lib/iped-webapi.jar with parameters below.
 
 # Arguments
 * --host= Address to listen on
 * --port= Port to listen on
 * --sources= An URL or file with a JSON with a specific format: SourceJSON[]
 
-Example of a file specifying two sources:
+Example: java -jar iped-webapi.jar --host=127.0.0.1 --port=1234 --sources=multicases.json
+
+Example of a json specifying two source cases:
 ```
 [
-  {"id":"src1", "path":"./path1/"},
-  {"id":"src2", "path":"./path2/"}
+  {"id":"src1", "path":"./path1/case1"},
+  {"id":"src2", "path":"./path2/case2"}
 ]
 ```
 
