@@ -8,8 +8,8 @@ To start an IPED case (or multicase) in server mode, run java -jar lib/iped-weba
 Example of a file specifying two sources:
 ```
 [
-  {"id"="src1", "path"="./path1/"},
-  {"id"="src2", "path"="./path2/"}
+  {"id":"src1", "path":"./path1/"},
+  {"id":"src2", "path":"./path2/"}
 ]
 ```
 
