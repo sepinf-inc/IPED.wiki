@@ -3,7 +3,7 @@
 * --port= Port to listen on
 * --sources= An URL or file with a JSON with a specific format: SourceJSON[]
 
-Example:
+Example of a file specifying two sources:
 ```
 [
   {"id"="src1", "path"="./path1/"},
