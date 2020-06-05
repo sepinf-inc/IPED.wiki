@@ -1,17 +1,56 @@
-#Web API
+# Arguments
+* --host= Address to listen on
+* --port= Port to listen on
+* --sources= An URL or file with a JSON with a specific format: SourceJSON[]
 
-GET sources/ - listagem de sources (HD previamente processado pelo IPED)
+Example:
+```
+[
+  {"id"="src1", "path"="./path1/"},
+  {"id"="src2", "path"="./path2/"}
+]
+```
 
-GET sources/{sourceID}/ - caminhos do source
+# API
+## Sources
+- GET sources/ - List sources. A source is the directory of a previously processed image.
+- POST sources/ - Add source. Format: SourceJSON
+- GET sources/{sourceID} - Get source's properties
 
-POST docs/ [[sourceID,docID],...] - propriedades de vários documentos
+## Search
+- GET search?q={query}&sourceID={sourceID} - Search documents
 
-GET docs/{sourceID}/ - listagem de ids de documentos
+## Documents
+- GET sources/{sourceID}/docs/{id} - Get document's properties
+- GET sources/{sourceID}/docs/{id}/content - Get document's raw content
+- GET sources/{sourceID}/docs/{id}/text - Get document's content converted as text
+- GET sources/{sourceID}/docs/{id}/thumb - Get document's thumbnail
 
-GET docs/{sourceID}/{docID}/ - propriedades do documento em JSON
+## Bookmarks
+- GET bookmarks - List bookmarks
+- GET bookmarks/{bookmark} - List bookmark documents
+- PUT bookmarks/{bookmark}/add - Add documents to bookmark. Format: DocIDJSON[]
+- PUT bookmarks/{bookmark}/remove - Remove documents to bookmark. Format: DocIDJSON[]
+- POST bookmarks/{bookmark} - Create bookmark
+- DELETE bookmarks/{bookmark} - Delete bookmark
+- PUT bookmarks/{old}/rename/{new} - Rename bookmark
 
-GET docs/{sourceID}/{docID}/content - documento original
+## Categories
+- GET categories - List categories
 
-GET docs/{sourceID}/{docID}/text - documento convertido para txt
+## Selection
+- GET selection - List selected documents
+- PUT selection/add - Add documents to selection. Format: DocIDJSON[]
+- DELETE selection/remove - Remove documents from selection. Format: DocIDJSON[]
 
-GET search/{sourceID}/?q={q}&source={source1}&source={...sourceN} - listagem de ids encontrados na busca
+# Formats
+
+## SourceJSON
+- {id, path}
+
+## SourceJSON[]
+- [{id,path},...]
+
+## DocIDJSON[]
+- [{source, id}, ...]
+
