@@ -1,3 +1,5 @@
+To start an IPED case (or multicase) in server mode, run java -jar lib/iped-webapi.jar with parameters below.
+
 # Arguments
 * --host= Address to listen on
 * --port= Port to listen on
