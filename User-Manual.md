@@ -6,7 +6,7 @@ The tool comes with some pre built-in profiles. Each profile has different optio
 
 `iped.exe -d image.dd -o output -profile profile`
 
-If you does not specify a profile, the default one will be used. Bellow there is a summary of the built-in profiles.
+If you do not specify a profile, the default one will be used. Bellow there is a summary of the built-in profiles.
 
 ### default
 
