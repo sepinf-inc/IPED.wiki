@@ -69,4 +69,4 @@ extractor.parseEmbedded(subitemInputStream, handler, subitemMetadata, isHtml);
 
 If the file type is not configured to be expanded, the default extractor (ParsingEmbeddedDocumentExtractor) will be used. It simply parses the subitems, using the right parser, and concatenates their text to the parent container text.
 
-Take a look at iped-parsers module, it contains lots of parsers to be used as examples.
+Take a look at iped-parsers module, it contains lots of parsers to be used as examples. You can start looking at MboxParser (a container one) and LNKParser (extracts text).
