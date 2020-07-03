@@ -46,7 +46,7 @@ public void parse(InputStream stream, ContentHandler handler, Metadata metadata,
 ```
 must do the hard work of file decoding. Below the parameters are detailed:
 
-- stream: it is the file content inputStream that will be processed, not hold in memory to not use all your heap;
+- stream: it is the file content inputStream that will be processed, be careful to not hold all file content in memory if it is large;
 - metadata: it provides metadata information about the file, such as original filename, filepath, contentType, filesize. You can also use it to store internal metadata extracted from the file in the parsing process, such as number of tables if it is a database, or exif info if it is an image;
 - handler: it will collect SAX events produced by the parser. It is commonly used to collect text extracted from the file that will be indexed or searched for regex patterns by another module. You can also output formatted html, instead of plain text, that can be rendered as a html report of the artifact by the html viewer.
 - context: it provides context information about the parsing, like parser configuration options;
