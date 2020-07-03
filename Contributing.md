@@ -32,7 +32,7 @@ New Category = application/x-new-mimetype
 
 If you are lucky and know a command line tool that already decodes the new artifact, you can configure IPED to automatically run that tool and import its output in conf/ExternalParsers.xml file. See details in [User Manual](https://github.com/lfcnassif/IPED/wiki/User-Manual#External-Tool-Integration)
 
-If not, you will need to create a new java parser implementing **org.apache.tika.parser.AbstractParser** interface and install your new parser in conf/ParserConfig.xml. AbstractParser interface has 2 methods:
+If not, you will need to create a new java parser implementing **org.apache.tika.parser.AbstractParser** interface and install your new parser in conf/ParserConfig.xml. Parsers should be immutable, so they will be thread-safe. AbstractParser interface has 2 methods:
 ```
 public Set<MediaType> getSupportedTypes(ParseContext context){
     return MediaType.parse("application/x-new-mimetype");
