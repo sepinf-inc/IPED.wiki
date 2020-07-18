@@ -39,6 +39,7 @@ To use all IPED features, the following dependencies should be installed or comp
 - libevt-utils (https://github.com/libyal/libevt) and libevtx-utils (https://github.com/libyal/libevtx) to decode Windows event logs
 - rifiuti and rifiuti2 do decode Windows recycle bin files (https://github.com/abelcheung/rifiuti2)
 - Compile libagdb to decode Windows Superfetch files (https://github.com/libyal/libagdb)
+- Install graphviz for graph layout options to work (apt-get install graphviz)
 
 It is recommended to disable Linux swap or to decrease Linux willingness to swap (set swappiness = 10). Most distributions prefer to prioritize IO cache, and as hundreds or thousands of gigabytes are read from images while they are ingested, some processes, like those related to X11, could be paged to disk, freezing your system GUI.
 
