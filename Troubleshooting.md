@@ -12,7 +12,9 @@ If none of the solutions above work, maybe the memory leak was caused by an inte
 
 # Processing frozen
 
-It rarely occurs, because problematic modules already have timeout control. But, sometimes, new version of libraries have new bugs and very simple tasks, without timeout control, like checking file signatures, could freeze. It will be solved in the future when timeout control is generalized for all modules. Please report the issue, taking a screenshot of the processing window and a thread dump (using jvisualvm or jstack) and attach them to the new issue.
+It rarely occurs, because problematic modules already have timeout control. But, sometimes, new version of libraries have new bugs and very simple tasks, without timeout control, like checking file signatures, could freeze. It will be solved in the future when timeout control is generalized for all modules.
+
+Please report the issue, taking a screenshot of the processing window and a thread dump of iped process (using jvisualvm or jstack) and attach them to the new issue.
 
 For now, to workaround the problem, take the fullpath of the problematic file from the processing window and create a conf/scripts/IgnoreFile.js script (based on conf/scripts/ExampleScriptTask.js) with a rule like below to ignore the file:
 
