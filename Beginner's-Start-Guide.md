@@ -1,6 +1,6 @@
 If you are on a Linux system, please first refer to the [Linux section](https://github.com/lfcnassif/IPED/wiki/Linux). After that, use `java -jar iped.jar` instead of `iped.exe` for all commands below.
 
-# Basic Configuration (optional)
+# Basic Configuration (recommended)
 
 After you have built or downloaded the tool, it is recommended to set up its local configuration file _LocalConfig.txt_. It basically contains environment information about your computer.
 
