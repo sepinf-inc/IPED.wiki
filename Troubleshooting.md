@@ -25,7 +25,7 @@ function process(item){
     }
 }
 ```
-That script must be installed as the **first** task in profiles/[lang]/conf/TaskInstaller.xml so other modules will not try to process the file. Starting with version 3.18, you can stop and resume processing from last commit point with --continue option. Older versions do not have resume support and you will need to restart the processing from beginning.
+That script must be installed as the **first** task in profiles/[locale]/[profile]/conf/TaskInstaller.xml so other modules will not try to process the file. Starting with version 3.18, you can stop and resume processing from last commit point with --continue option. Older versions do not have resume support and you will need to restart the processing from beginning.
 
 # JVM Crashes
 
