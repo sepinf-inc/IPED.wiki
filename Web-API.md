@@ -12,8 +12,8 @@ java -jar iped-webapi.jar --host=127.0.0.1 --port=1234 --sources=multicases.json
 Example of a json specifying two source cases:
 ```
 [
-  {"id":"src1", "path":"./path1/case1"},
-  {"id":"src2", "path":"./path2/case2"}
+  {"id":"src1", "path":"/path1/case1"},
+  {"id":"src2", "path":"/path2/case2"}
 ]
 ```
 
