@@ -2,7 +2,7 @@
 
 This kind of issue is often caused when files are parsed by third party libraries with bugs or that were not coded to deal with truncated or corrupted data, commonly recovered by forensic softwares.
 
-To solve it, try to turn on **enableExternalParsing** option inside profiles/[lang]/conf/AdvancedConfig.txt. This option will do file parsing in external processes, isolating these problems from the main application. So only the external processes will crash, not the main process, and they will be restarted.
+To solve it, try to turn on **enableExternalParsing** option inside profiles/[lang]/[profile]/conf/AdvancedConfig.txt. This option will do file parsing in external processes, isolating these problems from the main application. So only the external processes will crash, not the main process, and they will be restarted.
 
 Paradoxically this option needs more memory. By default, each processing thread will start one external parsing process with a maximum of 512MB of heap. The maximum heap size and number of external parsing processes can be adjusted with **externalParsingMaxMem** and **numExternalParsers** options.
 
@@ -47,7 +47,7 @@ Rarely the java virtual machine may crash with a message like this:
 ```
 When it happens a file named hs_err_pidXXX.log is created with error details in user current directory.
 
-Often this error is caused by bugs in native libraries, sometimes in The Sleuthkit. It can be solved by enabling **robustImageReading** option in profiles/[lang]/conf/AdvancedConfig.txt. It will open and use external processes to read image (dd/e01) contents. If sleuthkit crashes, only the auxiliary processes will crash, and will be restarted by the main process. You can adjust the number of external processes with **numImageReaders** option.
+Often this error is caused by bugs in native libraries, sometimes in The Sleuthkit. It can be solved by enabling **robustImageReading** option in profiles/[lang]/[profile]/conf/AdvancedConfig.txt. It will open and use external processes to read image (dd/e01) contents. If sleuthkit crashes, only the auxiliary processes will crash, and will be restarted by the main process. You can adjust the number of external processes with **numImageReaders** option.
 
 Note: A very good side effect of enabling **robustImageReading** is that processing E01 images will be a lot faster, because file uncompression will be done in parallel by all external processes. Without it, sleuthkit must synchronize all reads from E01 images because libewf is not thread safe.
 
