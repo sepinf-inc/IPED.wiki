@@ -2,11 +2,13 @@
 
 This kind of issue is often caused when files are parsed by third party libraries with bugs or that were not coded to deal with truncated or corrupted data, commonly recovered by forensic softwares.
 
-To solve it, try to turn on **enableExternalParsing** option inside profiles/[lang]/[profile]/conf/AdvancedConfig.txt. This option will do file parsing in external processes, isolating these problems from the main application. So only the external processes will crash, not the main process, and they will be restarted.
+Sometimes it is possible to workaround the OutOfMemoryError (OOME) by increasing the max heap memory used by the application. Usually, the Java Virtual Machine by default allocates a maximum of 1/4 of your physical memory as heap. You can increase it running, for example, `java -Xmx8G -jar iped.jar` instead of `iped.exe`, to allow IPED to use a maximum of 8GB of RAM as heap.
+
+In other cases, increasing the max heap size is not enough. A corrupted file can cause a third party library to leak memory in a loop, eventually using all heap available. To solve it try to turn on **enableExternalParsing** option inside profiles/[lang]/[profile]/conf/AdvancedConfig.txt. This option will do file parsing in external processes, isolating OOM problems from the main application. So only the external processes will crash, not the main process, and they will be restarted.
 
 Paradoxically this option needs more memory. By default, each processing thread will start one external parsing process with a maximum of 512MB of heap. The maximum heap size and number of external parsing processes can be adjusted with **externalParsingMaxMem** and **numExternalParsers** options.
 
-In some very rare cases, it was observed that **robustImageReading** option, explained below, exhausted the native system memory (OutOfMemoryError: native memory allocation (malloc) failed or OutOfMemoryError: native memory exhausted) because of Sleuthkit memory leaks. Try to disable that option.
+In some very rare cases, it was observed that **robustImageReading** option, explained below, exhausted the native system memory (OutOfMemoryError: native memory allocation (malloc) failed or OutOfMemoryError: native memory exhausted) because of Sleuthkit memory leaks. If you get an error like that, try to disable that option.
 
 If none of the solutions above work, maybe the memory leak was caused by an internal IPED module. Please, check if a *.hprof heap dump file was created in your current directory. If not, run the processing again with -XX:+HeapDumpOnOutOfMemoryError java option. Open an issue, attach the processing log and a link to the compressed heap dump, it will be too large to attach to the issue.
 
