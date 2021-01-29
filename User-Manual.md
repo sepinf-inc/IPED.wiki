@@ -38,7 +38,7 @@ If you want to send the case (and evidence) to be analyzed by other person (e.g.
 
 This only works if the output folder is set on the same drive letter where the evidence is stored. If they are different, it is impossible to derivate a relative path from case -> evidence and absolute paths will be stored.
 
-If you used different drives for output folder and evidence at processing time because of performance considerations, you can move the evidence to the case folder or to some of its parents, keeping some (last) part of the original evidence path, so IPED will try to find the evidence using different path combinations. For example, if you used the paths below:
+If you used different drives for output folder and evidence at processing time because of performance considerations, you can move the evidence to the case folder or to one of its parents, keeping some (last) part of the original evidence path, so IPED will try to find the evidence using different path combinations. For example, if you used the paths below:
 * case: a:\b\c\case
 * evidence: d:\e\f\evidence
 
