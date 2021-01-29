@@ -32,6 +32,32 @@ Like the fastmode, but index file content of some file formats (office, pdf, htm
 
 Profile for automatic data extraction. It automatically extracts data from an evidence, generates a HTML report and a portable case with file categories configured in _profiles/lang/blind/conf/CategoriesToExport.txt_ OR files containing keywords or regexes defined in _profiles/lang/blind/conf/KeywordsToExport.txt_
 
+## --portable
+
+If you want to send the case (and evidence) to be analyzed by other person (e.g. examiner -> investigator) or if you simply want to analyze the case from other computer, you can use the `--portable` command line option, then IPED will store relative paths to evidences instead of absolute paths, so they can be found without problems independently of the mount point (drive letter).
+
+This only works if the output folder is set on the same drive letter where the evidence is stored. If they are different, it is impossible to derivate a relative path from case -> evidence and absolute paths will be stored.
+
+If you used different drives for output folder and evidence at processing time because of performance considerations, you can move the evidence to the case folder or to some of its parents, keeping some (last) part of the original evidence path, so IPED will try to find the evidence using different path combinations. For example, if you used the paths below:
+* case: a:\b\c\case
+* evidence: d:\e\f\evidence
+
+The evidence will be searched for in the following paths:
+* a:\b\c\case\evidence
+* a:\b\c\case\f\evidence
+* a:\b\c\case\e\f\evidence
+* a:\b\c\evidence
+* a:\b\c\f\evidence
+* a:\b\c\e\f\evidence
+* a:\b\evidence
+* a:\b\f\evidence
+* a:\b\e\f\evidence
+* a:\evidence
+* a:\f\evidence
+* a:\e\f\evidence
+
+If the evidence is not found, a dialog asking for the new path will be shown.
+
 # Processing modules
 
 ## Hashes
