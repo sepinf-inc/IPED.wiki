@@ -42,7 +42,7 @@ If you used different drives for output folder and evidence at processing time b
 * case: a:\b\c\case
 * evidence: d:\e\f\evidence
 
-The evidence will be searched for in the following paths:
+If not found, the evidence will be searched for in the following paths:
 * a:\b\c\case\evidence
 * a:\b\c\case\f\evidence
 * a:\b\c\case\e\f\evidence
@@ -56,7 +56,7 @@ The evidence will be searched for in the following paths:
 * a:\f\evidence
 * a:\e\f\evidence
 
-If the evidence is not found, a dialog asking for the new path will be shown.
+If the evidence is not found again, a dialog asking for the new path will be shown.
 
 # Processing modules
 
