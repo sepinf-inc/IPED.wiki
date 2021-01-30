@@ -18,7 +18,7 @@ All features enabled in default profile, plus data carving, file slack and unall
 
 ### pedo
 
-All features of forensic are enabled, plus nudity detection, photoDNA (if you are law enforcement, contact sepinf.inc@dpf.gov.br), [child porn hash database](https://github.com/lfcnassif/IPED/wiki/Child-porn-hashes-and-KFFCarving) lookup, child porn hash database based data carving and emule known.met carving. Data carving for videos is also enhanced.
+All features of forensic are enabled, plus nudity detection, photoDNA, [child porn hash database](https://github.com/lfcnassif/IPED/wiki/Child-porn-hashes-and-KFFCarving) lookup, child porn hash database based data carving and emule known.met carving. Data carving for videos is also enhanced.
 
 ### fastmode
 
@@ -61,7 +61,13 @@ If the evidence is not found again, a dialog asking for the new path will be sho
 # Processing modules
 
 ## Hashes
+
+Currently the following hash algorithms are supported: md5, sha-1, sha-256, sha-512, edonkey, photoDNA (if you are law enforcement, ask the plugin to iped@dpf.gov.br).
+
+Note sha-256 must be enabled to WhatsApp chat attachments be linked to their conversations.
+
 ## Signature Analysis
+
 ## Categorization
 
 ## Container Expansion
@@ -138,6 +144,10 @@ If you have the files and want to create your own hash database in this format t
 To enable photoDNA database lookup, first you need to put into the plugin folder (optional_jars) all photoDNA jars. If you are Law Enforcement and investigate child exploitation cases, ask for them at iped@dpf.gov.br.
 
 The path to photoDNA database must be configured in __photoDNAHashDatabase__ parameter in __LocalConfig.txt__ file. The database format is simply one photoDNA per line. It may have other file info in the same line (eg: file name, md5), * should be used as separator.
+
+### ProjectVIC
+
+ProjectVIC hashset is also supported. Please contact ProjectVIC to ask for their hash database. You can configure the hashset json in "projectVicHashSetPath" in LocalConfig.txt file. If you have photoDNA plugin installed, ProjectVIC photoDNA hashes will also be loaded and available for look up while processing.
 
 ## Encryption Detection
 ## Indexing
