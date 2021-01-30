@@ -157,7 +157,7 @@ The path to photoDNA database must be configured in __photoDNAHashDatabase__ par
 
 ### ProjectVIC
 
-ProjectVIC hashset is also supported. Please contact ProjectVIC to ask for their hash database. You can configure the hashset json in "projectVicHashSetPath" in LocalConfig.txt file. If you have photoDNA plugin installed, ProjectVIC photoDNA hashes will also be loaded and available for look up while processing.
+ProjectVIC hashset is also supported. Please contact ProjectVIC to ask for their hash database. You can configure the hashset json in `projectVicHashSetPath` in LocalConfig.txt file and enable the hash look up in `enableProjectVicHashLookup` in IPEDConfig.txt file. If you have photoDNA plugin installed, ProjectVIC photoDNA hashes will also be loaded and available for look up while processing.
 
 ## Encryption Detection
 ## Indexing
