@@ -58,6 +58,16 @@ If not found, the evidence will be searched for in the following paths:
 
 If the evidence is not found again, a dialog asking for the new path will be shown.
 
+## --continue and --restart
+
+Starting with version 3.18, it is possible to resume a stopped or aborted processing, for example, because of abrupt energy shutdown, system restarting after update, or maybe some out of memory or bug causing the processing to abort.
+
+By default, the application does a commit every 30min, this can be changed in "commitIntervalSeconds" param in "AdvancedConfig.txt" file (be careful to not decrease it too much). If a processing aborts after the first commit, now the evidence will added to the case in an incomplete state, just with some subset of the items and you must continue or restart the processing.
+
+If you want to resume a aborted processing, just repeat the exact same command line and add `--continue` to the end. The aplication will "resume" the processing from last commit point (actually it will skip already commited items, this can take some few seconds or minutes).
+
+If you want to discard the last incomplete processing and restart from beginning, just repeat the exact same command line and add `--restart` to the end. This is useful if you are appending a new evidence to an existing case with other evidences processed before and want to restart just the processing of the last evidence. If a single case evidence aborted and you want to restart, it is better to delete the case and start from scratch instead of using `--restart`, although you could.
+
 # Processing modules
 
 ## Hashes
