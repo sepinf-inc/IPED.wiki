@@ -49,7 +49,7 @@ Rarely the java virtual machine may crash with a message like this:
 ```
 When it happens a file named hs_err_pidXXX.log is created with error details in user current directory.
 
-Often this error is caused by bugs in native libraries, sometimes in The Sleuthkit. It can be solved by enabling **robustImageReading** option in profiles/[lang]/[profile]/conf/AdvancedConfig.txt. It will open and use external processes to read image (dd/e01) contents. If sleuthkit crashes, only the auxiliary processes will crash, and will be restarted by the main process. You can adjust the number of external processes with **numImageReaders** option.
+This error is usually caused by bugs in native libraries, most times in The Sleuthkit. It can be solved by enabling **robustImageReading** option in profiles/[lang]/[profile]/conf/AdvancedConfig.txt. It will open and use external processes to read image (dd/e01) contents. If sleuthkit crashes, only the auxiliary processes will crash, and will be restarted by the main process. You can adjust the number of external processes with **numImageReaders** option.
 
 Note: A very good side effect of enabling **robustImageReading** is that processing E01 images will be a lot faster, because file uncompression will be done in parallel by all external processes. Without it, sleuthkit must synchronize all reads from E01 images because libewf is not thread safe.
 
