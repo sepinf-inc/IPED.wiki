@@ -62,7 +62,7 @@ If the evidence is not found again, a dialog asking for the new path will be sho
 
 ## Hashes
 
-Currently the following hash algorithms are supported: md5, sha-1, sha-256, sha-512, edonkey, photoDNA (if you are law enforcement, ask the plugin to iped@dpf.gov.br).
+Currently the following hash algorithms are supported: md5, sha-1, sha-256, sha-512, edonkey, photoDNA (if you are law enforcement and investigate child abuse cases, ask the plugin to iped@dpf.gov.br).
 
 Note sha-256 must be enabled to WhatsApp chat attachments be linked to their conversations.
 
