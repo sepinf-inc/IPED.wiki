@@ -78,6 +78,10 @@ Note sha-256 must be enabled to WhatsApp chat attachments be linked to their con
 
 ## Signature Analysis
 
+IPED uses the Apache Tika library to do file signature and type checking. Take a look at [tika-mimetypes.xml](https://github.com/apache/tika/blob/master/tika-core/src/main/resources/org/apache/tika/mime/tika-mimetypes.xml) for the default file types and signatures supported by Apache Tika.
+
+Furthermore, IPED has its own custom signature definitions to complement the Tika supported list. It can be found at [conf/CustomSignatures.xml](https://github.com/sepinf-inc/IPED/blob/master/iped-app/resources/config/conf/CustomSignatures.xml)
+
 ## Categorization
 
 ## Container Expansion
