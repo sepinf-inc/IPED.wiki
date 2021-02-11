@@ -176,7 +176,7 @@ ProjectVIC hashset is also supported. Please contact ProjectVIC to ask for their
 ### Based on keywords
 ## Multicases
 
-If you want to analyze various cases at the same time, just start the analysis app with command below:
+If you want to analyze many cases at the same time, open a terminal inside some of your cases folder and start the analysis app with command below:
 
 ```
 IPEDSearch-App.exe -multicases param
