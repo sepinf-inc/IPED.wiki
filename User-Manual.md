@@ -176,6 +176,8 @@ ProjectVIC hashset is also supported. Please contact ProjectVIC to ask for their
 ## Similar Document Search
 ## Similar Image Search
 ## Nudity Detection
+### LED random forests algorithm
+### Yahoo OpenNSFW algorithm
 ## Automatic file extraction
 ### Based on categories
 ### Based on keywords
