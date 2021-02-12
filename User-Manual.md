@@ -80,9 +80,13 @@ Note sha-256 must be enabled to WhatsApp chat attachments be linked to their con
 
 IPED uses the Apache Tika library to do file signature and type checking. Take a look at [tika-mimetypes.xml](https://github.com/apache/tika/blob/master/tika-core/src/main/resources/org/apache/tika/mime/tika-mimetypes.xml) for the default file types and signatures supported by Apache Tika.
 
-Furthermore, IPED has its own custom signature definitions to complement the Tika supported list. It can be found at [conf/CustomSignatures.xml](https://github.com/sepinf-inc/IPED/blob/master/iped-app/resources/config/conf/CustomSignatures.xml)
+Furthermore, IPED has its own custom signature definitions to complement the Tika supported list. It can be found at [profiles/[locale]/[profile]/conf/CustomSignatures.xml](https://github.com/sepinf-inc/IPED/blob/master/iped-app/resources/config/conf/CustomSignatures.xml)
 
 ## Categorization
+
+Based on file types (mimetypes) detected by the signature analysis module, IPED classifies case items in a set of categories defined at `profiles/[locale]/[profile]/conf/CategoriesByTypeConfig.txt`. You can create new categories with new mimetypes defined in `conf/CustomSignatures.xml`, break existing ones, or merge some if desired. The category hierarchy is defined in `conf/CategoryHierarchy.txt` config file. Those two files will be merged in the future maybe in a single xml or json file.
+
+Besides that, you can also create some categorization rules based on file properties like name, path, type, dates, size or a combination of them using javascript language. There are some pre-defined rules in `profiles/[locale]/[profile]/conf/scripts/RefineCategoryTask.js`, e.g. if the file is in $recycle.bin it is added to "Windows Recycle" category. Check that file for more examples.
 
 ## Container Expansion
 
