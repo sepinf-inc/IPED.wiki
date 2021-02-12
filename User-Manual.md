@@ -169,15 +169,17 @@ ProjectVIC hashset is also supported. Please contact ProjectVIC to ask for their
 
 ## Python Modules
 
-If you want to use python modules, first install python-3.8.x (include it in your PATH env var) then install jep (pip install jep). You also need to include jep.dll(.so) in PATH (usually C:\Users\XXX\AppData\Roaming\Python\Python38\site-packages\jep) or LD_LIBRARY_PATH on Linux.
+If you want to use python modules, first install python-3.8.x (check "include in PATH") then install jep (pip install jep). You also need to include jep.dll(.so) in PATH env var (usually C:\Users\XXX\AppData\Roaming\Python\Python38\site-packages\jep) or LD_LIBRARY_PATH on Linux.
 
 Different modules will need different dependencies to be installed, see below:
 
 #### YahooNSFWNudityDetection
 
-pip install keras
-pip install tensorflow
-pip install pillow
+* pip install keras
+* pip install tensorflow
+* pip install pillow
+
+Tested on Windows with python 3.8.6, pillow 8.1.0, keras 2.4.3, tensorflow 2.4.1.
 
 ## Encryption Detection
 ## Indexing
