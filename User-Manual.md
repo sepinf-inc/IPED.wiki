@@ -167,6 +167,18 @@ The path to photoDNA database must be configured in __photoDNAHashDatabase__ par
 
 ProjectVIC hashset is also supported. Please contact ProjectVIC to ask for their hash database. You can configure the hashset json in `projectVicHashSetPath` in LocalConfig.txt file and enable the hash look up in `enableProjectVicHashLookup` in IPEDConfig.txt file. If you have photoDNA plugin installed, ProjectVIC photoDNA hashes will also be loaded and available for look up while processing.
 
+## Python Modules
+
+If you want to use python modules, first install python-3.8.x (include it in your PATH env var) then install jep (pip install jep). You also need to include jep.dll(.so) in PATH (usually C:\Users\XXX\AppData\Roaming\Python\Python38\site-packages\jep) or LD_LIBRARY_PATH on Linux.
+
+Different modules will need different dependencies to be installed, see below:
+
+#### YahooNSFWNudityDetection
+
+pip install keras
+pip install tensorflow
+pip install pillow
+
 ## Encryption Detection
 ## Indexing
 ## OCR
