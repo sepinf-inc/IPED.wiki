@@ -208,13 +208,15 @@ Before indexing files, file content is decoded to extract the text to be indexed
 
 ## OCR
 
-IPED uses the tesseract OCR engine to recognize text in images and scanned PDF files. By default, the portuguese dictionary is used, which has a superset of chars than english. If you want to add other language dictionary, download it from https://tesseract-ocr.github.io/tessdoc/Data-Files.html and put in `tools/tesseract/tessdata` folder. After that, you can change the language in `OCRLanguage` option in conf/AdvancedConfig.txt file.
+IPED uses the Tesseract 4 OCR engine to recognize text in images and scanned PDF files. By default, the portuguese dictionary is used, which has a superset of chars than english. If you want to add other language dictionary, download it from https://tesseract-ocr.github.io/tessdoc/Data-Files.html and put in `tools/tesseract/tessdata` folder. After that, you can change the language in `OCRLanguage` option in conf/AdvancedConfig.txt file.
 
-The OCR module is very slow. It usually takes 4s per thread to process 1 image/page depending on hardware. The processing time with OCR on can increase from hours to days.
+The OCR module is very slow. It usually takes about 4s per thread to process 1 image/page depending on hardware. The processing time of a case with OCR enabled can increase from some hours to days.
 
-The results are very dependent of image quality, resolution, font size and style. If you are not getting the expected results, try to use the ~ wildcard modifier in your search terms (like john~2) it will search for similar words with at most 2 chars mismatching the original term.
+The results are very dependent of image quality, resolution, font size and style. If you are not getting the expected results, try to use the ~ wildcard modifier in your search terms, like `john~2`, it will search for similar words with at most 2 chars mismatching the original term.
 
-There is also a deprecated -ocr command line option. It is used to restrict the OCR to some file category of your case, instead of running on all supported formats.
+There is also a deprecated `-ocr category` command line option. It is used to restrict the OCR to some file category when processing the case or bookmark when creating the report, instead of running on all supported formats.
+
+The OCR of PDFs by default just process PDFs with less than 100 chars per page, the goal is to OCR primarily scanned documents. If you want to OCR every image in PDFs, turn `processImagesInPDFs` option on in `conf/AdvancedConfig.txt` file.
 
 ## Image and Video Thumbnails
 ## Language detection
