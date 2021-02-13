@@ -207,6 +207,15 @@ You can add additional chars to be indexed in the `extraCharsToIndex` option in 
 Before indexing files, file content is decoded to extract the text to be indexed by dozens of file parsers. The text of unallocated, unknown, corrupted or files without a specific parser is extracted using an internal "strings" implementation able to extract Latin1 scripts encoded in windows-1252, UTF-8 or UTF-16, even if those encodings are mixed into the same file. Other scripts are not supported by the generic strings extractor currently.
 
 ## OCR
+
+IPED uses the tesseract OCR engine to recognize text in images and scanned PDF files. By default, the portuguese dictionary is used, which has a superset of chars than english. If you want to add other language dictionary, download it from https://tesseract-ocr.github.io/tessdoc/Data-Files.html and put in `tools/tesseract/tessdata` folder. After that, you can change the language in `OCRLanguage` option in conf/AdvancedConfig.txt file.
+
+The OCR module is very slow. It usually takes 4s per thread to process 1 image/page depending on hardware. The processing time with OCR on can increase from hours to days.
+
+The results are very dependent of image quality, resolution, font size and style. If you are not getting the expected results, try to use the ~ wildcard modifier in your search terms (like john~2) it will search for similar words with at most 2 chars mismatching the original term.
+
+There is also a deprecated -ocr command line option. It is used to restrict the OCR to some file category of your case, instead of running on all supported formats.
+
 ## Image and Video Thumbnails
 ## Language detection
 ## Named entity recognition
