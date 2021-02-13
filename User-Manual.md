@@ -6,29 +6,29 @@ The tool comes with some pre built-in profiles. Each profile has different optio
 
 `iped.exe -d image.dd -o output -profile profile`
 
-If you do not specify a profile, the default one will be used. Bellow there is a summary of the built-in profiles.
+If you do not specify a profile, the default one will be used. Below there is a summary of the built-in profiles.
 
-### default
+* default
 
 Default features are enabled, like hash computation, signature analysis, container expansion, file indexing, thumbnail generation and regex scanning. Data carving is not enabled. File slacks and unallocated space are not processed. Although, file recovery based on file system tables is done.
 
-### forensic
+* forensic
 
 All features enabled in default profile, plus data carving, file slack and unallocated space processing. NSRL hash database lookup is also enabled, you need to configure NSRL hash index database, refer to [NIST NSRL Importing](https://github.com/lfcnassif/IPED/wiki/User-Manual#NIST-NSRL)
 
-### pedo
+* pedo
 
 All features of forensic are enabled, plus nudity detection, photoDNA, [child porn hash database](https://github.com/lfcnassif/IPED/wiki/Child-porn-hashes-and-KFFCarving) lookup, child porn hash database based data carving and emule known.met carving. Data carving for videos is also enhanced.
 
-### fastmode
+* fastmode
 
 Fastest processing mode to be used at crime scenes to preview data. All features that need access to file content are disabled, like hash computation, signature analysis, indexing, carving, regex scanning, thumbnail generation. It basically does ls on file system tree. But files are still categorized based on extension, you can preview file content, browse file system tree, use the image gallery and apply filters based on any file metadata, like name, path, size or mac times.
 
-### triage
+* triage
 
 Like the fastmode, but index file content of some file formats (office, pdf, html, emails, txt...) in common user directories. Some folders, like those containing system files, are not included in case. So you can do some index searches in triage scenarios. Time to finish processing is very unpredictable, depends a lot on user data volume. This profile is considered experimental to be used in the field, still unstable when executed in computers with limited resources.
 
-### blind
+* blind
 
 Profile for automatic data extraction. It automatically extracts data from an evidence, generates a HTML report and a portable case with file categories configured in _profiles/lang/blind/conf/CategoriesToExport.txt_ OR files containing keywords or regexes defined in _profiles/lang/blind/conf/KeywordsToExport.txt_
 
@@ -103,7 +103,7 @@ The conf/CategoriesToExpand.txt configuration file controls the categories that 
 
 ## Regex Scan
 
-IPED has a regex scan module that searches for bult-in or customizable regex patterns in all text extracted after file parsing. Like the data carving module, an unique finite state machine is built with all regex patterns and scanning usually takes only 2% of total processing time. Currently there are regexes for emails, urls, ip addresses, credit card numbers, swift codes, money values, bitcoin and monero wallets.
+IPED has a regex scan module that searches for bult-in or customizable regex patterns in all text extracted after file parsing. Like the data carving module, an unique finite state machine is built with all regex patterns and scanning usually takes only 2% of total processing time. Currently there are regexes for emails, urls, ip addresses, credit card numbers, swift codes, money values, bitcoin, bitcoin cash, ripple, ethereum and monero wallet, and bitcoin private keys.
 
 It is possible to write regex validators, to verify checksums, using javascript to discard false positives found by regexes. For example, there is a validator for bitcoin wallets, resulting in very few false positives.
 
@@ -169,7 +169,7 @@ ProjectVIC hashset is also supported. Please contact ProjectVIC to ask for their
 
 ## Python Modules
 
-If you want to use python modules, first install python-3.8.x (check "include in PATH") then install jep (pip install jep). You also need to include jep.dll(.so) in PATH env var (usually C:\Users\XXX\AppData\Roaming\Python\Python38\site-packages\jep) or LD_LIBRARY_PATH on Linux.
+If you want to use python modules, first install python-3.8.x (check "include in PATH" when installing) then install jep (pip install jep). You also need to include jep.dll(.so) in PATH env var (usually C:\Users\XXX\AppData\Roaming\Python\Python38\site-packages\jep) or LD_LIBRARY_PATH on Linux.
 
 Different modules will need different dependencies to be installed, see below:
 
@@ -182,7 +182,30 @@ Different modules will need different dependencies to be installed, see below:
 Tested on Windows with python 3.8.6, pillow 8.1.0, keras 2.4.3, tensorflow 2.4.1.
 
 ## Encryption Detection
+
+The tool has encryption detection for some specific file types:
+
+* Microsoft Office formats and Libre Office formats
+* Compressed formats like zip, rar, 7zip
+* PDF
+* PST
+
+The detected files can be listed using the "Encrypted Files" filter in the analysis interface.
+
+For other formats there is a generic entropy test module. The results can be checked using "Possibly Encrypted (entropy)" filter. This entropy filter can give false positives e.g. for compressed data with high compression ratio.
+
 ## Indexing
+
+The tool uses the Apache Lucene library to index file content and metadata. Please check the search syntax at [lucene site](https://lucene.apache.org/core/2_9_4/queryparsersyntax.html)
+
+Although accents are ignored when indexing, we recommend using them in your searches because some file viewers will highlight the hits better if you include the original accents (words without accents will be highlighted too).
+
+By default, just numbers and letters are indexed, so only them could be used in a search query. Other chars are considered word separators and are "converted to space" before indexing.
+
+You can add additional chars to be indexed in the `extraCharsToIndex` option in conf/AdvancedConfig.txt file. Indexing extra chars is useful to export a more powerful case dictionary to be used in password attacks, the default dictionary includes just indexed chars (numbers and letters). Disabling lowercase conversion can also improve your words dictionary. But be very careful, searches will become case sensitive and if you index for example @ searches for john will not return john@email.com you will have to search for john*
+
+Before indexing files, file content is decoded to extract the text to be indexed by dozens of file parsers. The text of unallocated, unknown, corrupted or files without a specific parser is extracted using an internal "strings" implementation able to extract Latin1 scripts encoded in windows-1252, UTF-8 or UTF-16, even if those encodings are mixed into the same file. Other scripts are not supported by the generic strings extractor currently.
+
 ## OCR
 ## Image and Video Thumbnails
 ## Language detection
