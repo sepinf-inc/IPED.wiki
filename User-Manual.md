@@ -169,7 +169,7 @@ ProjectVIC hashset is also supported. Please contact ProjectVIC to ask for their
 
 ## Python Modules
 
-If you want to use python modules, first install python-3.8.x (check "include in PATH" when installing) then install jep (pip install jep). You also need to include jep.dll(.so) in PATH env var (usually C:\Users\XXX\AppData\Roaming\Python\Python38\site-packages\jep) or LD_LIBRARY_PATH on Linux.
+If you want to use python modules, first install python-3.8.x (check "include in PATH" when installing) then install jep (pip install jep). You also need to include jep.dll(.so) in PATH env var (usually located in C:\Users\XXX\AppData\Roaming\Python\Python38\site-packages\jep) or LD_LIBRARY_PATH on Linux.
 
 Different modules will need different dependencies to be installed, see below:
 
@@ -185,7 +185,8 @@ Tested on Windows with python 3.8.6, pillow 8.1.0, keras 2.4.3, tensorflow 2.4.1
 
 The tool has encryption detection for some specific file types:
 
-* Microsoft Office formats and Libre Office formats
+* MS Office (doc, docx, ppt, pptx, xls, xlsx)
+* LibreOffice (odt, ods, odp)
 * Compressed formats like zip, rar, 7zip
 * PDF
 * PST
@@ -219,6 +220,11 @@ There is also a deprecated `-ocr category` command line option. It is used to re
 The OCR of PDFs by default just process PDFs with less than 100 chars per page, the goal is to OCR primarily scanned documents. If you want to OCR every image in PDFs, turn `processImagesInPDFs` option on in `conf/AdvancedConfig.txt` file.
 
 ## Image and Video Thumbnails
+
+Java supports just bmp, jpg, gif, png and tif. Then IPED uses the imagemagick tool to generate thumbnails and render hundreds of other image formats. To speed up the processing for the common JPG format, IPED by default extracts the thumbnail stored inside the EXIF section if it exists. Rarely the extracted thumbnail can be different from the original image. You can disable that optimization by turning `extractThumb` option off in `conf/ImageThumbsConfig.txt` file. Carved images of the common formats supported by java, if they are partially overridden, are partially rendered by the tool until the point where the image can be decoded.
+
+Frames of videos are extracted using the mplayer tool. Because of license incompatibility, mplayer is distributed side by side within IPED zip, instead of embedded. Keep mplayer side by side with IPED folder, so it will be found and used to process videos. If you move IPED folder and leave mplayer behind, frames of videos will not be extracted.
+
 ## Language detection
 ## Named entity recognition
 ## Similar Document Search
