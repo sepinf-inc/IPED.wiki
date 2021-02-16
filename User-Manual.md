@@ -181,6 +181,8 @@ Different modules will need different dependencies to be installed, see below:
 
 Tested on Windows with python 3.8.6, pillow 8.1.0, keras 2.4.3, tensorflow 2.4.1.
 
+We recommend using tensorflow on GPU, see the requirements at https://www.tensorflow.org/install/gpu
+
 ## Encryption Detection
 
 The tool has encryption detection for some specific file types:
