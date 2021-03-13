@@ -169,11 +169,14 @@ ProjectVIC hashset is also supported. Please contact ProjectVIC to ask for their
 
 ## Python Modules
 
-If you want to use python modules, first install python-3.8.x (check "include in PATH" when installing) then install jep (pip install jep). You also need to include jep.dll(.so) in PATH env var (usually located in C:\Users\XXX\AppData\Roaming\Python\Python38\site-packages\jep) or LD_LIBRARY_PATH on Linux.
+If you want to use python modules, first install python-3.8.x (check "include in PATH" when installing) then install jep:
+* pip install jep
 
-If you are having trouble installing jep on Windows, see https://github.com/ninia/jep/wiki/Windows
+You also need to include jep.dll(.so) in PATH env var (usually located in C:\Users\XXX\AppData\Roaming\Python\Python38\site-packages\jep) or LD_LIBRARY_PATH on Linux.
 
-Different modules will need different dependencies to be installed, see below:
+If you have trouble installing jep on Windows, see https://github.com/ninia/jep/wiki/Windows
+
+Different modules will need different dependencies to be installed, check below:
 
 #### YahooNSFWNudityDetection
 
