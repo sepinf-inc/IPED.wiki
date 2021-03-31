@@ -173,12 +173,20 @@ ProjectVIC hashset is also supported. Please contact ProjectVIC to ask for their
 
 ## Python Modules
 
-If you want to use python modules, first install python-3.8.x (check "include in PATH" when installing) then install jep:
-* pip install jep
+If you want to use python modules, first install python-3.8.x (check "include on PATH" when installing) then install jep:
+* pip install jep==3.9.1
 
-You also need to include jep.dll(.so) in PATH env var (usually located in C:\Users\XXX\AppData\Roaming\Python\Python38\site-packages\jep) or LD_LIBRARY_PATH on Linux.
+PS: If you want to use deeplearning modules, **before** installing JEP, install numpy:
+* pip install numpy
 
-If you have trouble installing jep on Windows, see https://github.com/ninia/jep/wiki/Windows
+While compiling JEP, if you get an error like "MSVC 14.2 not found", you need to install Microsoft Visual C++ 2015 Build Tools (https://github.com/ninia/jep/wiki/Windows#python-35-and-36-msvc-build-setup).
+
+If you install Microsoft Build Tools 2017 or 2019 instead of 2015, maybe it will not work. Try adding the following registry key on Windows:
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\DevDiv\VCForPython\14.2\installdir]="c:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\BuildTools\\VC\\Auxiliary\\Build"
+
+After you have compiled JEP successfully, you need to include jep.dll(.so) on PATH environment variable (usually located in C:\Users\XXX\AppData\Roaming\Python\Python38\site-packages\jep) or LD_LIBRARY_PATH on Linux.
+
+If you have trouble installing jep on Windows, ask for help on https://github.com/ninia/jep
 
 Different modules will need different dependencies to be installed, check below:
 
