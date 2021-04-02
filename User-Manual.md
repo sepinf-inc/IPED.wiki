@@ -173,20 +173,25 @@ ProjectVIC hashset is also supported. Please contact ProjectVIC to ask for their
 
 ## Python Modules
 
-If you want to use python modules, first install python-3.8.x (check "include on PATH" when installing) then install jep:
-* pip install jep==3.9.1
+If you want to use python modules, first install python-3.8.x, check "include on PATH" when installing.
 
-PS: If you want to use deeplearning modules, **before** installing JEP, install numpy:
+Install numpy package to be able to run Iped deeplearning modules:
 * pip install numpy
 
-While compiling JEP, if you get an error like "MSVC 14.0 not found", you need to install Microsoft Visual C++ 2015 Build Tools:
+Install some Java JDK 8 and set JAVA_HOME environment variable, e.g. on Windows:
+* set JAVA_HOME=C:\Program Files\Java\jdk1.8.0_231
+
+Then install JEP (Java Embedded Python):
+* pip install jep==3.9.1
+
+While compiling JEP, if you get an error like "MSVC 14.1 not found", you need to install Microsoft Visual C++ 2015 Build Tools:
 * https://github.com/ninia/jep/wiki/Windows#python-35-and-36-msvc-build-setup.
-* https://www.microsoft.com/en-us/download/details.aspx?id=48159
+* https://visualstudio.microsoft.com/pt-br/visual-cpp-build-tools/
 
 If you install Microsoft Build Tools 2017 or 2019 instead of 2015, maybe it will not work. Try adding the following registry key on Windows:
 * [HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\DevDiv\VCForPython\14.2\installdir] = "c:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\BuildTools\\VC\\Auxiliary\\Build"
 
-After you have compiled JEP successfully, you need to include jep.dll(.so) on PATH environment variable (usually located in C:\Users\XXX\AppData\Roaming\Python\Python38\site-packages\jep) or LD_LIBRARY_PATH on Linux.
+After you have compiled JEP successfully, you need to include jep.dll (.so) on PATH environment variable (usually located in C:\Users\XXX\AppData\Roaming\Python\Python38\site-packages\jep) or LD_LIBRARY_PATH on Linux.
 
 If you have trouble installing JEP on Windows, ask for help on https://github.com/ninia/jep
 
