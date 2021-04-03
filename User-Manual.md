@@ -289,7 +289,7 @@ At 2020, both Azure and Google Cloud used to give you a first month $200.00 cred
 
 You can choose the service provider in conf/AudioTranscriptConfig.txt, the default is Microsoft Azure. You must set your language in that file, so the right language model, if supported by the service provider, will be used to transcrie your audios. It is possible to change that configuration file to also transcribe audios from video files, changing **convertCommand** and **mimesToProcess** options.
 
-If the audios were sent in instant message apps (WhatsApp, Skype, Telegram), the transcription is inserted into the chat with the estimated confidence. The confidence score of the transcription can also be used to sort or filter audios in Table tab, so you can search for keywords in audios with high transcription confidence or listen to audios with low confidence.
+If the audios were sent by instant message apps (WhatsApp, Skype, Telegram), the transcription is inserted into the chat and the estimated confidence is printed. The confidence score of the transcription can also be used to sort or filter audios in Table tab using the **audio:transcriptConfidence** property and the transcribed text is stored in the **audio:transcription** property, so you can search for keywords in audios with high transcription confidence or listen to audios with low confidence.
 
 ## Graph generation
 
