@@ -243,7 +243,7 @@ This module uses natural language processing techniques to recognize entities, l
 
 Before enabling StanfordCoreNLP NER recognition, you must download the model for your language from [StanfordCoreNLP download site](https://stanfordnlp.github.io/CoreNLP/history.html) and put it in the plugin folder (optional_jars). Currently IPED uses 3.8.0 version.
 
-You should also change the **langModel_0 = default** option in conf/NamedEntityRecognitonConfig.txt file if your language is different from english to point to your downloaded model package. You can also download and configure other language models to be applied to other languages.
+You should also change the **langModel_0 = default** option in conf/NamedEntityRecognitonConfig.txt file if your language is different from english to point to your downloaded model package. You can also download and configure other models to be applied to other languages detected by the language detection module.
 
 ## Nudity Detection
 
