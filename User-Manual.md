@@ -103,9 +103,9 @@ The conf/CategoriesToExpand.txt configuration file controls the categories that 
 
 ## Regex Scan
 
-IPED has a regex scan module that searches for bult-in or customizable regex patterns in all text extracted after file parsing. Like the data carving module, an unique finite state machine is built with all regex patterns and scanning usually takes only 2% of total processing time. Currently there are regexes for emails, urls, ip addresses, credit card numbers, swift codes, money values, bitcoin, bitcoin cash, ripple, ethereum and monero wallet, and bitcoin private keys.
+IPED has a regex scan module that searches for bult-in or customizable regex patterns in all text extracted after file parsing. Like the data carving module, an unique finite state machine is built with all regex patterns and scanning usually takes only 2% of total processing time. Currently there are regexes for emails, urls, ip addresses, credit card numbers, swift codes, money values, bitcoin, bitcoin cash, ripple, ethereum and monero wallets, and bitcoin private keys.
 
-It is possible to write regex validators, to verify checksums, using javascript to discard false positives found by regexes. For example, there is a validator for bitcoin wallets, resulting in very few false positives.
+It is possible to write regex validators, to verify checksums, using javascript to discard false positives found by regexes. For example, there are validators for bitcoin, bitcoin cash, ripple and ethereum wallets resulting in very few false positives.
 
 Regex patterns are configured in conf/RegexConfig.txt file and you can look at conf/regex_validators folder for a regex script validator example.
 
@@ -236,19 +236,19 @@ The tool uses the Apache Lucene library to index file content and metadata. Plea
 
 Although accents are ignored when indexing, we recommend using them in your searches because some file viewers will highlight the hits better if you include the original accents (words without accents will be highlighted too).
 
-By default, just numbers and letters are indexed, so only them could be used in a search query. Other chars are considered word separators and are "converted to space" before indexing.
+By default, just numbers and letters are indexed, so only them could be used in a search query. Other chars are considered word separators and are "converted to space" before indexing. So if you want to search for an expression with non alphanumeric chars, you need to surround your query with double quotes.
 
-You can add additional chars to be indexed in the `extraCharsToIndex` option in conf/AdvancedConfig.txt file. Indexing extra chars is useful to export a more powerful case dictionary to be used in password attacks, the default dictionary includes just indexed chars (numbers and letters). Disabling lowercase conversion can also improve your words dictionary. But be very careful, searches will become case sensitive and if you index for example @ searches for john will not return john@email.com you will have to search for john*
+You can add additional chars to be indexed in the `extraCharsToIndex` option in conf/AdvancedConfig.txt file. Indexing extra chars is useful to export a more powerful case dictionary to be used in password attacks, the default dictionary includes just indexed chars (numbers and letters). Disabling lowercase conversion can also improve your words dictionary. But be very careful, searches will become case sensitive and if you index, for example, **@** searches for john will not return john@email.com you will have to search for john*
 
-Before indexing files, file content is decoded to extract the text to be indexed by dozens of file parsers. The text of unallocated, unknown, corrupted or files without a specific parser is extracted using an internal "strings" implementation able to extract Latin1 scripts encoded in windows-1252, UTF-8 or UTF-16, even if those encodings are mixed into the same file. Other scripts are not supported by the generic strings extractor currently.
+Before indexing files, file content is decoded to extract the text to be indexed by dozens of file parsers. The text of unallocated, file slacks, unknown, corrupted or files without a specific parser is extracted using an internal "strings" implementation able to extract Latin1 scripts encoded in windows-1252, UTF-8 or UTF-16, even if those encodings are mixed into the same file. Other scripts are not supported by the generic strings extractor currently.
 
 ## OCR
 
-IPED uses the Tesseract 4 OCR engine to recognize text in images and scanned PDF files. By default, the portuguese dictionary is used, which has a superset of chars than english. If you want to add other language dictionary, download it from https://tesseract-ocr.github.io/tessdoc/Data-Files.html and put in `tools/tesseract/tessdata` folder. After that, you can change the language in `OCRLanguage` option in conf/AdvancedConfig.txt file.
+IPED uses the Tesseract 4 OCR engine to recognize text in images and scanned PDF files. By default, the portuguese dictionary is used, which has a superset of chars of english. If you want to add other language dictionary, download it from https://tesseract-ocr.github.io/tessdoc/Data-Files.html and put in `tools/tesseract/tessdata` folder. After that, you can change the language in `OCRLanguage` option in conf/AdvancedConfig.txt file.
 
 The OCR module is very slow. It usually takes about 4s per thread to process 1 image/page depending on hardware. The processing time of a case with OCR enabled can increase from some hours to days.
 
-The results are very dependent of image quality, resolution, font size and style. If you are not getting the expected results, try to use the ~ wildcard modifier in your search terms, like `john~2`, it will search for similar words with at most 2 chars mismatching the original term.
+The results are very dependent of image quality, resolution, font size and style. If you are not getting the expected results, try to use the **~** wildcard modifier in your search terms, like `john~2`, it will search for similar words with at most 2 chars mismatching the original term.
 
 There is also a deprecated `-ocr category` command line option. It is used to restrict the OCR to some file category when processing the case or bookmark when creating the report, instead of running on all supported formats.
 
@@ -261,6 +261,9 @@ Java supports just bmp, jpg, gif, png and tif. Then IPED uses the imagemagick to
 Frames of videos are extracted using the mplayer tool. Because of license incompatibility, mplayer is distributed side by side within IPED zip, instead of embedded. Keep mplayer side by side with IPED folder, so it will be found and used to process videos. If you move IPED folder and leave mplayer behind, frames of videos will not be extracted.
 
 ## Language detection
+
+Currently IPED has a language detection module that is able to recognize about 70 different languages. The two languages with higher probability are saved in _language:detected_1_ and _language_detected_2_ properties and their probabilities are saved in _language:detected_score_1_ and _language:detected_score_2_ properties respectively, so you can sort or filter by them. There is also a _language:all_detected_ property which stores both the two most likely languages of a document.
+
 ## Named entity recognition
 ## Similar Document Search
 ## Similar Image Search
