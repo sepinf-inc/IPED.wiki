@@ -264,6 +264,11 @@ Note that this algorithm was trained using a different dataset from the LED algo
 Note this algorithm is about 10x times slower than LED algorithm on the CPU, using a good GPU is highly recommended.
 
 ## Similar Document Search
+
+This module is automatically enabled if file contents are indexed, all profiles except fastmode and triage. You can right click on a document in the analysis interface and click on **Find Similar Documents**. A similarity dialog will ask for the similarity threshold from 1 to 100, the default value is 70%. That means IPED will look up for documents with at least 70% common words with the selected document, taking into account just the most 100 representative words of the selected document (a TF/IDF score is used to select the relevant words). Is you get many false positives, you can increase the similarity threshold, if you get a few results, decrease it.
+
+If you don't need this feature, you can turn off the **storeTermVectors** option in _conf/AdvancedConfig.txt_ file. This option just exists in triage profile (disabled), simply include this option and set it to false to disable it. When disabled, index size can decrease about 25%.
+
 ## Similar Image Search
 ## Similar Faces Search
 ## Audio transcription
