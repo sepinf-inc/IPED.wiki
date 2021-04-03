@@ -331,7 +331,7 @@ If you install Microsoft Build Tools 2017 (MSVC v141) or 2019 (MSVC v142) instea
 
 After you have compiled JEP successfully, you need to include jep.dll parent folder to PATH environment variable on Windows (usually located in C:\Users\%user%\AppData\Local\Programs\Python\Python38\Lib\site-packages\jep) or jep.so parent folder to LD_LIBRARY_PATH env var on Linux.
 
-If you have trouble installing JEP on Windows, ask for help on https://github.com/ninia/jep
+If the above tips didn't help solving your issues when installing JEP, ask for help on https://github.com/ninia/jep
 
 Different modules will need different dependencies to be installed, check below:
 
