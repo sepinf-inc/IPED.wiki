@@ -271,10 +271,16 @@ If you don't need this feature, you can turn off the **storeTermVectors** option
 
 ## Similar Image Search
 
-This module, if **enableImageSimilarity** option is enabled in _IPEDConfig.txt_ file, will compute image feature vectors and store them into the index, so you will be able to look up for similar images (using euclidean distance). This module is experimental and uses a non state of the art algorithm, but it is very fast in turn. If enabled, click on the **Options** button in the analysis interface, and choose **Find Similar Images**. You can search for images similar to the highlighted image in table tab, or you can provide an external reference image to search for into the case.
+This module, if **enableImageSimilarity** option is enabled in _IPEDConfig.txt_ file, will compute image feature vectors and store them into the index, so you will be able to look up for similar images (using euclidean distance). This module is experimental and uses a non state of the art algorithm, but it is very very fast in turn. If enabled, click on the **Options** button in the analysis interface, and choose **Find Similar Images**. You can search for images similar to the highlighted image in Table tab, or you can provide an external reference image to search for into the case.
 
 ## Similar Faces Search
+
+This is an experimental module and is not present in versions <= 3.18.x. To enable it, set **enableFaceRecognition** option to true in _IPEDConfig.txt_ file. This module needs python and other required packages to be installed before, refer to [Python Modules](https://github.com/sepinf-inc/IPED/wiki/User-Manual#python-modules). It uses face detection techniques and computes features for faces using deeplearning algorithms, so you will be able to search for similar faces in the case.
+
+If enabled, click on the **Options** button in the analysis interface, and choose **Find Similar Faces**. You can search for faces similar to the first face detected in the highlighted image in Table tab (the nearest face to the top, if the image has many faces), or you can provide an external reference image to search for its face into the case.
+
 ## Audio transcription
+
 ## Multicases
 
 If you want to analyze many cases at the same time, open a terminal inside some of your cases folder and start the analysis app with command below:
