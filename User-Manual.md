@@ -283,6 +283,18 @@ If enabled, click on the **Options** button in the analysis interface, and choos
 
 ## Audio transcription
 
+Feature to transcribe audio files to text, so it can be indexed, searched for and scanned by the regex module. Currently there are two implementations: using MS Azure or Google Cloud. Note that your audios will be sent to the servers of those companies, and they will return the transcribed audios.
+
+At 2020, both Azure and Google Cloud used to give you a first month $200.00 credit to test the service, at that time it is enough to transcribe about 200 hours of audios. But be careful and read their service terms, we don't know what they do with your audios if you don't pay or hire their services.
+
+You can choose the service provider in conf/AudioTranscriptConfig.txt, the default is Microsoft Azure. You must set your language in that file, so the right language model, if supported by the service provider, will be used to transcrie your audios. It is possible to change that configuration file to also transcribe audios from video files, changing **convertCommand** and **mimesToProcess** options.
+
+Below is an example of the transcription results sent by a WhatsApp:
+
+
+
+## Graph generation
+
 ## Multicases
 
 If you want to analyze many cases at the same time, open a terminal inside some of your cases folder and start the analysis app with command below:
