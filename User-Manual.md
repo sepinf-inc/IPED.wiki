@@ -249,7 +249,9 @@ You should also change the **langModel_0 = default** option in conf/NamedEntityR
 
 ### LED random forests algorithm
 
-This is the default nudity detection algorithm of the tool. It was implemented and trained by @tc-wleite and can be enabled by turning **enableLedDie** on in IPEDConfig.txt. If enabled, for each image and video processed, the tool will create properties (columns) named **scoreNudez** and **classeNudez**. The first is a nudity score from 1 to 1000, higher scores means higher probability of nudity. The last is a nudity class ranging from 1 to 5, derived from the score, it is better if you want to apply some secondary sorting in table tab.
+LED is a brazilian federal police tool developed by @tc-wleite to scan computers at crime scenes searching for child sexual abuse related material. Its nudity detection algorithm was adapted to IPED by @tc-wleite.
+
+This is the default nudity detection algorithm of IPED tool. It was implemented and trained by @tc-wleite and can be enabled by turning **enableLedDie** on in IPEDConfig.txt. If enabled, for each image and video processed, the tool will create properties (columns) named **scoreNudez** and **classeNudez**. The first is a nudity score from 1 to 1000, higher scores means higher probability of nudity. The last is a nudity class ranging from 1 to 5, derived from the score, it is better if you want to apply some secondary sorting in table tab.
 
 This algorithm was trained using hundreds of thousands of ilegal images from child sexual abuse cases, and hundreds of thousands of commons images, so the two classes could be learned. The first set of images contains not just explicity images with sex or genitals exposed, but also sensual images of children or images from sequences (where the child begin with clothes and goes removing them). So this algorithm can return high scores to images without explicit sex or genitals exposed of children.
 
