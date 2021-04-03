@@ -270,6 +270,9 @@ This module is automatically enabled if file contents are indexed, all profiles 
 If you don't need this feature, you can turn off the **storeTermVectors** option in _conf/AdvancedConfig.txt_ file. This option just exists in triage profile (disabled), simply include this option and set it to false to disable it. When disabled, index size can decrease about 25%.
 
 ## Similar Image Search
+
+This module, if **enableImageSimilarity** option is enabled in _IPEDConfig.txt_ file, will compute image feature vectors and store them into the index, so you will be able to look up for similar images (using euclidean distance). This module is experimental and uses a non state of the art algorithm, but it is very fast in turn. If enabled, click on the **Options** button in the analysis interface, and choose **Find Similar Images**. You can search for images similar to the highlighted image in table tab, or you can provide an external reference image to search for into the case.
+
 ## Similar Faces Search
 ## Audio transcription
 ## Multicases
