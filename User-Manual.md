@@ -88,6 +88,44 @@ Based on file types (mimetypes) detected by the signature analysis module, IPED 
 
 Besides that, you can also create some categorization rules based on file properties like name, path, type, dates, size or a combination of them using javascript language. There are some pre-defined rules in [profiles/[locale]/[profile]/conf/scripts/RefineCategoryTask.js](https://github.com/sepinf-inc/IPED/blob/master/iped-app/resources/config/profiles/en/default/conf/scripts/RefineCategoryTask.js), e.g. if the file is in $recycle.bin it is added to "Windows Recycle" category. Check that file for more examples.
 
+## Database Hash Lookup
+
+### NIST NSRL
+
+To import a [NIST NSRL hash database](https://www.nist.gov/itl/ssd/software-quality-group/national-software-reference-library-nsrl/nsrl-download/current-rds), first you must configure, in the _**LocalConfig.txt**_ file, the _kffDb_ option, where the hash index database will be stored. It is highly recommended to configure it on a SSD disk, or hash look up will be very slow. It is a full path to _kff.db_ file that will be created when you import the database. To import NSRL hashes, download and decompress the NSRL zip file, then use the following command:
+
+`iped.exe -importkff NSRLFile_parent`
+
+where _NSRLFile_parent_ is the parent folder of NSRLFile.txt file.
+
+You should configure the _conf/KFFTaskConfig.txt_ file, where programs that will receive **alert** status should be listed. All other programs not listed will receive **ignore** status.
+
+### ProjectVIC
+
+ProjectVIC hashset is also supported. Please contact ProjectVIC to ask for their hash database. You can configure the hashset json in `projectVicHashSetPath` in LocalConfig.txt file and enable the hash look up in `enableProjectVicHashLookup` in IPEDConfig.txt file. If you have photoDNA plugin installed, ProjectVIC photoDNA hashes will also be loaded and available for look up while processing.
+
+### PhotoDNA database
+
+To enable photoDNA database lookup, first you need to put into the plugin folder (optional_jars) all photoDNA jars. If you are Law Enforcement and investigate child exploitation cases, ask for them at iped@dpf.gov.br.
+
+The path to photoDNA database must be configured in __photoDNAHashDatabase__ parameter in __LocalConfig.txt__ file. The database format is simply one photoDNA per line. It may have other file info in the same line (eg: file name, md5), * should be used as separator.
+
+### LED Child Porn database
+
+Currently IPED supports a specific child porn hash database format of another software called LED, developed by Wladimir Leite, used to triage data in the field. The path to that database must be configured in __ledWkffPath__ parameter in __LocalConfig.txt__ file.
+
+The database is built by one or more of txt files stored inside a directory. Each txt file, named as you want, should contain one line of information about each file in the database. Each line contains different hash values and other file info, separated by " *" (1 space and 1 star, without the quotes), as follows:
+
+`MD5 *MD5_first_64K *Edonkey *SHA1 *MD5_first_512 *FileSize *FileName *MD5_first_1MB *SHA256`
+
+* MD5_first_64K is the md5 of the first 64KB of the file
+* MD5_first_512 is the md5 of the first 512 bytes of the file
+* MD5_first_1MB is the md5 of the first 1MB of the file
+
+Those partial hashes are used by LED software for fast hash lookup at crime scenes, without the need to compute full file hashes.
+
+If you have the files and want to create your own hash database in this format to use with IPED, you can use the CalcWKFF tool at https://github.com/tc-wleite/CalcWKFF
+
 ## Container Expansion
 
 The tool is able to expand recursivelly dozens of container formats, including all compressed formats supported by Apache Tika. Other container formats are supported. The 'expandContainers' option in 'IPEDConfig.txt' file controls this behaviour. Below is a summary (not up to date) list of supported formats:
@@ -132,44 +170,6 @@ You can also find the 'ignoreCorrupted' option in 'CarverConfig.xml'. When enabl
 If "LED Child Porn database" (explained below) is configured, its partial hashes are used by IPED for the hash based data carving, thanks to its author Wladimir Leite, enabled with _enableKFFCarving_ option in _IPEDConfig.txt_. Basically, IPED scans unallocated space, computing hashes of blocks of 512 bytes at sector boundaries. When a block hash matches some MD5_first_512 into the database, the hash of the next 64KB block is computed. If it matches a MD5_first_64K into the database, the hash of the 1MB block is computed if the file size stored in the database is greater than 1MB. If it also matches or if file size is less than 1MB, IPED uses the file size info stored in the database to carve the file.
 
 This technique allows recovering of file formats not recovered by the default data carving module, if the file is present in the database. Furthermore, it allows recovering of partially overwritten files, that had their footer overwritten for example, what is not done by the standard carving module by default.
-
-## Database Hash Lookup
-
-### NIST NSRL
-
-To import a [NIST NSRL hash database](https://www.nist.gov/itl/ssd/software-quality-group/national-software-reference-library-nsrl/nsrl-download/current-rds), first you must configure, in the _**LocalConfig.txt**_ file, the _kffDb_ option, where the hash index database will be stored. It is highly recommended to configure it on a SSD disk, or hash look up will be very slow. It is a full path to _kff.db_ file that will be created when you import the database. To import NSRL hashes, download and decompress the NSRL zip file, then use the following command:
-
-`iped.exe -importkff NSRLFile_parent`
-
-where _NSRLFile_parent_ is the parent folder of NSRLFile.txt file.
-
-You should configure the _conf/KFFTaskConfig.txt_ file, where programs that will receive **alert** status should be listed. All other programs not listed will receive **ignore** status.
-
-### LED Child Porn database
-
-Currently IPED supports a specific child porn hash database format of another software called LED, developed by Wladimir Leite, used to triage data in the field. The path to that database must be configured in __ledWkffPath__ parameter in __LocalConfig.txt__ file.
-
-The database is built by one or more of txt files stored inside a directory. Each txt file, named as you want, should contain one line of information about each file in the database. Each line contains different hash values and other file info, separated by " *" (1 space and 1 star, without the quotes), as follows:
-
-`MD5 *MD5_first_64K *Edonkey *SHA1 *MD5_first_512 *FileSize *FileName *MD5_first_1MB *SHA256`
-
-* MD5_first_64K is the md5 of the first 64KB of the file
-* MD5_first_512 is the md5 of the first 512 bytes of the file
-* MD5_first_1MB is the md5 of the first 1MB of the file
-
-Those partial hashes are used by LED software for fast hash lookup at crime scenes, without the need to compute full file hashes.
-
-If you have the files and want to create your own hash database in this format to use with IPED, you can use the CalcWKFF tool at https://github.com/tc-wleite/CalcWKFF
-
-### PhotoDNA database
-
-To enable photoDNA database lookup, first you need to put into the plugin folder (optional_jars) all photoDNA jars. If you are Law Enforcement and investigate child exploitation cases, ask for them at iped@dpf.gov.br.
-
-The path to photoDNA database must be configured in __photoDNAHashDatabase__ parameter in __LocalConfig.txt__ file. The database format is simply one photoDNA per line. It may have other file info in the same line (eg: file name, md5), * should be used as separator.
-
-### ProjectVIC
-
-ProjectVIC hashset is also supported. Please contact ProjectVIC to ask for their hash database. You can configure the hashset json in `projectVicHashSetPath` in LocalConfig.txt file and enable the hash look up in `enableProjectVicHashLookup` in IPEDConfig.txt file. If you have photoDNA plugin installed, ProjectVIC photoDNA hashes will also be loaded and available for look up while processing.
 
 ## Encryption Detection
 
