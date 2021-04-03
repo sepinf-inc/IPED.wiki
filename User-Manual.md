@@ -264,9 +264,17 @@ Frames of videos are extracted using the mplayer tool. Because of license incomp
 
 Currently IPED has a language detection module that is able to recognize about 70 different languages. The two languages with higher probability are saved in _language:detected_1_ and _language_detected_2_ properties and their probabilities are saved in _language:detected_score_1_ and _language:detected_score_2_ properties respectively, so you can sort or filter by them. There is also a _language:all_detected_ property which stores both the two most likely languages of a document.
 
-## Named entity recognition
+## Named entity recognition (NER)
+
+This module uses natural language processing techniques to recognize entities, like person and organization names, places, dates and time, money... In conf/NamedEntityRecognitonConfig.txt you can choose between three different implementations: NLTK, Apache OpenNLP and StanfordCoreNLP. The last has better accuracy and is the current default.
+
+Before enabling StanfordCoreNLP NER recognition, you must download the model for your language from [StanfordCoreNLP download site](https://stanfordnlp.github.io/CoreNLP/history.html) and put it in the plugin folder (optional_jars). Currently IPED uses 3.8.0 version.
+
+You should also change the **langModel_0 = default** option in conf/NamedEntityRecognitonConfig.txt file if your language is different from english to point to your downloaded model package. You can also download and configure other language models to be applied to other languages.
+
 ## Similar Document Search
 ## Similar Image Search
+## Similar Faces Search
 ## Nudity Detection
 ### LED random forests algorithm
 ### Yahoo OpenNSFW algorithm
