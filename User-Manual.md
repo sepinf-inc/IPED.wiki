@@ -99,7 +99,7 @@ Documents: MS OFFICE, RTF, PDF, HTML
 Other: ISO, SQLITE, MDB, EDB, OLE2
 ```
 
-The conf/CategoriesToExpand.txt configuration file controls the categories that will be expanded or not. You can comment or uncomment categories to be expanded in that file.
+The conf/CategoriesToExpand.txt configuration file controls which categories will be expanded or not. You can comment out or uncomment categories to be expanded in that file. Note that depending on the profile used, different categories will or will not be expanded. For example, embedded files, like images, present into documents (e.g. office, rtf, pdf and html) are extracted by default just in **pedo** profile. Of course you can change the default of other profiles or create your own.
 
 ## Regex Scan
 
