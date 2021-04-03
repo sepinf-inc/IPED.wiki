@@ -255,7 +255,7 @@ This algorithm was trained using hundreds of thousands of ilegal images from chi
 
 ### Yahoo OpenNSFW algorithm
 
-This is an alternative nudity detection algorithm of the tool. It uses a tensorflow implementation of [Yahoo Open NSFW](https://github.com/yahoo/open_nsfw) model. Its weights were converted from caffe to keras H5 file. When enabled, a property named **nsfw_nudity_score** is created for images (and videos for IPED versions > 3.18.x) with a probability score ranging from 0 to 1. Please see the requirements to enable this module in #python-modules section.
+This is an alternative nudity detection algorithm of the tool. It uses a tensorflow implementation of [Yahoo Open NSFW](https://github.com/yahoo/open_nsfw) model. Its weights were converted from caffe to keras H5 file. When enabled, a property named **nsfw_nudity_score** is created for images (and videos for IPED versions > 3.18.x) with a probability score ranging from 0 to 1. Please see the requirements to enable this module in [Python Modules](https://github.com/sepinf-inc/IPED/wiki/User-Manual#python-modules).
 
 For versions <= 3.18.x you need to manually enable this module in **conf/TaskInstaller.xml** config file. For newer versions there is an explicit **enableYahooNSFWDetection** option in IPEDConfig.txt.
 
