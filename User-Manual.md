@@ -254,6 +254,15 @@ This is the default nudity detection algorithm of the tool. It was implemented a
 This algorithm was trained using hundreds of thousands of ilegal images from child sexual abuse cases, and hundreds of thousands of commons images, so the two classes could be learned. The first set of images contains not just explicity images with sex or genitals exposed, but also sensual images of children or images from sequences (where the child begin with clothes and goes removing them). So this algorithm can return high scores to images without explicit sex or genitals exposed of children.
 
 ### Yahoo OpenNSFW algorithm
+
+This is an alternative nudity detection algorithm of the tool. It uses a tensorflow implementation of [Yahoo Open NSFW](https://github.com/yahoo/open_nsfw) model. Its weights were converted from caffe to keras H5 file. When enabled, a property named **nsfw_nudity_score** is created for images (and videos for IPED versions > 3.18.x) with a probability score ranging from 0 to 1. Please see the requirements to enable this module in #python-modules section.
+
+For versions <= 3.18.x you need to manually enable this module in **conf/TaskInstaller.xml** config file. For newer versions there is an explicit **enableYahooNSFWDetection** option in IPEDConfig.txt.
+
+Note that this algorithm was trained using a different dataset from the LED algorithm, using adult sex images for example, but without "images from sequences" as explained in the previous section. So it returns much less sensual images without explicit sex or genitals exposed. Depending on the use case, one algorithm can be more suitable than the other.
+
+Note this algorithm is about 10x times slower than LED algorithm on the CPU, using a good GPU is highly recommended.
+
 ## Similar Document Search
 ## Similar Image Search
 ## Similar Faces Search
