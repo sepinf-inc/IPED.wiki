@@ -260,6 +260,24 @@ Java supports just bmp, jpg, gif, png and tif. Then IPED uses the imagemagick to
 
 Frames of videos are extracted using the mplayer tool. Because of license incompatibility, mplayer is distributed side by side within IPED zip, instead of embedded. Keep mplayer side by side with IPED folder, so it will be found and used to process videos. If you move IPED folder and leave mplayer behind, frames of videos will not be extracted.
 
+## Automatic file extraction
+
+It is a common scenario in law enforcement to send the seized evidences to the forensic lab or unit just for data recovery and extraction, and the lab returns the extracted data to investigators to analyze the case. A lot of cases do not require the specific computer or cellphone forensic skills from the digital forensic examiners to analyze the data, so investigators can do it. For those cases, usually operating system artifacts, program libraries and manuals, games, and known files are not relevant.
+
+So IPED provides an automatic file extraction feature that filters out system irrelevant files and extracts only user activity related data. When enabled, the files are extracted to the case folder and the original evidence (dd/e01 images) are not needed anymore to open and analyze the case, so it can be sent to investigators without the original forensic images.
+
+There are two ways to configure the file extraction feature. Based on file categories or based on keywords, detailed below. If both are configured, the union of the results are extracted.
+
+### Based on categories
+
+You can configure the conf/CategoriesToExport.txt config file to extract files based on categories. Just uncomment the categories you want to extract and just them will be indexed and extracted to case folder. All other file types will be ignored.
+
+The **blind** profile uses this configuration with some predefined defaults.
+
+### Based on keywords
+
+You can configure the conf/KeywordsToExport.txt config file to extract files based on keywords found. Just write down your relevant case keywords, one per line, and every file which contains any keyword will be extracted. You can also use powerful regexes instead of keyword rules.
+
 ## Language detection
 
 Currently IPED has a language detection module that is able to recognize about 70 different languages. The two languages with higher probability are saved in _language:detected_1_ and _language_detected_2_ properties and their probabilities are saved in _language:detected_score_1_ and _language:detected_score_2_ properties respectively, so you can sort or filter by them. There is also a _language:all_detected_ property which stores both the two most likely languages of a document.
@@ -278,9 +296,7 @@ You should also change the **langModel_0 = default** option in conf/NamedEntityR
 ## Nudity Detection
 ### LED random forests algorithm
 ### Yahoo OpenNSFW algorithm
-## Automatic file extraction
-### Based on categories
-### Based on keywords
+## Audio transcription
 ## Multicases
 
 If you want to analyze many cases at the same time, open a terminal inside some of your cases folder and start the analysis app with command below:
@@ -328,6 +344,7 @@ If you want the tool output to be rendered as HTML report by IPED, even if it is
 ## Table Tab
 ## Gallery Tab
 ## Map Tab
+## Graph Tab
 ## Filters combo
 ## Searches
 ## Hits Tab
