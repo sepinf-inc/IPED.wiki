@@ -171,51 +171,6 @@ The path to photoDNA database must be configured in __photoDNAHashDatabase__ par
 
 ProjectVIC hashset is also supported. Please contact ProjectVIC to ask for their hash database. You can configure the hashset json in `projectVicHashSetPath` in LocalConfig.txt file and enable the hash look up in `enableProjectVicHashLookup` in IPEDConfig.txt file. If you have photoDNA plugin installed, ProjectVIC photoDNA hashes will also be loaded and available for look up while processing.
 
-## Python Modules
-
-If you want to use python modules, first install python-3.8.x 64bits, check "include to PATH" when installing.
-
-First install numpy package to be able to run Iped deeplearning modules:
-* pip install numpy
-
-Install a Java JDK 8 and set JAVA_HOME environment variable, e.g. on Windows:
-* set JAVA_HOME=C:\Program Files\Java\jdk1.8.0_231
-
-Then install JEP (Java Embedded Python):
-* pip install jep==3.9.1
-
-While compiling JEP, if you get an error like "MSVC 14.0 not found", you need to install Microsoft Visual C++ 2015 Build Tools (see https://github.com/ninia/jep/wiki/Windows#python-35-and-36-msvc-build-setup). Make sure you select 'MSVC v140' and 'Windows 10 SDK' when installing:
-* https://visualstudio.microsoft.com/pt-br/visual-cpp-build-tools/
-
-If you get an error like "command 'mt.exe' failed: No such file or directory", try adding 'mt.exe' parent folder to PATH environment variable. In my machine it was located at:
-* C:\Program Files (x86)\Windows Kits\10\bin\10.0.16299.0\x64
-
-If you install Microsoft Build Tools 2017 (MSVC v141) or 2019 (MSVC v142) instead of 2015 (MSVC v140), maybe you will need to add the following registry key on Windows (for MSVC v142):
-* [HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\DevDiv\VCForPython\14.2\installdir] = "c:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\BuildTools\\VC\\Auxiliary\\Build"
-
-After you have compiled JEP successfully, you need to include jep.dll parent folder to PATH environment variable on Windows (usually located in C:\Users\%user%\AppData\Local\Programs\Python\Python38\Lib\site-packages\jep) or jep.so parent folder to LD_LIBRARY_PATH env var on Linux.
-
-If you have trouble installing JEP on Windows, ask for help on https://github.com/ninia/jep
-
-Different modules will need different dependencies to be installed, check below:
-
-#### YahooNSFWNudityDetection
-
-* pip install keras
-* pip install tensorflow
-* pip install pillow
-
-Tested on Windows with python 3.8.6, pillow 8.1.0, keras 2.4.3, tensorflow 2.4.1.
-
-We recommend using tensorflow on GPU, see the requirements at [tensorflow site](https://www.tensorflow.org/install/gpu). For example, running on a cheap P620 GPU made this module 5x times faster than running on a 48 threads CPU.
-
-#### FaceRecognition
-
-* pip install cmake
-* pip install face_recognition
-
-Tested on Windows 10 with python 3.8.6, cmake 3.18.4.post1, face_recognition 1.3.0. Please note this module is, for example, slower on P620 GPU than on a 48 threads CPU. If you install the libs with GPU drivers installed, currently the module will run on GPU.
-
 ## Encryption Detection
 
 The tool has encryption detection for some specific file types:
@@ -342,6 +297,51 @@ It is possible to configure an external command line tool to parse a specific ar
   </parser>
 ```
 If you want the tool output to be rendered as HTML report by IPED, even if it is a TXT output, configure the artifact mimetype in **supportedMimes** parameter in **conf/MakePreviewConfig.txt** configuration file.
+
+## Python Modules
+
+If you want to use python modules, first install python-3.8.x 64bits, check "include to PATH" when installing.
+
+First install numpy package to be able to run Iped deeplearning modules:
+* pip install numpy
+
+Install a Java JDK 8 and set JAVA_HOME environment variable, e.g. on Windows:
+* set JAVA_HOME=C:\Program Files\Java\jdk1.8.0_231
+
+Then install JEP (Java Embedded Python):
+* pip install jep==3.9.1
+
+While compiling JEP, if you get an error like "MSVC 14.0 not found", you need to install Microsoft Visual C++ 2015 Build Tools (see https://github.com/ninia/jep/wiki/Windows#python-35-and-36-msvc-build-setup). Make sure you select 'MSVC v140' and 'Windows 10 SDK' when installing:
+* https://visualstudio.microsoft.com/pt-br/visual-cpp-build-tools/
+
+If you get an error like "command 'mt.exe' failed: No such file or directory", try adding 'mt.exe' parent folder to PATH environment variable. In my machine it was located at:
+* C:\Program Files (x86)\Windows Kits\10\bin\10.0.16299.0\x64
+
+If you install Microsoft Build Tools 2017 (MSVC v141) or 2019 (MSVC v142) instead of 2015 (MSVC v140), maybe you will need to add the following registry key on Windows (for MSVC v142):
+* [HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\DevDiv\VCForPython\14.2\installdir] = "c:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\BuildTools\\VC\\Auxiliary\\Build"
+
+After you have compiled JEP successfully, you need to include jep.dll parent folder to PATH environment variable on Windows (usually located in C:\Users\%user%\AppData\Local\Programs\Python\Python38\Lib\site-packages\jep) or jep.so parent folder to LD_LIBRARY_PATH env var on Linux.
+
+If you have trouble installing JEP on Windows, ask for help on https://github.com/ninia/jep
+
+Different modules will need different dependencies to be installed, check below:
+
+#### YahooNSFWNudityDetection
+
+* pip install keras
+* pip install tensorflow
+* pip install pillow
+
+Tested on Windows with python 3.8.6, pillow 8.1.0, keras 2.4.3, tensorflow 2.4.1.
+
+We recommend using tensorflow on GPU, see the requirements at [tensorflow site](https://www.tensorflow.org/install/gpu). For example, running on a cheap P620 GPU made this module 5x times faster than running on a 48 threads CPU.
+
+#### FaceRecognition
+
+* pip install cmake
+* pip install face_recognition
+
+Tested on Windows 10 with python 3.8.6, cmake 3.18.4.post1, face_recognition 1.3.0. Please note this module is, for example, slower on P620 GPU than on a 48 threads CPU. If you install the libs with GPU drivers installed, currently the module will run on GPU.
 
 ## Scripting
 
