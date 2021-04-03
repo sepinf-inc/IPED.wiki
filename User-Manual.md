@@ -193,7 +193,7 @@ If you get an error like "command 'mt.exe' failed: No such file or directory", t
 If you install Microsoft Build Tools 2017 (MSVC v141) or 2019 (MSVC v142) instead of 2015 (MSVC v140), maybe you will need to add the following registry key on Windows (for MSVC v142):
 * [HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\DevDiv\VCForPython\14.2\installdir] = "c:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\BuildTools\\VC\\Auxiliary\\Build"
 
-After you have compiled JEP successfully, you need to include jep.dll parent folder to PATH environment variable on Windows (usually located in C:\Users\XXX\AppData\Roaming\Python\Python38\site-packages\jep) or to LD_LIBRARY_PATH env var on Linux.
+After you have compiled JEP successfully, you need to include jep.dll parent folder to PATH environment variable on Windows (usually located in C:\Users\%user%\AppData\Local\Programs\Python\Python38\Lib\site-packages\jep) or jep.so parent folder to LD_LIBRARY_PATH env var on Linux.
 
 If you have trouble installing JEP on Windows, ask for help on https://github.com/ninia/jep
 
