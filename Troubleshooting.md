@@ -2,7 +2,7 @@
 
 This kind of issue is often caused when files are parsed by third party libraries with bugs or that were not coded to deal with truncated or corrupted data, commonly recovered by forensic softwares.
 
-Sometimes it is possible to workaround the OutOfMemoryError (OOME) by increasing the max heap memory used by the application. Usually, the Java Virtual Machine by default allocates a maximum of 1/4 of your physical memory as heap. You can increase it running, for example, `java -Xmx8G -jar iped.jar` instead of `iped.exe`, to allow IPED to use a maximum of 8GB of RAM as heap.
+Sometimes it is possible to workaround the OutOfMemoryError (OOME) by increasing the max heap memory used by the application. Usually, the Java Virtual Machine by default allocates a maximum of 1/4 of your physical memory as heap memory. You can increase it running, for example, `java -Xms8G -jar iped.jar` instead of `iped.exe`, to allow IPED to use a minimum of 8GB of RAM as heap.
 
 In other cases, increasing the max heap size is not enough. A corrupted or malicious file can cause a vulnerable third party library to leak memory in an infinite loop, eventually using all heap available. The recommended solution is to turn on **enableExternalParsing** option inside profiles/[lang]/[profile]/conf/AdvancedConfig.txt. This option will transfer file parsing to external processes, isolating OOME problems from the main application. So only the external processes will crash, not the main process, and they will be restarted.
 
