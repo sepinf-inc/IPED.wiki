@@ -1,4 +1,4 @@
-It is highly recommended to configure indexTemp folder on a SSD disk, different from your operating system partition or disk, free of antivirus scanning, system indexing or shadow copy services.
+It is highly recommended to **configure indexTemp folder on a SSD disk**, different from your operating system partition or disk, free of antivirus scanning, system indexing or shadow copy services.
 
 Use different disks for temp folder, output directory and forensic images. If possible, put your forensic images in a non parity RAID disk array.
 
