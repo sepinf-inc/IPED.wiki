@@ -1,6 +1,6 @@
 It is highly recommended to **configure indexTemp folder on a SSD disk**, different from your operating system partition or disk, free of antivirus scanning, system indexing or shadow copy services.
 
-Use different disks for temp folder, output directory and forensic images. If possible, put your forensic images in a non parity RAID disk array.
+**Use different disks for temp folder, output directory and forensic images**. If possible, put your forensic images in a non parity RAID disk array.
 
 Use java 8 64bits version. You need a **very minimum** of 8GB of RAM, do not expect fast processing with that, 16GB or more is recommended. Do not allocate all your memory to IPED processing with java -Xms/-Xmx options, IPED often just uses some gigabytes. IPED needs free memory to run external tools (imagemagick, mplayer, tesseract, python modules...) and to use as IO cache for your images and case index, so **it is very important to have free memory**. IPED will need more free memory if you turn on the advanced options 'enableExternalParsing' or 'robustImageReading'. Never allocate more than 32GB of heap, pointers will double in size and you will end with less heap to use.
 
