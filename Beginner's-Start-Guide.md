@@ -10,7 +10,7 @@ It is recommended, but not mandatory, to change the temporary processing folder:
 
 _default_ value uses the user's temporary directory. If you use \ (backslash), you need to quote it with another backslash.
 
-Put it on a volume different of your operating system volume, **not monitored by antivirus**, system indexing or snapshot services. Using a SSD disk is highly recommended, if you configure it on a SSD, enable _indexTempOnSSD_ option.
+Put it on a volume different of your operating system volume, **not monitored by antivirus**, system indexing or snapshot services. **Using a SSD disk is highly recommended**, if you configure it on a SSD, enable _indexTempOnSSD_ option.
 
 # Starting a new case
 
