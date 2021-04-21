@@ -189,11 +189,11 @@ For other formats there is a generic entropy test module. The results can be che
 
 The tool uses the Apache Lucene library to index file content and metadata. Please check the search syntax at [lucene site](https://lucene.apache.org/core/2_9_4/queryparsersyntax.html)
 
-Although accents are ignored when indexing, we recommend using them in your searches because some file viewers will highlight the hits better if you include the original accents (words without accents will be highlighted too).
+Although diacritics are ignored when indexing and searches with or without them return the same results, we recommend using them in your searches because some file viewers will highlight the hits better if you include the original diacritics (words without diacritics will be highlighted too).
 
 By default, just numbers and letters are indexed, so only them could be used in a search query. Other chars are considered word separators and are "converted to space" before indexing. So if you want to search for an expression with non alphanumeric chars, you need to surround your query with double quotes.
 
-You can add additional chars to be indexed in the `extraCharsToIndex` option in conf/AdvancedConfig.txt file. Indexing extra chars is useful to export a more powerful case dictionary to be used in password attacks, the default dictionary includes just indexed chars (numbers and letters). Disabling lowercase conversion can also improve your words dictionary. But be very careful, searches will become case sensitive and if you index, for example, **@** searches for john will not return john@email.com you will have to search for john*
+You can add additional chars to be indexed in the `extraCharsToIndex` option in conf/AdvancedConfig.txt file. Indexing extra chars is useful to export a more powerful case dictionary to be used in password attacks, the default dictionary includes just indexed chars (numbers and letters). Disabling lowercase conversion can also improve your words dictionary. But be very careful, searches will become case sensitive and if you index, for example, the **@** char, searches for john will not return john@email.com you will have to search for john*
 
 Before indexing files, file content is decoded to extract the text to be indexed by dozens of file parsers. The text of unallocated, file slacks, unknown, corrupted or files without a specific parser is extracted using an internal "strings" implementation able to extract Latin1 scripts encoded in windows-1252, UTF-8 or UTF-16, even if those encodings are mixed into the same file. Other scripts are not supported by the generic strings extractor currently.
 
