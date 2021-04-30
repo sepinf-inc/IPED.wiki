@@ -346,8 +346,10 @@ Install a Java JDK 8 and set JAVA_HOME environment variable, e.g. on Windows:
 Then install JEP (Java Embedded Python):
 * pip install jep==3.9.1
 
-While compiling JEP, if you get an error like "MSVC 14.0 not found", you need to install Microsoft Visual C++ 2015 Build Tools (see https://github.com/ninia/jep/wiki/Windows#python-35-and-36-msvc-build-setup). Make sure you select 'MSVC v140' and 'Windows 10 SDK' when installing:
+While compiling JEP, if you get an error like "MSVC 14.0 not found", you need to install Microsoft Visual C++ 2015 Build Tools. Make sure you select 'MSVC v140' and 'Windows 10 SDK' when installing:
 * https://visualstudio.microsoft.com/pt-br/visual-cpp-build-tools/
+
+(reference: https://github.com/ninia/jep/wiki/Windows#python-35-and-36-msvc-build-setup)
 
 If you get an error like "command 'mt.exe' failed: No such file or directory", try adding 'mt.exe' parent folder to PATH environment variable. In my machine it was located at:
 * C:\Program Files (x86)\Windows Kits\10\bin\10.0.16299.0\x64
