@@ -349,7 +349,7 @@ Then install JEP (Java Embedded Python):
 While compiling JEP, if you get an error like "MSVC 14.0 not found", you need to install Microsoft Visual C++ 2015 Build Tools. Make sure you select 'MSVC v140' and 'Windows 10 SDK' when installing:
 * https://visualstudio.microsoft.com/pt-br/visual-cpp-build-tools/
 
-(reference: https://github.com/ninia/jep/wiki/Windows#python-35-and-36-msvc-build-setup)
+(some old reference: https://github.com/ninia/jep/wiki/Windows#python-35-and-36-msvc-build-setup)
 
 If you get an error like "command 'mt.exe' failed: No such file or directory", try adding 'mt.exe' parent folder to PATH environment variable. In my machine it was located at:
 * C:\Program Files (x86)\Windows Kits\10\bin\10.0.16299.0\x64
@@ -361,7 +361,7 @@ After you have compiled JEP successfully, you need to include jep.dll parent fol
 
 Additional observations from other user / environment that may help:
 * Installation failed without a meaningful message when using more recent Windows SDK 10 version (19041). Installing version 16299 solved the problem.
-* After the installation, when running IPED from the command line (`java -jar iped.jar <params>`), if a runtime error like `jep.JepException: <class 'ModuleNotFoundError'>: No module named 'org.apache'` happens, running from the "lib" subfolder may solve this issue (then the main JAR file would be in the parent folder: `java -jar ../iped.jar <params>`).  
+* After the installation, when running IPED from the command line using `java -jar iped.jar <params>` instead of `iped.exe <params>`, if a runtime error like `jep.JepException: <class 'ModuleNotFoundError'>: No module named 'org.apache'` happens, running from the "lib" subfolder may solve this issue (then the main JAR file would be in the parent folder: `java -jar ../iped.jar <params>`). Or try using `iped.exe`.
 
 If the above tips didn't help solving your issues when installing JEP, ask for help on https://github.com/ninia/jep
 
