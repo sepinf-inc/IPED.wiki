@@ -359,7 +359,7 @@ If you install Microsoft Build Tools 2017 (MSVC v141) or 2019 (MSVC v142) instea
 
 After you have compiled JEP successfully, you need to include jep.dll parent folder to PATH environment variable on Windows (usually located in C:\Users\%user%\AppData\Local\Programs\Python\Python38\Lib\site-packages\jep) or jep.so parent folder to LD_LIBRARY_PATH env var on Linux.
 
-Additional observations from other user / environment (Windows 10 / Python 3.9.5) that may help:
+Additional observations from other user / environment that may help:
 * Installation failed without a meaningful message when using more recent Windows SDK 10 version (19041). Installing version 16299 solved the problem.
 * After the installation, when running IPED from the command line (`java -jar iped.jar <params>`), if a runtime error like `jep.JepException: <class 'ModuleNotFoundError'>: No module named 'org.apache'` happens, running from the "lib" subfolder may solve this issue (then the main JAR file would be in the parent folder: `java -jar ../iped.jar <params>`).  
 
