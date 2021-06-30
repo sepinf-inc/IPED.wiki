@@ -349,6 +349,8 @@ Then install JEP (Java Embedded Python):
 While compiling JEP, if you get an error like "MSVC 14.0 not found", you need to install Microsoft Visual C++ 2015 Build Tools. Make sure you select 'MSVC v140' and 'Windows 10 SDK' when installing:
 * https://visualstudio.microsoft.com/pt-br/visual-cpp-build-tools/
 
+An user reported installation failed without a meaningful message when using more recent Windows SDK 10 version (19041). Installing version 16299 solved the problem.
+
 (some old reference: https://github.com/ninia/jep/wiki/Windows#python-35-and-36-msvc-build-setup)
 
 If you get an error like "command 'mt.exe' failed: No such file or directory", try adding 'mt.exe' parent folder to PATH environment variable. In my machine it was located at:
@@ -358,10 +360,6 @@ If you install Microsoft Build Tools 2017 (MSVC v141) or 2019 (MSVC v142) instea
 * [HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\DevDiv\VCForPython\14.2\installdir] = "c:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\BuildTools\\VC\\Auxiliary\\Build"
 
 After you have compiled JEP successfully, you need to include jep.dll parent folder to PATH environment variable on Windows (usually located in C:\Users\%user%\AppData\Local\Programs\Python\Python38\Lib\site-packages\jep) or jep.so parent folder to LD_LIBRARY_PATH env var on Linux.
-
-Additional observations from other user / environment that may help:
-* Installation failed without a meaningful message when using more recent Windows SDK 10 version (19041). Installing version 16299 solved the problem.
-* After the installation, when running IPED from the command line using `java -jar iped.jar <params>` instead of `iped.exe <params>`, if a runtime error like `jep.JepException: <class 'ModuleNotFoundError'>: No module named 'org.apache'` happens, running from the "lib" subfolder may solve this issue (then the main JAR file would be in the parent folder: `java -jar ../iped.jar <params>`). Or try using `iped.exe`.
 
 If the above tips didn't help solving your issues when installing JEP, ask for help on https://github.com/ninia/jep
 
