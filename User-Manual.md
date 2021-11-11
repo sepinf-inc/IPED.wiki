@@ -88,7 +88,7 @@ Based on file types (mimetypes) detected by the signature analysis module, IPED 
 
 Besides that, you can also create some categorization rules based on file properties like name, path, type, dates, size or a combination of them using javascript language. There are some pre-defined rules in [profiles/[locale]/[profile]/conf/scripts/RefineCategoryTask.js](https://github.com/sepinf-inc/IPED/blob/master/iped-app/resources/config/profiles/en/default/conf/scripts/RefineCategoryTask.js), e.g. if the file is in $recycle.bin it is added to "Windows Recycle" category. Check that file for more examples.
 
-## Database Hash Lookup
+## Database Hash Lookup (version <= 3.18.x)
 
 ### NIST NSRL
 
@@ -125,6 +125,84 @@ The database is built by one or more of txt files stored inside a directory. Eac
 Those partial hashes are used by LED software for fast hash lookup at crime scenes, without the need to compute full file hashes.
 
 If you have the files and want to create your own hash database in this format to use with IPED, you can use the CalcWKFF tool at https://github.com/tc-wleite/CalcWKFF
+
+## IPED Hashes Database (version >= 4.0.0) 
+
+A single SQLite database with all hash sets is used during IPED processing. So, before processing evidences, the user must import hash sets to be used. 
+
+In **LocalConfig.txt**, the full path of the hash database can be set in the entry **hashesDB**. It is highly recommended to store it on a fast disk, preferably SSD, and not the same used as "indexTemp", if other disk is available. In **IPEDConfig.txt** it is possible to enable/disable the hash lookup using **enableHashDBLookup**.
+
+The default input format that can be imported to IPED hashes DB is a simple **CSV** file, with a header defining hash types and associated properties. Example:
+```
+MD5,SHA1,status,set,comment
+Hash1,Hash2,alert,Malware,Dangerous exploit
+Hash3,Hash4,known,CommonFiles,
+...
+HashX,HashY,alert,,
+```
+
+There are no mandatory columns, except that at least one hash column and at least one property are present. Currently supported hashes are MD5, SHA-1, SHA-256, SHA-512 and EDONKEY.
+
+To import (or remove) hash sets from the database, a command line tool can be used: 
+```
+java -jar lib/iped-hashdb.jar
+``` 
+Running with no parameters shows available options, to define input files/folders, output database and optional flags.
+
+In the example above, if IPED processes a file with MD5=Hash1, then its properties are added to the item, with the prefix **hashDb:**. So, the following properties would be added (available for searches, in item’s metadata/advanced properties tab, or to be added as a column in the main table of items):
+```
+Property	Value
+--------------	-----------------
+hashDb:status	alert
+hashDb:set	Malware
+hashDb:comment	Dangerous exploit
+```
+
+### NIST NSRL
+
+The [NIST NSRL hash database](https://www.nist.gov/itl/ssd/software-quality-group/national-software-reference-library-nsrl/nsrl-download/current-rds) can be imported to IPED hashes DB. 
+
+The main file "NSRLFile.txt" and the product file "NSRLProd.txt" must be present in the same folder to allow importing of this hash set.
+
+MD5 and SHA-1 hashes, present in this hash set, are imported, associated with the following properties:
+* set = NSRL
+* status = known (or other value, see below)
+* nsrlProductName = [List of one or more products associated with this hash]
+* nsrlSpecialCode
+
+In the configuration file "NSRLConfig.json", it can be defined a "status" for a group of products. It is a similar configuration previously present in the file "KFFTaskConfig.txt", but now it is possible to set any status (not just "alert" as before), and it is also possible to define a default "status", for other products not explicitly defined (default is "known").
+
+### ProjectVIC
+
+ProjectVIC hash set is also supported. Please contact ProjectVIC directly to ask for their hash database. 
+
+When importing this file (that uses a JSON format), MD5 and SHA-1 hashes are imported, associated with the following properties:
+* set = ProjectVIC
+* vicCategory = (category 0, 1, 2 or 3, as defined in the input file)
+* status = pedo (set only if vicCategory is 1 or 2), “status” = “known” (category = 0)
+* vicSeries (if present)
+* vicTags (if present)
+* vicVictimIdentified (if present)
+* vicOffenderIdentified (if present)
+* vicIsDistributed (if present)
+* vicIsPrecategorized (if present)
+* photoDna (if present)
+
+### LED Child Porn database
+
+LED hashes database (CSAM) that is currently supported by IPED is now available in a standard CSV format, which can be imported to IPED's hash database as a generic CSV. The main properties available are:
+* set = LED
+* status = pedo (for "traditional" files, not "drawings", see "ledCategory" below)
+* ledGroup = [case number or other reference of the first appearance of this file]
+* ledCategory = 1 ("traditional" LED files, including child abuse, child explicit files, sequences, and child "sensual" images), 3 (Child pornography related "drawings")
+
+Properties are multivalued fields. For example, items with hashes present in LED and ProjectVIC hash sets, will have hashDb:set = [LED, ProjectVIC].
+
+### PhotoDNA database
+
+To enable photoDNA database lookup, first you need to put into the plugin folder (optional_jars) all photoDNA jars. If you are Law Enforcement and investigate child exploitation cases, ask for them at iped@dpf.gov.br.
+
+Then, to enable photoDNA calculation, set **enablePhotoDNA** in **IPEDConfig.txt**. Finally, to enable photoDNA lookup on IPED hash database, set **enablePhotoDNALookup** in the same configuration file.
 
 ## Container Expansion
 
