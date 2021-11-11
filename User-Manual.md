@@ -126,7 +126,7 @@ Those partial hashes are used by LED software for fast hash lookup at crime scen
 
 If you have the files and want to create your own hash database in this format to use with IPED, you can use the CalcWKFF tool at https://github.com/tc-wleite/CalcWKFF
 
-## IPED Hashes Database (version >= 4.0.0) 
+## Hashes Database (version >= 4.0.0) 
 
 A single SQLite database with all hash sets is used during IPED processing. So, before processing evidences, the user must import hash sets to be used (or use a SQLite already prepared, with all desired hash sets imported). 
 
