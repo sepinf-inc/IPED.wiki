@@ -1,8 +1,8 @@
 # Basic dependencies
 
-## Java 8  with JavaFx
+## Java with JavaFx
 
-Currently IPED is built and tested with Oracle JDK 8. If you use OpenJDK 8, OpenJFX 8 must be installed (openjfx, libopenjfx-java, libopenjfx-jni) and configured to compile from source or to run the user graphics interface. A good distribution is Liberica OpenJDK 8 Full package (not standard!), it already includes JFx.
+IPED versions 3.x use Java 8. Master branch (future IPED-4.0) is built and tested with Java 11. If you use OpenJDK, the matching OpenJFX must be installed (openjfx, libopenjfx-java, libopenjfx-jni) and configured to compile from source or to run the user graphics interface. A good distribution is Liberica OpenJDK 8/11 Full package (not standard!), it already includes JavaFx.
 
 ## The Sleuthkit
 
