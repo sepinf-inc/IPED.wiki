@@ -2,7 +2,7 @@
 
 ## Java with JavaFx
 
-IPED versions 3.x use Java 8. Master branch (future IPED-4.0) is built and tested with Java 11. If you use OpenJDK, the matching OpenJFX must be installed (openjfx, libopenjfx-java, libopenjfx-jni) and configured to compile from source or to run the user graphics interface. A good distribution is Liberica OpenJDK 8/11 Full package (not standard!), it already includes JavaFx.
+IPED versions 3.x are built and tested with Java 8, Oracle JDK 8 already includes JavaFx. Master branch (future IPED-4.0) is built with Java 11. Oracle JDK 11 doesn't include JavaFx. If you use OpenJDK, the matching OpenJFX must be installed (openjfx, libopenjfx-java, libopenjfx-jni) and configured to compile from source or to run the user graphics interface. A good distribution is Liberica OpenJDK 11 Full package (not standard!), it already includes JavaFx.
 
 ## The Sleuthkit
 
