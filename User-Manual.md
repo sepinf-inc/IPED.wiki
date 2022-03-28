@@ -380,7 +380,7 @@ If you want to analyze many cases at the same time, open a terminal inside some 
 ```
 IPEDSearch-App.exe -multicases param
 ```
-where **param** is the parent folder containing all case folders you want to analyze, or a txt file containing the fullpaths of all cases, one path per line. Passing a txt file is a bit faster, because IPED don't need to scan subfolders looking for cases, and you can open cases located in different mount points.
+where **param** is the parent folder containing all case folders you want to analyze, or a txt file containing the fullpaths of all cases, one path per line. Passing a txt file is a bit faster, because IPED doesn't need to scan subfolders looking for cases, and you can open cases located in different mount points.
 
 ## External Tool Integration
 
