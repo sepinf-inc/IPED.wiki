@@ -23,7 +23,7 @@ After configure, make sure java support is enabled in the summary result. After 
 make
 make install
 ```
-After building it should generate a **bindings/java/dist/sleuthkit-4.6.5.jar** artifact. Its path must be configured in **tskJarPath** parameter in IPED LocalConfig.txt file.
+After building it should generate a **bindings/java/dist/sleuthkit-4.x.y.jar** artifact. Its path must be configured in **tskJarPath** parameter in IPED LocalConfig.txt file.
 
 # Additional dependencies
 
