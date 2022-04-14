@@ -6,7 +6,7 @@ IPED versions 3.x are built and tested with Java 8. Oracle JDK 8 already include
 
 ## The Sleuthkit
 
-To use IPED on a Linux system, it is needed to compile The Sleuthkit Library with Java support enabled. Although you can use official Sleuthkit versions, we recommend one of the forks below:
+To use IPED on a Linux system, it is needed to compile The Sleuthkit Library with Java support enabled. Although you can use official Sleuthkit versions, we suggest one of the forks below:
 
 - For IPED-3.x, the following fork is recommended: https://github.com/lfcnassif/sleuthkit-APFS. It is based on sleuthkit-4.6.5, with APFS support integrated, fixes from sleuthkit-4.6.6 and 4.6.7 back ported, and some optimization patches used by IPED already applied.
 
