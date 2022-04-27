@@ -415,33 +415,37 @@ If you want the tool output to be rendered as HTML report by IPED, even if it is
 
 ## Python Modules
 
-If you want to use python modules, first install python-3.8.x 64bits, check "include to PATH" when installing.
+### Windows
 
-First install numpy package to be able to run Iped deeplearning modules:
+IPED-4.x already comes with a portable python distribution for Windows + JEP library (java-python bridge) compiled and included. So you can already run or write basic python tasks or parsers. If you want to run advanced python modules listed below, you need to install their dependencies. First, you need to install pip into iped portable python:
+
+* cd IPED_ROOT/python
+* python get-pip.py
+* set PATH=%PATH%;IPED_ROOT_ABSOLUTE_PATH/python/Scripts
+
+PS: Steps above will build pip using absolute paths, if you move iped root folder, pip should be uninstalled and installed again.
+
+Then install numpy-1.22.3, that version was used to compile the JEP library included in IPED and unexpected errors may occur if you install other version (although it might work):
+
+* pip install numpy==1.22.3
+
+### Linux
+
+If you are on Linux, first install python from your default repositories if you don't have it yet. Python 3.9.x was used in tests and is recommended, other versions may result in unexpected errors (although they might work).
+
+Then install numpy library:
+
 * pip install numpy
 
-Install a Java JDK 8 and set JAVA_HOME environment variable, e.g. on Windows:
-* set JAVA_HOME=C:\Program Files\Java\jdk1.8.0_231
+Install a Java JDK 11 and set JAVA_HOME environment variable:
+* export JAVA_HOME=/etc/jdk11.0.3
 
-Then install JEP (Java Embedded Python):
-* pip install jep==3.9.1
+Then install JEP-4.0.3 (Java Embedded Python), since the java library of that version is already linked to and used by iped:
+* pip install jep==4.0.3
 
-While compiling JEP, if you get an error like "MSVC 14.0 not found", you need to install Microsoft Visual C++ 2015 Build Tools. Make sure you select 'MSVC v140' and 'Windows 10 SDK' when installing:
-* https://visualstudio.microsoft.com/pt-br/visual-cpp-build-tools/
+After you have compiled JEP successfully, you need to include (lib)jep.so parent folder to LD_LIBRARY_PATH environment variable on Linux. Additional steps may be needed: https://github.com/ninia/jep/wiki/Linux
 
-An user reported installation failed without a meaningful message when using more recent Windows SDK 10 version (19041). Installing version 16299 solved the problem.
-
-(some old reference: https://github.com/ninia/jep/wiki/Windows#python-35-and-36-msvc-build-setup)
-
-If you get an error like "command 'mt.exe' failed: No such file or directory", try adding 'mt.exe' parent folder to PATH environment variable. In my machine it was located at:
-* C:\Program Files (x86)\Windows Kits\10\bin\10.0.16299.0\x64
-
-If you install Microsoft Build Tools 2017 (MSVC v141) or 2019 (MSVC v142) instead of 2015 (MSVC v140), maybe you will need to add the following registry key on Windows (for MSVC v142):
-* [HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\DevDiv\VCForPython\14.2\installdir] = "c:\\Program Files (x86)\\Microsoft Visual Studio\\2019\\BuildTools\\VC\\Auxiliary\\Build"
-
-After you have compiled JEP successfully, you need to include jep.dll parent folder to PATH environment variable on Windows (usually located in C:\Users\%user%\AppData\Local\Programs\Python\Python38\Lib\site-packages\jep) or jep.so parent folder to LD_LIBRARY_PATH env var on Linux.
-
-If the above tips didn't help solving your issues when installing JEP, ask for help on https://github.com/ninia/jep
+### Advanced Modules
 
 Different modules will need different dependencies to be installed, check below:
 
