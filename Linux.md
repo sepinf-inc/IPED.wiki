@@ -6,15 +6,18 @@ IPED versions 3.x are built and tested with Java 8. Oracle JDK 8 already include
 
 ## The Sleuthkit
 
-To use IPED on a Linux system, it is needed to compile The Sleuthkit Library with Java support enabled. Although you can use official Sleuthkit versions, we suggest one of the forks below:
+To use IPED on a Linux system, it is needed to compile The Sleuthkit Library with Java support enabled. Although you can use official Sleuthkit versions, we suggest one of the forks below. Please read the **INSTALL.txt** file of sleuthkit for its full requirements. Forks below needs **openssl (libssl-dev)** installed. You also must have **ant** installed to enable java support. Then try the following commands depending on your IPED version:
 
 - For IPED-3.x: the following fork is recommended: https://github.com/lfcnassif/sleuthkit-APFS. It is based on sleuthkit-4.6.5, with APFS support integrated, fixes from sleuthkit-4.6.6 and 4.6.7 back ported, and some optimization patches used by IPED already applied.
-
-- For (future) IPED-4.x: the following fork is recommended: https://github.com/sepinf-inc/sleuthkit/tree/release-4.11.1_iped_patch. It is based on sleuthkit-4.11.1, allows to decrypt APFS with non empty passwords, has critical fixes for APFS and some optimization patches used by IPED already applied.
-
-Please read the **INSTALL.txt** file of sleuthkit for its requirements. The above fork needs **openssl (libssl-dev)** installed. You also must have **ant** installed to enable java support. Then try the following commands to get and configure that fork:
 ```
 git clone https://github.com/lfcnassif/sleuthkit-APFS.git
+```
+- For (future) IPED-4.x: the following fork is recommended: https://github.com/sepinf-inc/sleuthkit/tree/release-4.11.1_iped_patch. It is based on sleuthkit-4.11.1, allows to decrypt APFS with non empty passwords, has critical fixes for APFS and some optimization patches used by IPED already applied.
+```
+git clone -b release-4.11.1_iped_patch https://github.com/sepinf-inc/sleuthkit
+```
+After cloning do:
+```
 ./bootstrap
 ./configure
 ```
