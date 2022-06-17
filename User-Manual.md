@@ -181,7 +181,7 @@ ProjectVIC hash set is also supported. Please contact ProjectVIC directly to ask
 When importing this file (that uses a JSON format), MD5 and SHA-1 hashes are imported, associated with the following properties:
 * set = ProjectVIC
 * vicCategory = (category 0, 1, 2 or 3, as defined in the input file)
-* status = pedo (set only if vicCategory is 1 or 2), “status” = “known” (category = 0)
+* status = pedo (set only if vicCategory is 1 or 2), status = known (category = 0)
 * vicSeries (if present)
 * vicTags (if present)
 * vicVictimIdentified (if present)
@@ -189,6 +189,26 @@ When importing this file (that uses a JSON format), MD5 and SHA-1 hashes are imp
 * vicIsDistributed (if present)
 * vicIsPrecategorized (if present)
 * photoDna (if present)
+
+### INTERPOL ICSE
+
+The [INTERPOL ICSE database](https://www.interpol.int/Crimes/Crimes-against-children/International-Child-Sexual-Exploitation-database) CSV can also be imported directly to IPED hashes DB. 
+
+Although it uses a CSV format, there are some specificities, which required a specilized treatment. Please, open a discussion if you have trouble importing this file.
+The following properties are imported, when present:
+
+* set = ICSE
+* status = pedo
+* photoDna
+* icseImageID
+* icseIsDistributed
+* icseVictimIdentified
+* icseOffenderIdentified
+* icseSeriesName
+* icseNumSubmissions
+* icseFileAvailable
+* icseMediaType
+* icseBaseline
 
 ### LED Child Porn database
 
