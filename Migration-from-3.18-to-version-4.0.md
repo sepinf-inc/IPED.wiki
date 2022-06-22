@@ -1,0 +1,42 @@
+# User Migration
+
+All profiles were unified, they are not specific for each language anymore. Default profile was moved to root folder again. Profiles are now differential, just the differences to the default profile are configured into other profiles. If you change some config in the default profile, that will be applied to other profiles too (if the config is not overriden/fixed into them).
+
+Several options related to old features were renamed or moved to different configuration files, they are listed below. For new options of new features, check the user manual.
+
+**LocalConfig**:
+- `kffDb`, `ledWkffPath`, `projectVicHashSetPath`, `photoDNAHashDatabase `were merged into the new `hashesDB`. It is the place where your hash database was created when importing hashsets, please look at [Hash Database v4](https://github.com/sepinf-inc/IPED/wiki/User-Manual#hashes-database-version--400)
+
+**IPEDConfig.txt**:
+- `hash `was renamed to `hashes `and moved to **conf/HashTaskConfig.txt**. A new `enableHash `boolean was created.
+- `enableKff`, `enableLedWkff `& `enableProjectVicHashLookup `were merged and renamed to `enableHashDBLookup`. A new `enablePhotoDNALookup `was created
+- `excludeKffIgnorable` was renamed to `excludeKnown `and moved to **conf/HashDBLookupConfig.txt**
+- `enableOCR `was moved from to **conf/OCRConfig.txt**
+- `addUnallocated `and `addFileSlacks `were moved to **conf/FileSystemConfig.txt**
+- `indexUnallocated `were moved to **conf/IndexTaskConfig.txt**
+- `indexUnknownFiles `and `indexCorruptedFiles `were renamed to `parseUnknown `and `parseCorrupted `and moved to **conf/ParsingTaskConfig.txt**
+- `enableKFFCarving `was renamed to `enableLedCarving `
+
+PS: a new `enableAutomaticExportFiles `boolean was created (now it must be enabled if you want to automatically extract files from evidence to case folder using **conf/CategoriesToExport.txt** or **conf/KeywordsToExport.txt**)
+
+**AdvancedConfig.txt**:
+- `entropyTest `was moved to **IPEDConfig.txt**
+- `robustImageReading`, `numImageReaders`, `ignoreHardLinks`, `minOrphanSizeToIgnore`, `unallocatedFragSize`, `skipFolderRegex `were moved to **conf/FileSystemConfig.txt**
+- `enableExternalParsing`, `numExternalParsers`, `externalParsingMaxMem`, `phoneParsersToUse`, `timeOut`, `timeOutPerMB`, `sortPDFChars`, `minRawStringSize`, `processImagesInPDFs`, `storeTextCacheOnDisk `were moved to **conf/ParsingTaskConfig.txt**
+- `minItemSizeToFragment` were moved to **conf/SplitLargeBinaryConfig.txt**
+- `forceMerge`, `extraCharsToIndex`, `convertCharsToLowerCase`, `filterNonLatinChars`, `convertCharsToAscii`, `textSplitSize`, `useNIOFSDirectory`, `commitIntervalSeconds`, `storeTermVectors`, `maxTokenLength `were moved to **conf/IndexTaskConfig.txt**
+- all `OCR settings`, except `processImagesInPDFs`, were moved to **conf/OCRConfig.txt**
+- all `Search settings` plus `embedLibreOffice `were moved to **conf/AnalysisConfig.txt**
+
+**PhotoDNAConfig.txt** options:
+- `skipKffFiles `was renamed to `skipHashDBFiles`
+- `maxSimilarityDistance `and `searchRotatedAndFlipped` were moved to **conf/PhotoDNALookupConfig.txt**
+
+**Conf/CategoriesByTypeConfig.txt** and **conf/CategoryHierarchy.txt** were merged into **conf/CategoriesConfig.json**
+
+**Conf/KFFTaskConfig.txt** was totally refactored to a new **conf/NSRLConfig.json**
+
+
+# Developer Migration
+
+Soon
