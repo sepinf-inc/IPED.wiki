@@ -32,9 +32,9 @@ PS: Behavior change: a new `enableAutomaticExportFiles `boolean was created, now
 - `skipKffFiles `was renamed to `skipHashDBFiles`
 - `maxSimilarityDistance `and `searchRotatedAndFlipped` were moved to **conf/PhotoDNALookupConfig.txt**
 
-**Conf/CategoriesByTypeConfig.txt** and **conf/CategoryHierarchy.txt** were merged into **conf/CategoriesConfig.json**
+**CategoriesByTypeConfig.txt** and **CategoryHierarchy.txt** were merged into **CategoriesConfig.json**
 
-**Conf/KFFTaskConfig.txt** was totally refactored to a new **conf/NSRLConfig.json**
+**KFFTaskConfig.txt** was totally refactored to a new **NSRLConfig.json**
 
 
 # Developer Migration
