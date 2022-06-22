@@ -28,7 +28,7 @@ PS: Behavior change: a new `enableAutomaticExportFiles `boolean was created, now
 - all `OCR settings`, except `processImagesInPDFs`, were moved to **conf/OCRConfig.txt**
 - all `Search settings` plus `embedLibreOffice `were moved to **conf/AnalysisConfig.txt**
 
-**PhotoDNAConfig.txt** options:
+**PhotoDNAConfig.txt**:
 - `skipKffFiles `was renamed to `skipHashDBFiles`
 - `maxSimilarityDistance `and `searchRotatedAndFlipped` were moved to **conf/PhotoDNALookupConfig.txt**
 
