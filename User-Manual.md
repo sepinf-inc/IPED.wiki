@@ -160,7 +160,7 @@ hashDb:set	Malware
 hashDb:comment	Dangerous exploit
 ```
 
-### NIST NSRL
+### NIST NSRL RDS
 
 The [NIST NSRL hash database](https://www.nist.gov/itl/ssd/software-quality-group/national-software-reference-library-nsrl/nsrl-download/current-rds) can be imported to IPED hashes DB. 
 
@@ -173,6 +173,18 @@ MD5 and SHA-1 hashes, present in this hash set, are imported, associated with th
 * nsrlSpecialCode
 
 In the configuration file "NSRLConfig.json", it can be defined a "status" for a group of products. It is a similar configuration previously present in the file "KFFTaskConfig.txt", but now it is possible to set any status (not just "alert" as before), and it is also possible to define a default "status", for other products not explicitly defined (default is "known").
+
+### NIST CAID Non-RDS
+
+The [NIST CAID Non-RDS hash set](https://www.nist.gov/itl/ssd/software-quality-group/national-software-reference-library-nsrl/nsrl-download/non-rds-hash) can also be imported to IPED hashes DB. 
+
+After downloading the ZIP file and expanding its content (several JSON files) to a folder, the hash set can be imported by processing that folder with the Hash DB tool. This hash set contains multimedia file hashes in the NSRL database, which can be used to filter out known multimedia files.
+
+MD5 and SHA-1 hashes are imported, associated with the following properties:
+* set = CAID
+* status = known
+* caidMediaSize
+* caidFileName
 
 ### ProjectVIC
 
