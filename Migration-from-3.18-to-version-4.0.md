@@ -17,7 +17,7 @@ Several options related to old features were renamed, merged or moved to differe
 - `indexUnknownFiles `and `indexCorruptedFiles `were renamed to `parseUnknown `and `parseCorrupted `and moved to **conf/ParsingTaskConfig.txt**
 - `enableKFFCarving `was renamed to `enableLedCarving `
 
-PS: a new `enableAutomaticExportFiles `boolean was created (now it must be enabled if you want to automatically extract files from evidence to case folder using **conf/CategoriesToExport.txt** or **conf/KeywordsToExport.txt**)
+PS: Behavior change: a new `enableAutomaticExportFiles `boolean was created, now it must be enabled if you want to automatically extract files from evidence to case folder using **conf/CategoriesToExport.txt** or **conf/KeywordsToExport.txt**.
 
 **AdvancedConfig.txt**:
 - `entropyTest `was moved to **IPEDConfig.txt**
