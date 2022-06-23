@@ -25,8 +25,8 @@ PS: Behavior change: a new `enableAutomaticExportFiles `boolean was created, now
 - `enableExternalParsing`, `numExternalParsers`, `externalParsingMaxMem`, `phoneParsersToUse`, `timeOut`, `timeOutPerMB`, `sortPDFChars`, `minRawStringSize`, `processImagesInPDFs`, `storeTextCacheOnDisk `were moved to **conf/ParsingTaskConfig.txt**
 - `minItemSizeToFragment` were moved to **conf/SplitLargeBinaryConfig.txt**
 - `forceMerge`, `extraCharsToIndex`, `convertCharsToLowerCase`, `filterNonLatinChars`, `convertCharsToAscii`, `textSplitSize`, `useNIOFSDirectory`, `commitIntervalSeconds`, `storeTermVectors`, `maxTokenLength `were moved to **conf/IndexTaskConfig.txt**
-- all `OCR settings`, except `processImagesInPDFs`, were moved to **conf/OCRConfig.txt**
-- all `Search settings` plus `embedLibreOffice `were moved to **conf/AnalysisConfig.txt**
+- all `OCR Settings`, except `processImagesInPDFs`, were moved to **conf/OCRConfig.txt**
+- all `Search Settings` plus `embedLibreOffice `were moved to **conf/AnalysisConfig.txt**
 
 **PhotoDNAConfig.txt**:
 - `skipKffFiles `was renamed to `skipHashDBFiles`
