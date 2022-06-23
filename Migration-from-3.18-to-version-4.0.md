@@ -11,7 +11,7 @@ Several options related to old features were renamed, merged or moved to differe
 - `hash `was renamed to `hashes `and moved to **conf/HashTaskConfig.txt**. A new `enableHash `boolean was created.
 - `enableKff`, `enableLedWkff `& `enableProjectVicHashLookup `were merged and renamed to `enableHashDBLookup`. A new `enablePhotoDNALookup `was created
 - `excludeKffIgnorable` was renamed to `excludeKnown `and moved to **conf/HashDBLookupConfig.txt**
-- `enableOCR `was moved from to **conf/OCRConfig.txt**
+- `enableOCR `was moved to **conf/OCRConfig.txt**
 - `addUnallocated `and `addFileSlacks `were moved to **conf/FileSystemConfig.txt**
 - `indexUnallocated `were moved to **conf/IndexTaskConfig.txt**
 - `indexUnknownFiles `and `indexCorruptedFiles `were renamed to `parseUnknown `and `parseCorrupted `and moved to **conf/ParsingTaskConfig.txt**
