@@ -7,7 +7,7 @@ Reusing config files from previous versions is strongly **not recommended**. All
 Several options related to old features were renamed, merged or moved to different configuration files, they are listed below. For new options of new features, check the user manual.
 
 **LocalConfig**:
-- `kffDb`, `ledWkffPath`, `projectVicHashSetPath`, `photoDNAHashDatabase `were merged into the new `hashesDB`. It is the place where your hash database was created when importing hashsets, please look at [Hash Database v4](https://github.com/sepinf-inc/IPED/wiki/User-Manual#hashes-database-version--400)
+- `kffDb`, `ledWkffPath`, `projectVicHashSetPath`, `photoDNAHashDatabase `were merged into the new `hashesDB`. It is the place where your hash database was created when importing hashsets, please look at [Hash Database v4](https://github.com/sepinf-inc/IPED/wiki/User-Manual#hashes-database-version--400) to see how to import them.
 
 **IPEDConfig.txt**:
 - `hash `was renamed to `hashes `and moved to **conf/HashTaskConfig.txt**. A new `enableHash `boolean was created.
