@@ -1,5 +1,7 @@
 # User Migration
 
+IPED-4.0.0 needs Java 11 + JavaFx. iped.exe automatically uses an embedded java 11. If you want to use an updated version, we recommend Liberica OpenJDK 11 FULL package, not standard.
+
 Reusing config files from previous versions is strongly **not recommended**. All profiles were unified, they are not specific for each language anymore. Default profile was moved to root folder again. Profiles are now **differential**, just the differences to the default profile are configured into other profiles. This makes it easy to identify the differences between profiles. If you change some config in the default (root) profile, that will be applied to other profiles too, except if the config option is overriden/fixed into them.
 
 Several options related to old features were renamed, merged or moved to different configuration files, they are listed below. For new options of new features, check the user manual.
