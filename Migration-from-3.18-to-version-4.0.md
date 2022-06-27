@@ -13,7 +13,7 @@ Several options related to old features were renamed, merged or moved to differe
 **LocalConfig**:
 - `kffDb`, `ledWkffPath`, `projectVicHashSetPath`, `photoDNAHashDatabase `were merged into the new `hashesDB`. It is the place where your hash database was created when importing hashsets, please look at [Hash Database v4](https://github.com/sepinf-inc/IPED/wiki/User-Manual#hashes-database-version--400) to see how to import them.
 
-PS: -importkff command line option was also removed, being replaced by the new lib/iped-hashdb.jar import tool, please check the link above for its usage.
+PS: `-importkff` command line option was also removed, being replaced by the new `lib/iped-hashdb.jar` import tool, please check the link above for its usage.
 
 **IPEDConfig.txt**:
 - `hash `was renamed to `hashes `and moved to **conf/HashTaskConfig.txt**. A new `enableHash `boolean was created.
