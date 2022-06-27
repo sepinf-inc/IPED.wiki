@@ -1,6 +1,10 @@
 # User Migration
 
-IPED-4.0.0 needs Java 11 + JavaFx. `Iped.exe` automatically calls its embedded java 11, so you don't need to have java installed. If you want to use another java virtual machine, we recommend Liberica OpenJDK 11 FULL (not standard) package. If you get an error like `UnsupportedClassVersionError: iped/app/bootstrap/Bootstrap has been compiled by a more recent version of the Java Runtime (class file version 55.0), this version of the Java Runtime only recognizes class file versions up to 52.0` you need to update your java to version 11 or **simply use iped.exe**.
+IPED-4.0.0 needs Java 11 + JavaFx. `Iped.exe` automatically calls its embedded java 11, so you don't need to have java installed. If you want to use another java virtual machine, we recommend Liberica OpenJDK 11 FULL (not standard) package. If you get an error like
+```
+UnsupportedClassVersionError: iped/app/bootstrap/Bootstrap has been compiled by a more recent version of the Java Runtime (class file version 55.0), this version of the Java Runtime only recognizes class file versions up to 52.0
+```
+you need to update your java to version 11 or **simply use iped.exe**.
 
 Reusing config files from previous versions is strongly **not recommended**. All profiles were unified, they are not specific for each language anymore. Default profile was moved to root folder again. Profiles are now **differential**, just the differences to the default profile are configured into other profiles. This makes it easy to identify the differences between profiles. If you change some config in the default (root) profile, that will be applied to other profiles too, except if the config option is overriden/fixed into them.
 
