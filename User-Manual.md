@@ -145,11 +145,13 @@ HashX,HashY,alert,,
 
 There are no mandatory columns, except that at least one hash column and at least one property are present. Currently supported hashes are MD5, SHA-1, SHA-256, SHA-512 and EDONKEY.
 
-To import (or remove) hash sets from the database, a command line tool can be used: 
+To import (or remove) hash sets from the database, the `iped-hashdb.jar` command line tool can be used. The very basic command is:
 ```
-java -jar lib/iped-hashdb.jar
+java -jar lib/iped-hashdb.jar -d <input> -o <output>
 ``` 
-Running with no parameters shows available options, to define input files/folders, output database and optional flags.
+<input> is the hash set file or folder you want to import and <output> is the sqlite database file where the hashes will be imported to, if it doesn't exist, it will be created. Running with no parameters shows all available options, please take a look at them.
+
+PS: If you get an error like `UnsupportedClassVersionError: iped/engine/hashdb/HashDBTool has been compiled by a more recent version of the Java Runtime (class file version 55.0), this version of the Java Runtime only recognizes class file versions up to 52.0` update to java 11 or use IPED's embedded java 11 replacing `java` in the command above by `jre\bin\java`.
 
 In the example above, if IPED processes a file with MD5=Hash1, then its properties are added to the item, with the prefix **hashDb:**. So, the following properties would be added (available for searches, in item’s metadata/advanced properties tab, or to be added as a column in the main table of items):
 ```
