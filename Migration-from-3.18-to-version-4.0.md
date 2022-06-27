@@ -1,6 +1,6 @@
 # User Migration
 
-IPED-4.0.0 needs Java 11 + JavaFx. `Iped.exe` automatically calls its embedded java 11, so you don't need to have java installed. If you want to use another java virtual machine, we recommend Liberica OpenJDK 11 FULL (not standard) package. If you get an error like
+IPED-4.0.0 needs Java 11 + JavaFx. **Iped.exe** automatically calls its embedded java 11, so you don't need to have java installed. If you want to use another java virtual machine, we recommend Liberica OpenJDK 11 FULL (not standard) package. If you get an error like
 ```
 UnsupportedClassVersionError: iped/app/bootstrap/Bootstrap has been compiled by a more recent version of the Java Runtime (class file version 55.0), this version of the Java Runtime only recognizes class file versions up to 52.0
 ```
