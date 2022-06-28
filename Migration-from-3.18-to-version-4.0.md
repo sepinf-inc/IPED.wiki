@@ -45,6 +45,7 @@ PS: Behavior change: a new `enableAutomaticExportFiles `boolean was created, now
 
 **KFFTaskConfig.txt** was totally refactored to a new **NSRLConfig.json**
 
+Portuguese translation for **Checked Items**, previously **Itens Selecionados**, changed to **Itens Marcados**.
 
 # Developer Migration
 
