@@ -1,6 +1,6 @@
 All pull requests will be appreciated! There are lots of areas for contributing: user guide, documentation, bug reports, unit tests (we have very few), translation of old portuguese code, bug fixes...
 
-Please, before start working, check if an issue already exists and if someone else is already working on it. If not, create an issue if it does not exist and/or tell you are going to start working on it. 
+Please, before start working, check if an issue already exists and if someone else is already working on it. If not, create an issue if it does not exist and/or tell you are going to start working on it to avoid duplicate efforts.
 
 Use 4 spaces indentation in your PRs. If you use eclipse, [this](files/iped-eclipse-style.xml "eclipse code style") code style definition should be used.
 
