@@ -2,7 +2,7 @@
 
 ## Java with JavaFx
 
-IPED versions 3.x are built and tested with Java 8. Oracle JDK 8 already includes JavaFx. Master branch (future IPED-4.0) is built and tested with Java 11. Oracle JDK 11 doesn't include JavaFx automatically. If you use OpenJDK, the matching OpenJFX version must be installed (openjfx, libopenjfx-java, libopenjfx-jni) and configured to compile from source or to run the user graphics interface. A good distribution is Liberica OpenJDK 11 Full package (not standard!), it already includes JavaFx.
+IPED versions 3.x are built and tested with Java 8. Oracle JDK 8 already includes JavaFx. IPED-4.x is built and tested with Java 11. Oracle JDK 11 doesn't include JavaFx automatically. If you use OpenJDK, the matching OpenJFX version must be installed (openjfx, libopenjfx-java, libopenjfx-jni) and configured to compile from source or to run the user graphics interface. A good distribution is Liberica OpenJDK 11 Full package (not standard!), it already includes JavaFx.
 
 ## The Sleuthkit
 
@@ -12,7 +12,7 @@ To use IPED on a Linux system, it is needed to compile The Sleuthkit Library wit
     ```
     git clone https://github.com/lfcnassif/sleuthkit-APFS.git
     ```
-- For (future) IPED-4.x: the following fork is recommended: https://github.com/sepinf-inc/sleuthkit/tree/release-4.11.1_iped_patch. It is based on sleuthkit-4.11.1, allows to decrypt APFS with non empty passwords, has critical fixes for APFS and some optimization patches used by IPED already applied.
+- IPED-4.x: the following fork is recommended: https://github.com/sepinf-inc/sleuthkit/tree/release-4.11.1_iped_patch. It is based on sleuthkit-4.11.1, allows to decrypt APFS with non empty passwords, has critical fixes for APFS and some optimization patches used by IPED already applied.
     ```
     git clone -b release-4.11.1_iped_patch https://github.com/sepinf-inc/sleuthkit
     ```
