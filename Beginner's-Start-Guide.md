@@ -54,13 +54,13 @@ To see all command line options run `iped.exe --help`:
 
  > Options:
     <br>`-d, -data` 
-    <br>input data (can be used multiple times): folder, DD, 001, E01 images (+AFF on Linux), ISO, physical drive, or *.iped file (with tagged files to export and reindex)
+    <br>input data (can be used multiple times): folder, DD, 001, E01, EX01, VHD, VHDX, VMDK images, +AFF on Linux, ISO, physical drive, or *.iped file (with tagged files to export and reindex)
     <br>`-dname`
     <br>  display name (optional) of data added with -d
     <br> `-o, -output`
     <br>  output folder
     <br> `--addowner`
-    <br>  index file owner info when processing local folders (slow over network). Default: false
+    <br>  index file owner info when processing mounted folders (slow over network). Default: false
     <br> `--append`
     <br>  add data to be processed to an existent case. Default: false
     <br> `--continue`
@@ -87,8 +87,6 @@ To see all command line options run `iped.exe --help`:
     <br>  .asap file (Brazilian Federal Police) with case info to be included in html report
     <br> `-b, -blocksize`
     <br>  sector block size (bytes), must set to 4k sector devices. Default: 0
-    <br> `-importkff`
-    <br> import and index hash database in NIST NSRL format
     <br> `-l, -keywordlist`
      <br> line file with keywords to be imported into case. Keywords with no hits are filtered out.
     <br> `-log`
@@ -102,9 +100,7 @@ To see all command line options run `iped.exe --help`:
     <br> `-profile`
     <br>  use a processing profile: forensic, pedo, fastmode, blind, triage. More details in manual.
     <br> `-remove`
-     <br> removes the evidence with specified UUID
-    <br> `-r, -report`
-    <br>  FTK3+ report folder
+     <br> removes the evidence with the specified name
     <br> `-tz, -timezone`
     <br>  original timezone of FAT devices: GMT-3, GMT-4... If unspecified, local system timezone is used.
 
