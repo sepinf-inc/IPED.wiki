@@ -8,8 +8,6 @@ In other cases, increasing the max/min heap size is not enough. A corrupted or m
 
 Paradoxically this option needs more physical memory. By default, each two processing threads will start one external parsing process with a maximum of 512MB of heap. The maximum heap size and number of external parsing processes can be adjusted with **externalParsingMaxMem** and **numExternalParsers** options.
 
-The relatively recent `enableDocThumbs` option can also cause this kind of issue with its default configuration. Please check the conf/DocThumbsConfig.txt file and change `pdfThumbs = internal` to `pdfThumbs = external`. It is slower, but can workaround the issue if the cause is the DocThumbs module.
-
 In some very rare cases, it was observed that **robustImageReading** option, explained below, exhausted the native system memory (OutOfMemoryError: native memory allocation (malloc) failed or OutOfMemoryError: native memory exhausted) because of Sleuthkit memory leaks. If you get an error like that, try to disable that option.
 
 If none of the solutions above work, possibly the memory leak was caused by an internal IPED module (this we can try to fix). Please, check if a *.hprof heap dump file was created in your current directory. If not, run the processing again with **-XX:+HeapDumpOnOutOfMemoryError** and **-XX:HeapDumpPath=/path/to/dump** java options. Open an issue, attach the processing log and a link to the compressed heap dump, it will be too large to attach to the issue.
