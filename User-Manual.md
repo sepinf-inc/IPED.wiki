@@ -226,7 +226,7 @@ The following properties are imported, when present:
 
 ### LED Child Porn database
 
-LED hashes database (CSAM) that is currently supported by IPED is now available in a standard CSV format, which can be imported to IPED's hash database as a generic CSV. The main properties available are:
+Original LED hashes database (CSAM) format is not supported directly by IPED anymore, since its format changed, but it can be easily converted to a standard CSV format, which can be imported to IPED's hash database as a generic CSV. It should have header columns for the supported hashes and also the following headers when converting:
 * set = LED
 * status = pedo (for "traditional" files, not "drawings", see "ledCategory" below)
 * ledGroup = [case number or other reference of the first appearance of this file]
@@ -236,7 +236,7 @@ Properties are multivalued fields. For example, items with hashes present in LED
 
 ### PhotoDNA database
 
-To enable photoDNA database lookup, first you need to put into the plugin folder (optional_jars) all photoDNA jars. If you are Law Enforcement and investigate child exploitation cases, ask for them at iped@dpf.gov.br.
+To enable photoDNA database lookup, first you need to put into the plugin folder (old optional_jars) all photoDNA jars. If you are Law Enforcement and investigate child exploitation cases, ask for them at iped@dpf.gov.br.
 
 Then, to enable photoDNA calculation, set **enablePhotoDNA** in **IPEDConfig.txt**. Finally, to enable photoDNA lookup on IPED hash database, set **enablePhotoDNALookup** in the same configuration file.
 
