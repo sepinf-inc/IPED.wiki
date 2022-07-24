@@ -112,7 +112,7 @@ The path to photoDNA database must be configured in __photoDNAHashDatabase__ par
 
 ### LED Child Porn database
 
-Currently IPED supports a specific child porn hash database format of another software called LED, developed by Wladimir Leite, used to triage data in the field. The path to that database must be configured in __ledWkffPath__ parameter in __LocalConfig.txt__ file.
+IPED 3.x versions support a specific child porn hash database format of another software called LED, developed by Wladimir Leite (@tc-wleite), used to triage data in the field. **The support works for LED versions up to 1.28, since LED-1.29 changed its internal hash set format.** The path to that database must be configured in __ledWkffPath__ parameter in __LocalConfig.txt__ file.
 
 The database is built by one or more of txt files stored inside a directory. Each txt file, named as you want, should contain one line of information about each file in the database. Each line contains different hash values and other file info, separated by " *" (1 space and 1 star, without the quotes), as follows:
 
@@ -226,7 +226,7 @@ The following properties are imported, when present:
 
 ### LED Child Porn database
 
-Original LED hashes database (CSAM) format is not supported directly by IPED anymore, since its format changed, but it can be easily converted to a standard CSV format, which can be imported to IPED's hash database as a generic CSV. It should have header columns for the supported hashes and also the following headers when converting:
+Original LED hashes database (CSAM) format is not supported directly by IPED anymore, since its format changed, but it can be easily converted to a standard CSV format, which can then be imported to IPED's hash database as a generic CSV. It should have header columns for the contained hashes and also the following headers when converting:
 * set = LED
 * status = pedo (for "traditional" files, not "drawings", see "ledCategory" below)
 * ledGroup = [case number or other reference of the first appearance of this file]
