@@ -56,7 +56,7 @@ If not found, the evidence will be searched for in the following paths:
 * a:\f\evidence
 * a:\e\f\evidence
 
-If the evidence is not found again, a dialog asking for the new path will be shown.
+The look up above applies just to disk image evidences, not for UFDR or AD1 evidences. If your evidence is an UFDR or AD1 or if it is not found, a dialog asking for the new path will be shown.
 
 ## --continue and --restart
 
