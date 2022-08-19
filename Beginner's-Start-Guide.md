@@ -24,7 +24,7 @@ Currently the following image formats are supported: dd/raw, e01, ex01, aff, iso
 
 After the case is processed, you can open the **IPEDSearchApp.exe** program located inside the _output_ folder to start the case analysis. If you are on Linux, run:
 
-`java -jar [output]/indexador/lib/iped-search-app.jar`
+`java -jar [output]/iped/lib/iped-search-app.jar`
 
 ## Timezone
 
