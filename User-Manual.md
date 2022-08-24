@@ -405,6 +405,8 @@ Azure and Google need different IPED parameters to specify the credentials to us
 
 If the audios were sent by instant message apps (WhatsApp, Skype, Telegram), the transcription is inserted into the chat and the estimated confidence is printed. The confidence score of the transcription can also be used to sort or filter audios in Table tab using the **audio:transcriptConfidence** property and the transcribed text is stored in the **audio:transcription** property, so you can search for keywords in audios with high transcription confidence or listen to audios with low confidence.
 
+### Wav2Vec2
+
 ## Graph generation
 
 ## Multicases
