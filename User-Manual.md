@@ -405,8 +405,6 @@ Azure and Google need different IPED parameters to specify the credentials to us
 
 If the audios were sent by instant message apps (WhatsApp, Skype, Telegram), the transcription is inserted into the chat and the estimated confidence is printed. The confidence score of the transcription can also be used to sort or filter audios in Table tab using the **audio:transcriptConfidence** property and the transcribed text is stored in the **audio:transcription** property, so you can search for keywords in audios with high transcription confidence or listen to audios with low confidence.
 
-### Wav2Vec2
-
 ## Graph generation
 
 ## Multicases
@@ -502,6 +500,12 @@ We recommend using tensorflow on GPU, see the requirements at [tensorflow site](
 * pip install face_recognition
 
 Tested on Windows 10 with python 3.9.12, cmake 3.18.4.post1, face_recognition 1.3.0. Please note this module is, for example, slower on P620 GPU than on a 48 threads CPU. If you install the libs with GPU drivers installed, currently the module will run on GPU.
+
+#### Wav2Vec2
+
+* pip install huggingsound
+
+We strongly recommend using a good GPU to run this **heavy **module. Depending on the model used, your GPU should have GBs of memory, maybe 10GB.
 
 #### Jabber Parser
 
