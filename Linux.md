@@ -64,5 +64,5 @@ java -jar iped.jar
 ```
 To open a case after processing, from inside the output folder run:
 ```
-java -jar indexador/lib/iped-search-app.jar
+java -jar iped/lib/iped-search-app.jar
 ```
