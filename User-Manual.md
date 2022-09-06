@@ -420,17 +420,19 @@ For the remote one, you first must configure and start the transcription GPU/CPU
 
 `jre\bin\java -cp lib/* iped.engine.task.transcript.RemoteWav2Vec2Discovery port`
 
-This node ip and port param should be the same set in `wav2vec2Service` option on clients
+It will listen on `port` for clients and transcription nodes connections.
  
 - transcription nodes that do the hard job. They should use a good GPU since this is a heavy algorithm and must have 4GB to 8GB depending on the model. To start each of them: download IPED, [install huggingsound](https://github.com/sepinf-inc/IPED/wiki/User-Manual#wav2vec2-1) python lib, configure `huggingFaceModel` model parameter, switch to IPED folder then run:
 
 `jre\bin\java -cp lib\* iped.engine.task.transcript.RemoteWav2Vec2Service ip:port [localport]`
 
 where:
-ip:port -> the ip and port of the central/naming node
-localPort -> [optional] fixed port to listen for requests from clients
 
-Then before starting to process the case, you must set the `wav2vec2Service` parameter in `conf/AudioTranscriptConfig.txt` file of the IPED client instance - the one used to process the case - with the ip:port address of the central/naming node.
+`ip:port` is the ip and port of the central/naming node
+
+`localPort` is an optional fixed port to listen for requests from clients
+
+Then before starting to process the case, you must set the `wav2vec2Service` parameter in `conf/AudioTranscriptConfig.txt` file of the IPED client instance - the one used to process the case - with the `ip:port` address of the central/naming node.
 
 
 ## Graph generation
