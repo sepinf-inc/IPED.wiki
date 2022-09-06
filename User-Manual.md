@@ -413,14 +413,14 @@ Wav2Vec2 is another local transcription implementation option to Vosk, since som
 
 Currently we have a local and a remote implementation of Wav2Vec2 algorithm. You have to choose the implementation in `conf/AudioTranscriptConfig.txt` file.
 
-For the local one, you must set the `huggingFaceModel` parameter. In the first run, the model will be downloaded.
+For the local one, you must set the `huggingFaceModel` parameter. You must also [install huggingsound](https://github.com/sepinf-inc/IPED/wiki/User-Manual#wav2vec2-1) python lib. In the first run, the model will be downloaded.
 
 For the remote one, you first must configure and start the transcription GPU/CPU cluster. It it composed of 2 types of nodes:
 - a central/naming node responsible to discover the transcription nodes and to point the clients to them: it is a lightweight node that don't need a powerful machine to run, but it should have some hardware redundancy to stay up and running. To start it: download IPED, switch to IPED folder then run:
 `jre\bin\java -cp lib/* iped.engine.task.transcript.RemoteWav2Vec2Discovery port`
 This node ip and port param should be the same set in `wav2vec2Service` option on clients
  
-- transcription nodes that do the hard job. They should use a good GPU since this is a heavy algorithm and must have 4GB to 8GB depending on the model. To start each of them: download IPED, configure `huggingFaceModel` model parameter, switch to IPED folder then run:
+- transcription nodes that do the hard job. They should use a good GPU since this is a heavy algorithm and must have 4GB to 8GB depending on the model. To start each of them: download IPED, [install huggingsound](https://github.com/sepinf-inc/IPED/wiki/User-Manual#wav2vec2-1) python lib, configure `huggingFaceModel` model parameter, switch to IPED folder then run:
 `jre\bin\java -cp lib\* iped.engine.task.transcript.RemoteWav2Vec2Service ip:port [localport]`
 where:
 ip:port -> the ip and port of the central/naming node
