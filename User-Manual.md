@@ -405,6 +405,30 @@ Azure and Google need different IPED parameters to specify the credentials to us
 
 If the audios were sent by instant message apps (WhatsApp, Skype, Telegram), the transcription is inserted into the chat and the estimated confidence is printed. The confidence score of the transcription can also be used to sort or filter audios in Table tab using the **audio:transcriptConfidence** property and the transcribed text is stored in the **audio:transcription** property, so you can search for keywords in audios with high transcription confidence or listen to audios with low confidence.
 
+#### Wav2Vec2
+(To be released)
+
+Wav2Vec2 is another local transcription implementation option to Vosk, since some Vosk models don't have good accuracy (e.g. the Portuguese one). It is a state of the art algorithm developed by Facebook that can be fine tuned to different languages. It is a heavy algorithm so a good GPU is highly recommended, you need a 4GB to 8GB GPU depending on the used model. Some models accuracy test results on some data sets are below:
+![image](https://user-images.githubusercontent.com/7276994/183307766-cec85345-bd28-44a8-91ec-20451ff50f19.png)
+
+Currently we have a local and a remote implementation of Wav2Vec2 algorithm. You have to choose the implementation in `conf/AudioTranscriptConfig.txt` file.
+
+For the local one, you must set the `huggingFaceModel` parameter. In the first run, the model will be downloaded.
+
+For the remote one, you first must configure and start the transcription GPU/CPU cluster. It it composed of 2 types of nodes:
+- a central/naming node responsible to discover the transcription nodes and to point the clients to them: it is a lightweight node that don't need a powerful machine to run, but it should have some hardware redundancy to stay up and running. To start it: download IPED, switch to IPED folder then run:
+`jre\bin\java -cp lib/* iped.engine.task.transcript.RemoteWav2Vec2Discovery port`
+This node ip and port param should be the same set in `wav2vec2Service` option on clients
+ 
+- transcription nodes that do the hard job. They should use a good GPU since this is a heavy algorithm and must have 4GB to 8GB depending on the model. To start each of them: download IPED, configure `huggingFaceModel` model parameter, switch to IPED folder then run:
+`jre\bin\java -cp lib\* iped.engine.task.transcript.RemoteWav2Vec2Service ip:port [localport]`
+where:
+ip:port -> the ip and port of the central/naming node
+localPort -> [optional] fixed port to listen for requests from clients
+
+Then before starting to process the case, you must set the `wav2vec2Service` parameter in `conf/AudioTranscriptConfig.txt` file of the IPED client instance - the one used to process the case - with the ip:port address of the central/naming node.
+
+
 ## Graph generation
 
 ## Multicases
