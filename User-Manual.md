@@ -246,7 +246,7 @@ The tool is able to expand recursivelly dozens of container formats, including a
 
 ```
 Compressed: ZIP, RAR, TAR, 7Z, AR, ARJ, JAR, GZIP, BZIP, BZIP2, XZ, CPIO, UNIX-DUMP, Z, ZSTANDARD, LZ4, SNAPPY, BROTLI, LZMA, PACK200
-Mail formats: DBX, PST, OST, MSG, MBOX, EML
+Mail formats: DBX, PST, OST, MSG, MBOX, EML, EMLX
 Documents: MS OFFICE, RTF, PDF, HTML
 Other: ISO, SQLITE, MDB, EDB, OLE2
 ```
