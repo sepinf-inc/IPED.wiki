@@ -30,7 +30,7 @@ Like the fastmode, but index file content of some document formats (office, pdf,
 
 * blind
 
-Profile for automatic data extraction. It automatically extracts data from an evidence, generates a HTML report and a portable case with file categories configured in _profiles/lang/blind/conf/CategoriesToExport.txt_ OR files containing keywords or regexes defined in _profiles/lang/blind/conf/KeywordsToExport.txt_
+Profile for automatic data extraction. It automatically extracts data from an evidence, generates a HTML report and a portable case with file categories configured in _profiles/blind/conf/CategoriesToExport.txt_ OR files containing keywords or regexes defined in _profiles/blind/conf/KeywordsToExport.txt_
 
 ## --portable
 
