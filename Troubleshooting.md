@@ -18,7 +18,7 @@ It rarely occurs, because problematic modules already have timeout control. But,
 
 Please report the issue, taking a screenshot of the processing window and a thread dump of iped process, use jvisualvm (comes with oracle jdk8) or jstack (jstack -l \<pid\>) and attach them to the new issue.
 
-For now, to workaround the problem, take the fullpath of the problematic file from the processing window and create a script at profiles/[locale]/[profile]/conf/scripts/IgnoreFile.js (based on conf/scripts/ExampleScriptTask.js) with a rule like below to ignore the file:
+For now, to workaround the problem, take the fullpath of the problematic file from the processing window and create a script at conf/scripts/IgnoreFile.js (based on conf/scripts/ExampleScriptTask.js) with a rule like below to ignore the file:
 
 ```
 function process(item){
@@ -27,7 +27,7 @@ function process(item){
     }
 }
 ```
-That script must be installed as the **first** task in profiles/[locale]/[profile]/conf/TaskInstaller.xml so other modules will not try to process the file. Starting with version 3.18, you can stop and resume processing from last commit point with --continue option. Older versions do not have resume support and you will need to restart the processing from beginning.
+That script must be installed as the **first** task in conf/TaskInstaller.xml so other modules will not try to process the file. Starting with version 3.18, you can stop and resume processing from last commit point with --continue option. Older versions do not have resume support and you will need to restart the processing from beginning.
 
 # JVM Crashes
 
@@ -49,8 +49,8 @@ Rarely the java virtual machine may crash with a message like this:
 ```
 When it happens a file named hs_err_pidXXX.log is created with error details in user current directory.
 
-This error is usually caused by bugs in native libraries, most times in The Sleuthkit. It can be solved by enabling **robustImageReading** option in profiles/[lang]/[profile]/conf/AdvancedConfig.txt. It will open and use external processes to read image (dd/e01) contents. If sleuthkit crashes, only the auxiliary processes will crash, and will be restarted by the main process. You can adjust the number of external processes with **numImageReaders** option.
+This error is usually caused by bugs in native libraries, most times in The Sleuthkit. It can be solved by enabling **robustImageReading** option in conf/FileSystemConfig.txt. It will open and use external processes to read image (dd/e01) contents. If sleuthkit crashes, only the auxiliary processes will crash, and will be restarted by the main process. You can adjust the number of external processes with **numImageReaders** option.
 
 Note: A great side effect of enabling **robustImageReading** is that processing E01 images will be a lot faster, because file uncompression will be done in parallel by all external processes. Without it, sleuthkit must synchronize all reads from E01 images because libewf is not thread safe.
 
-Finally, sometimes this error is caused by bugs in other native libraries used by file parsers (SevenZipParser, EdgeWebCacheParser, SQLiteParser). Turning **enableExternalParsing** on should solve these cases.
+Finally, sometimes this error is caused by bugs in other native libraries used by file parsers (SevenZipParser, EdgeWebCacheParser, SQLiteParser). Turning **enableExternalParsing** in conf/ParsingTaskConfig.txt on should solve these cases.
