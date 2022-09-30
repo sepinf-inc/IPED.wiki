@@ -9,8 +9,9 @@ If the split is not configured, the selected bookmarks or categories will be use
 # Mouse navigation # 
 The mouse in conjunction with some keys can be used to navigate on the chart. 
 To zoom in, you can click and drag to draw a rectangle on the chart plot area. The range value corresponding to the height of the rectangle will be the top most value of the plot area after the zoom. And the dates corresponding to the first and end edge of the rectangle will be the first and last dates of the new visible range of the plot area.
-You can also use the mouse wheel to zoom in. Move forward and the chart will zoom in, move backward and the chart will zoom out. To zoom only on the domain axis press the SHIFT key and move the wheel while the key is pressed. To zoom only in range axis, use the CTRL key.
-The range axis is anchored in the 0 value, as the counting of event will never be negative. 
+You can also use the mouse wheel to zoom in. Move forward and the chart will zoom in, move backward and the chart will zoom out. To zoom only on the domain axis press the SHIFT key and move the wheel while the key is pressed. 
+To zoom only in range axis, use the CTRL key. The range axis is anchored in the 0 value, as the counting of event will never be negative. 
+If the dataset is splitted and more than one chart is presented the zoom operation will affect the domain axis of all charts but the range axis of the mouse over chart only. 
 To pan the visible area left and right, press the CTRL key and click and drag the mouse on the plot visible area while the key is pressed.
 
 # Legend # 
