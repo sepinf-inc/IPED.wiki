@@ -534,6 +534,7 @@ We recommend using tensorflow on GPU, see the requirements at [tensorflow site](
 Tested on Windows 10 with python 3.9.12, cmake 3.18.4.post1, face_recognition 1.3.0. Please note this module is, for example, slower on P620 GPU than on a 48 threads CPU. If you install the libs with GPU drivers installed, currently the module will run on GPU.
 
 #### Wav2Vec2
+(to be released)
 
 * pip install huggingsound
 
