@@ -23,10 +23,8 @@ Basically it will search for 'SIGNATURE' string at offset zero of analyzed files
 
 ## Defining a new category
 
-After a the new mimetype is defined, you can add all files identified as 'application/x-new-mimetype' to a new category. For that, simply add a new entry in conf/CategoriesByTypeConfig.txt file:
-```
-New Category = application/x-new-mimetype
-```
+After a the new mimetype is defined, you can add all files identified as 'application/x-new-mimetype' to a new category. For that, simply add a new entry in conf/CategoriesConfig.json file, mapping your new mimeType to an existing or a new category.
+
 
 ## Creating a new parser
 
