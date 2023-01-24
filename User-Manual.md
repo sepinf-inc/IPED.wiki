@@ -498,7 +498,7 @@ Then install numpy-1.22.3, that version was used to compile the JEP library incl
 
 ### Linux
 
-If you are on Linux, first install python from your default repositories if you don't have it yet. Python 3.9.x was used in tests and is recommended, other versions may result in unexpected errors (although they might work).
+If you are on Linux, first install python from your default repositories if you don't have it yet. Python 3.9.x was used in tests and is recommended, other versions are not supported and may result in unexpected errors (although they might work).
 
 Then install numpy library:
 
