@@ -166,13 +166,15 @@ hashDb:comment	Dangerous exploit
 
 The [NIST NSRL hash database](https://www.nist.gov/itl/ssd/software-quality-group/national-software-reference-library-nsrl/nsrl-download/current-rds) can be imported to IPED hashes DB. 
 
-The main file "NSRLFile.txt" and the product file "NSRLProd.txt" must be present in the same folder to allow importing of this hash set.
+For RDS Version 2.x, the main file "NSRLFile.txt" and the product file "NSRLProd.txt" must be present in the same folder to allow importing of this hash set. 
+
+The NSRL hash sets are now released in a SQLite format (RDSv3). These SQLite databases can also be imported to IPED hashes DB (to be released, possibly in IPED 4.1.0).
 
 MD5 and SHA-1 hashes, present in this hash set, are imported, associated with the following properties:
 * set = NSRL
 * status = known (or other value, see below)
 * nsrlProductName = [List of one or more products associated with this hash]
-* nsrlSpecialCode
+* nsrlSpecialCode (present in RDS v2)
 
 In the configuration file "NSRLConfig.json", it can be defined a "status" for a group of products. It is a similar configuration previously present in the file "KFFTaskConfig.txt", but now it is possible to set any status (not just "alert" as before), and it is also possible to define a default "status", for other products not explicitly defined (default is "known").
 
