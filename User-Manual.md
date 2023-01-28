@@ -175,8 +175,6 @@ MD5 and SHA-1 hashes, present in this hash set, are imported, associated with th
 * status = known (or other value, see below)
 * nsrlProductName = [List of one or more products associated with this hash]
 * nsrlSpecialCode (RDS v2 only)
-* nsrlFileName (RDS v3 only)
-* fileLength (RDS v3 only)
 
 In the configuration file "NSRLConfig.json", it can be defined a "status" for a group of products. It is a similar configuration previously present in the file "KFFTaskConfig.txt", but now it is possible to set any status (not just "alert" as before), and it is also possible to define a default "status", for other products not explicitly defined (default is "known").
 
