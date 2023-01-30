@@ -20,7 +20,7 @@ To start a new case with the default processing options, simply run:
 
 where _image.dd_ is the full path to the forensic image you want to process and _output_ is the folder where the case will be created. It must not exists or must be an empty folder.
 
-Currently the following image formats are supported: dd/raw, e01, ex01, aff, iso, vhd, vmdk, ad1. UFDR reports are also supported.
+Currently the following image formats are supported: dd/raw, e01, ex01, aff, iso, vhd, vhdx, vmdk, ad1. UFDR reports are also supported.
 
 After the case is processed, you can open the **IPEDSearchApp.exe** program located inside the _output_ folder to start the case analysis. If you are on Linux, run:
 
