@@ -168,7 +168,7 @@ The [NIST NSRL hash database](https://www.nist.gov/itl/ssd/software-quality-grou
 
 For RDS Version 2.x, the main file "NSRLFile.txt" and the product file "NSRLProd.txt" must be present in the same folder to allow importing of this hash set. 
 
-The NSRL hash sets are now released in a SQLite format (RDSv3). These SQLite databases can also be imported to IPED hashes DB (to be released, possibly in IPED 4.1.0).
+The NSRL hash sets are now released in a SQLite format (RDSv3). These SQLite databases can also be imported to IPED hashes DB.
 
 MD5 and SHA-1 hashes, present in this hash set, are imported, associated with the following properties:
 * set = NSRL
@@ -535,7 +535,6 @@ We recommend using tensorflow on GPU, see the requirements at [tensorflow site](
 Tested on Windows 10 with python 3.9.12, cmake 3.18.4.post1, face_recognition 1.3.0. Please note this module is, for example, slower on P620 GPU than on a 48 threads CPU. If you install the libs with GPU drivers installed, currently the module will run on GPU.
 
 #### Wav2Vec2
-(to be released)
 
 * pip install huggingsound
 
