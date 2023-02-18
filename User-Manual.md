@@ -540,6 +540,8 @@ Tested on Windows 10 with python 3.9.12, cmake 3.18.4.post1, face_recognition 1.
 
 We strongly recommend using a good GPU to run this **heavy **module. Depending on the model used, your GPU should have GBs of memory, maybe 10GB.
 
+PS: You also have to install `ffmpeg` and configure it on your `PATH `to transcript audios longer than 1min correctly.
+
 #### Jabber Parser
 
 * pip install bs4
