@@ -33,7 +33,7 @@ After building it should generate a **bindings/java/dist/sleuthkit-4.x.y.jar** a
 To use all IPED features, the following dependencies should be installed or compiled:
 - libewf-dev version 20140808 or older to decode E01 images, must be installed before compiling sleuthkit. (https://github.com/libyal/libewf-legacy/releases)
 - libvmdk and libvhdi to decode vmdk and vhd images respectively, must be installed before compiling sleuthkit.
-- Tesseract version 4 and at least dictionaries for english and OSD (orientation and script detection)
+- Tesseract version 5 and at least dictionaries for english, portuguese and OSD (orientation and script detection)
 - Imagemagick tool, to support hundreds of image formats not supported by java
 - Mplayer tool to extract video thumbnails
 - LibreOffice version 6, to support rendering dozens of formats. You need to install **libreoffice-java-common** and **libreoffice-gtk2** packages and set environment variable **SAL_USE_VCLPLUGIN='gtk'**
@@ -44,7 +44,7 @@ To use all IPED features, the following dependencies should be installed or comp
 - libmsiecf-utils to decode Internet Explorer <= 9 histories (https://github.com/libyal/libmsiecf)
 - libscca-utils to decode Windows prefetch files (https://github.com/libyal/libscca)
 - libevt-utils (https://github.com/libyal/libevt) and libevtx-utils (https://github.com/libyal/libevtx) to decode Windows event logs
-- rifiuti and rifiuti2 do decode Windows recycle bin files (https://github.com/abelcheung/rifiuti2)
+- rifiuti2 do decode Windows recycle bin files (https://github.com/abelcheung/rifiuti2)
 - Compile libagdb to decode Windows Superfetch files (https://github.com/libyal/libagdb)
 - Install graphviz for graph layout options to work (apt-get install graphviz)
 
