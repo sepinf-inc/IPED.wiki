@@ -410,7 +410,10 @@ If the audios were sent by instant message apps (WhatsApp, Skype, Telegram), the
 #### Wav2Vec2
 
 Wav2Vec2 is another local transcription implementation option to Vosk, since some Vosk models don't have good accuracy (e.g. the Portuguese one). It is a state of the art algorithm developed by Facebook that can be fine tuned to different languages. It is a heavy algorithm so a good GPU is highly recommended, you need a 4GB to 8GB GPU depending on the used model. Some accuracy test results on some pt-BR data sets of some models are below:
+
 ![image](https://user-images.githubusercontent.com/7276994/183307766-cec85345-bd28-44a8-91ec-20451ff50f19.png)
+* bold font means the model has better accuracy on the data set then other models
+* yellow background means the model was trained using the data set in the column header
 
 Currently we have a local and a remote implementation of Wav2Vec2 algorithm. You have to choose the implementation in `conf/AudioTranscriptConfig.txt` file.
 
