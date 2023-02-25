@@ -315,7 +315,7 @@ Before indexing files, file content is decoded to extract the text to be indexed
 
 ## OCR
 
-IPED uses the Tesseract 4 OCR engine to recognize text in images and scanned PDF files. By default, the portuguese dictionary is used, which has a superset of chars of english. If you want to add other language dictionary, download it from https://tesseract-ocr.github.io/tessdoc/Data-Files.html and put in `tools/tesseract/tessdata` folder. After that, you can change the language in `OCRLanguage` option in conf/AdvancedConfig.txt file.
+IPED uses the Tesseract 5 OCR engine to recognize text in images and scanned PDF files. By default, the portuguese dictionary is used, which has a superset of chars of english. If you want to add other language dictionary, download it from https://tesseract-ocr.github.io/tessdoc/Data-Files.html and put in `tools/tesseract/tessdata` folder. After that, you can change the language in `OCRLanguage` option in conf/AdvancedConfig.txt file.
 
 The OCR module is very slow. It usually takes about 4s per thread to process 1 image/page depending on hardware. The processing time of a case with OCR enabled can increase from some hours to days.
 
