@@ -425,7 +425,7 @@ For the local one, you must set the `implementationClass` param to `iped.engine.
 
 For the remote one, if you already have a transcription service running, you just need to set the `implementationClass` param to `iped.engine.task.transcript.RemoteWav2Vec2TranscriptTask` and also set the `wav2vec2Service` parameter in `conf/AudioTranscriptConfig.txt` file in your IPED instance with the `ip:port` address of the central/naming node.
 
-##### Local transcription (service side)
+##### Remote transcription (service side)
 
 If you have to configure the transcription GPU/CPU cluster, follow the steps below. It it composed of 2 types of nodes:
 - a central/naming node responsible to discover the transcription nodes and to point the clients to them: it is a lightweight node that don't need a powerful machine to run, but it should have some hardware redundancy to stay up and running. To start it: download IPED, switch to IPED folder then run:
