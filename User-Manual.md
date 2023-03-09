@@ -423,7 +423,7 @@ For the local one, you must set the `implementationClass` param to `iped.engine.
 
 ##### Remote transcription (client side)
 
-For the remote one, if you already have a transcription service running, you just need to set the `implementationClass` param to `iped.engine.task.transcript.RemoteWav2Vec2TranscriptTask` and also set the `wav2vec2Service` parameter in `conf/AudioTranscriptConfig.txt` file in your IPED instance with the `ip:port` address of the central/naming node.
+For the remote one, if you already have access to a transcription service, you just need to set the `implementationClass` param to `iped.engine.task.transcript.RemoteWav2Vec2TranscriptTask` and also set the `wav2vec2Service` parameter in `conf/AudioTranscriptConfig.txt` file in your IPED instance with the `ip:port` address of the central/naming node.
 
 ##### Remote transcription (service side)
 
