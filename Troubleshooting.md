@@ -18,7 +18,7 @@ It rarely occurs, because problematic modules already have timeout control. But,
 
 Please report the issue, taking a screenshot of the processing window and a thread dump of iped process, use jvisualvm (comes with oracle jdk8) or jstack (jstack -l \<pid\>) and attach them to the new issue.
 
-For now, to workaround the problem, take the fullpath of the problematic file from the processing window and create a script at conf/scripts/IgnoreFile.js (based on conf/scripts/ExampleScriptTask.js) with a rule like below to ignore the file:
+For now, to workaround the problem, take the fullpath of the problematic file from the processing window and create a script in `scripts/tasks/IgnoreFile.js` (based on `scripts/tasks/ExampleScriptTask.js`) with a rule like below to ignore the file:
 
 ```
 function process(item){
