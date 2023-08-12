@@ -461,7 +461,7 @@ where **param** is the parent folder containing all case folders you want to ana
 ## External Tool Integration
 
 It is possible to configure an external command line tool to parse a specific artifact not supported natively. IPED will automatically run the tool and import its output as a text or html report that will be indexed and searched for regex patterns. You should configure the external tool in **conf/ExternalParser.xml** configuration file. Below is a commented example extracted from the default configuration:
-```
+```xml
 <parser>
      <!--Name of the new external parser-->
      <name>PrefetchParser</name>
@@ -495,32 +495,60 @@ If you want the tool output to be rendered as HTML report by IPED, even if it is
 
 IPED-4.x already comes with a portable python distribution for Windows + JEP library (java-python bridge) compiled and included. So you can already run or write basic python tasks or parsers. If you want to run advanced python modules listed below, you need to install their dependencies. First, you need to install pip into iped portable python:
 
-* cd IPED_ROOT/python
-* python get-pip.py
-* set PATH=%PATH%;IPED_ROOT_ABSOLUTE_PATH/python/Scripts
-* cd Scripts
+```powershell
+cd IPED_ROOT/python
+python get-pip.py
+set PATH=%PATH%;IPED_ROOT_ABSOLUTE_PATH/python/Scripts
+cd Scripts
+```
 
 PS: Steps above will build pip using absolute paths (unfortunately), if you move iped root folder, pip should be uninstalled and installed again.
 
 Then install numpy-1.22.3, that version was used to compile the JEP library included in IPED and unexpected errors may occur if you install other version (although it might work):
-
-* pip install numpy==1.22.3
+```powershell
+pip install numpy==1.22.3
+```
 
 ### Linux
 
 If you are on Linux, first install python from your default repositories if you don't have it yet. Python 3.9.x was used in tests and is recommended, other versions are not supported and may result in unexpected errors (although they might work).
 
 Then install numpy library:
-
-* pip install numpy
+```sh
+pip install numpy
+```
 
 Install a Java JDK 11 and set JAVA_HOME environment variable:
-* export JAVA_HOME=/etc/jdk11.0.3
+```sh
+export JAVA_HOME=/etc/jdk11.0.3
+```
 
 Then install JEP-4.0.3 (Java Embedded Python), since the java library of that version is already linked to and used by iped:
-* pip install jep==4.0.3
+```sh
+pip install jep==4.0.3
+```
 
 After you have compiled JEP successfully, you need to include (lib)jep.so parent folder to LD_LIBRARY_PATH environment variable on Linux. Additional steps may be needed: https://github.com/ninia/jep/wiki/Linux
+
+If you are using a recent version of Ubuntu (greater than 23.04), Python environment is externally managed (https://askubuntu.com/q/1465218). 
+So you have to create an environment and use it to install the dependencies:
+```sh
+# install python venv
+sudo apt install python3-venv
+
+# prepare virtual environment
+python3 -m venv ~/.venv/IPED
+
+# install dependencies
+~/.venv/IPED/bin/pip3 install jep==4.0.3
+~/.venv/IPED/bin/pip3 install numpy
+```
+
+Prior to invoke IPED process, you have to setup some environment vars:
+```sh
+source ~/.venv/IPED/bin/activate
+export LD_LIBRARY_PATH="~/.venv/IPED/lib/python3.11/site-packages/jep:$LD_LIBRARY_PATH"
+```
 
 ### Advanced Modules
 
