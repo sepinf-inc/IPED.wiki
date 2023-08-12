@@ -564,7 +564,7 @@ Different modules will need different dependencies to be installed, check below:
 pip install keras
 pip install tensorflow
 pip install pillow
-```sh
+```
 
 Tested on Windows with python 3.9.12, pillow 8.1.0, keras 2.4.3, tensorflow 2.4.1.
 
@@ -575,7 +575,7 @@ We recommend using tensorflow on GPU, see the requirements at [tensorflow site](
 ```sh
 pip install face_recognition
 pip install opencv-python
-```sh
+```
 
 Tested on Windows 10 with python 3.9.12, cmake 3.18.4.post1, face_recognition 1.3.0. Please note this module is, for example, slower on P620 GPU than on a 48 threads CPU. If you install the libs with GPU drivers installed, currently the module will run on GPU.
 
@@ -583,7 +583,7 @@ Tested on Windows 10 with python 3.9.12, cmake 3.18.4.post1, face_recognition 1.
 
 ```sh
 pip install huggingsound
-```sh
+```
 
 We strongly recommend using a good GPU to run this **heavy **module. Depending on the model used, your GPU should have GBs of memory, maybe 10GB.
 
@@ -591,7 +591,7 @@ We strongly recommend using a good GPU to run this **heavy **module. Depending o
 
 ```sh
 pip install bs4
-```sh
+```
 
 ## Scripting
 
