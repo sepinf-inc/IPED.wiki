@@ -538,10 +538,14 @@ sudo apt install python3-venv
 
 # prepare virtual environment
 python3 -m venv ~/.venv/IPED
+source ~/.venv/IPED/bin/activate
 
-# install dependencies
-~/.venv/IPED/bin/pip3 install jep==4.0.3
-~/.venv/IPED/bin/pip3 install numpy
+# check where pip command is located (should be /home/xxxx/.venv/IPED/bin/pip)
+which pip
+
+# install dependencies (examples)
+pip install jep==4.0.3
+pip install numpy
 ```
 
 Prior to invoke IPED process, you have to setup some environment vars:
@@ -556,9 +560,11 @@ Different modules will need different dependencies to be installed, check below:
 
 #### YahooNSFWNudityDetection
 
-* pip install keras
-* pip install tensorflow
-* pip install pillow
+```sh
+pip install keras
+pip install tensorflow
+pip install pillow
+```sh
 
 Tested on Windows with python 3.9.12, pillow 8.1.0, keras 2.4.3, tensorflow 2.4.1.
 
@@ -566,20 +572,26 @@ We recommend using tensorflow on GPU, see the requirements at [tensorflow site](
 
 #### FaceRecognition
 
-* pip install face_recognition
-* pip install opencv-python
+```sh
+pip install face_recognition
+pip install opencv-python
+```sh
 
 Tested on Windows 10 with python 3.9.12, cmake 3.18.4.post1, face_recognition 1.3.0. Please note this module is, for example, slower on P620 GPU than on a 48 threads CPU. If you install the libs with GPU drivers installed, currently the module will run on GPU.
 
 #### Wav2Vec2
 
-* pip install huggingsound
+```sh
+pip install huggingsound
+```sh
 
 We strongly recommend using a good GPU to run this **heavy **module. Depending on the model used, your GPU should have GBs of memory, maybe 10GB.
 
 #### Jabber Parser
 
-* pip install bs4
+```sh
+pip install bs4
+```sh
 
 ## Scripting
 
