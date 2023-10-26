@@ -504,9 +504,9 @@ cd Scripts
 
 PS: Steps above will build pip using absolute paths (unfortunately), if you move iped root folder, pip should be uninstalled and installed again.
 
-Then install numpy-1.22.3, that version was used to compile the JEP library included in IPED and unexpected errors may occur if you install other version (although it might work):
+Then install numpy:
 ```powershell
-pip install numpy==1.22.3
+pip install numpy
 ```
 
 ### Linux
