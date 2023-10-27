@@ -561,9 +561,8 @@ Different modules will need different dependencies to be installed, check below:
 #### YahooNSFWNudityDetection
 
 ```sh
-pip install keras
-pip install tensorflow
 pip install pillow
+pip install tensorflow
 ```
 
 Tested on Windows with python 3.9.12, pillow 8.1.0, keras 2.4.3, tensorflow 2.4.1.
