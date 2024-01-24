@@ -62,7 +62,7 @@ The look up above applies just to disk image evidences, not for UFDR or AD1 evid
 
 Starting with version 3.18, it is possible to resume a stopped or aborted processing, for example, because of abrupt energy shutdown, system restarting after update, or maybe some out of memory or bug causing the processing to abort.
 
-By default, the application does a commit every 30min, this can be changed in "commitIntervalSeconds" param in "AdvancedConfig.txt" file (be careful to not decrease it too much). If a processing aborts after the first commit, now the evidence will added to the case in an incomplete state, just with some subset of the items and you must continue or restart the processing.
+By default, the application does a commit every 30min, this can be changed in "commitIntervalSeconds" param in "conf/IndexTaskConfig.txt" file (be careful to not decrease it too much). If a processing aborts after the first commit, now the evidence will added to the case in an incomplete state, just with some subset of the items and you must continue or restart the processing.
 
 If you want to resume an aborted processing, just repeat the exact same command line and add `--continue` to the end. The aplication will "resume" the processing from last commit point (actually it will skip already commited items, this can take some few seconds or minutes). Note that if you configured `indexTempOnSSD = true` and `outputOnSSD = false`, the case index is created in `indexTemp` and copied to output at the end of processing, so DON'T clear the `indexTemp` folder, or you will lost your case. If you are using `--append` you can clear `indexTemp` because your index was copied to output at the end of the first processing and is not copied to `indexTemp` again.
 
@@ -309,13 +309,13 @@ Although diacritics are ignored when indexing and searches with or without them 
 
 By default, just numbers and letters are indexed, so only them could be used in a search query. Other chars are considered word separators and are "converted to space" before indexing. So if you want to search for an expression with non alphanumeric chars, you need to surround your query with double quotes.
 
-You can add additional chars to be indexed in the `extraCharsToIndex` option in conf/AdvancedConfig.txt file. Indexing extra chars is useful to export a more powerful case dictionary to be used in password attacks, the default dictionary includes just indexed chars (numbers and letters). Disabling lowercase conversion can also improve your words dictionary. But be very careful, searches will become case sensitive and if you index, for example, the **@** char, searches for john will not return john@email.com you will have to search for john*
+You can add additional chars to be indexed in the `extraCharsToIndex` option in conf/IndexTaskConfig.txt file. Indexing extra chars is useful to export a more powerful case dictionary to be used in password attacks, the default dictionary includes just indexed chars (numbers and letters). Disabling lowercase conversion can also improve your words dictionary. But be very careful, searches will become case sensitive and if you index, for example, the **@** char, searches for john will not return john@email.com you will have to search for john*
 
 Before indexing files, file content is decoded to extract the text to be indexed by dozens of file parsers. The text of unallocated, file slacks, unknown, corrupted or files without a specific parser is extracted using an internal "strings" implementation able to extract Latin1 scripts encoded in windows-1252, UTF-8 or UTF-16, even if those encodings are mixed into the same file. Other scripts are not supported by the generic strings extractor currently.
 
 ## OCR
 
-IPED uses the Tesseract 5 OCR engine to recognize text in images and scanned PDF files. By default, the portuguese dictionary is used, which has a superset of chars of english. If you want to add other language dictionary, download it from https://tesseract-ocr.github.io/tessdoc/Data-Files.html and put in `tools/tesseract/tessdata` folder. After that, you can change the language in `OCRLanguage` option in conf/AdvancedConfig.txt file.
+IPED uses the Tesseract 5 OCR engine to recognize text in images and scanned PDF files. By default, the portuguese dictionary is used, which has a superset of chars of english. If you want to add other language dictionary, download it from https://tesseract-ocr.github.io/tessdoc/Data-Files.html and put in `tools/tesseract/tessdata` folder. After that, you can change the language in `OCRLanguage` option in conf/OCRConfig.txt file.
 
 The OCR module is very slow. It usually takes about 4s per thread to process 1 image/page depending on hardware. The processing time of a case with OCR enabled can increase from some hours to days.
 
@@ -323,7 +323,7 @@ The results are very dependent of image quality, resolution, font size and style
 
 There is also a deprecated `-ocr category` command line option. It is used to restrict the OCR to some file category when processing the case or bookmark when creating the report, instead of running on all supported formats.
 
-The OCR of PDFs by default just process PDFs with less than 100 chars per page, the goal is to OCR primarily scanned documents. If you want to OCR every image in PDFs, turn `processImagesInPDFs` option on in `conf/AdvancedConfig.txt` file.
+The OCR of PDFs by default just process PDFs with less than 100 chars per page, the goal is to OCR primarily scanned documents. If you want to OCR every image in PDFs, turn `processImagesInPDFs` option on in `conf/ParsingTaskConfig.txt` file.
 
 ## Image and Video Thumbnails
 
@@ -385,7 +385,7 @@ Note this algorithm is about 10x times slower than LED algorithm on the CPU, usi
 
 This module is automatically enabled if file contents are indexed, all profiles except fastmode and triage. You can right click on a document in the analysis interface and click on **Find Similar Documents**. A similarity dialog will ask for the similarity threshold from 1 to 100, the default value is 70%. That means IPED will look up for documents with at least 70% common words with the selected document, taking into account just the most 50 representative words of the selected document (a TF/IDF score is used to select the relevant words). If you get many false positives, you can increase the similarity threshold, if you get a few results, decrease it.
 
-If you don't need this feature, you can turn off the **storeTermVectors** option in _conf/AdvancedConfig.txt_ file. This option just exists in triage profile (disabled), simply include this option and set it to false to disable it. When disabled, index size can decrease about 25%.
+If you don't need this feature, you can turn off the **storeTermVectors** option in _conf/IndexTaskConfig.txt_ file. This option just exists in triage profile (disabled), simply include this option and set it to false to disable it. When disabled, index size can decrease about 25%.
 
 ## Similar Image Search
 
