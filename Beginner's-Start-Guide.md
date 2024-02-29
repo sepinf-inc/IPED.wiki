@@ -50,59 +50,7 @@ If you want to add an image to an existing case:
 
 where _output_ is the folder path to the existing case.
 
-To see all command line options run `iped.exe --help`:
-
- > Options:
-    <br>`-d, -data` 
-    <br>input data (can be used multiple times): folder, DD, 001, E01, EX01, VHD, VHDX, VMDK images, +AFF on Linux, ISO, physical drive, or *.iped file (with tagged files to export and reindex)
-    <br>`-dname`
-    <br>  display name (optional) of data added with -d
-    <br> `-o, -output`
-    <br>  output folder
-    <br> `--addowner`
-    <br>  index file owner info when processing mounted folders (slow over network). Default: false
-    <br> `--append`
-    <br>  add data to be processed to an existent case. Default: false
-    <br> `--continue`
-    <br>  continue a stopped or aborted processing. Default: false
-    <br> `--help, -h, /?`
-    <br>     display this help
-    <br> `--nogui`
-     <br> do not open progress windows, text mode processing. Default: false
-    <br> `--nolinkeditems`
-      <br>do not export automatically to report items linked to chats. Default: false
-    <br> `--nologfile`
-    <br>  log messages to standard output. Default: false
-    <br> `--nopstattachs`
-    <br>  do not export automatically to report PST/OST email attachments. Default: false
-    <br> `--portable`
-    <br>  use relative references to forensic images, so case can be moved to other machines if the images are on the same volume. Default: false
-    <br> `--restart`
-     <br> discard last aborted processing and start from beginning. Default: false
-    <br> `-X`
-    <br>  used to specify extra module options
-    <br>  Syntax: -Xkey=value
-    <br>  Default: {}
-    <br> `-asap`
-    <br>  .asap file (Brazilian Federal Police) with case info to be included in html report
-    <br> `-b, -blocksize`
-    <br>  sector block size (bytes), must set to 4k sector devices. Default: 0
-    <br> `-l, -keywordlist`
-     <br> line file with keywords to be imported into case. Keywords with no hits are filtered out.
-    <br> `-log`
-    <br>  Redirect log to another file
-    <br> `-nocontent`
-    <br>  do not export to report file contents of a specific category/bookmark, only thumbs and properties
-    <br> `-ocr`
-    <br>  only run OCR on a specific category or bookmark (can be used multiple times)
-    <br> `-p, -password`
-    <br> password for encrypted images/volumes. For example, for an image that uses the standard APFS encryption, you can pass the password through this option
-    <br> `-profile`
-    <br>  use a processing profile: forensic, pedo, fastmode, blind, triage. More details in manual.
-    <br> `-remove`
-     <br> removes the evidence with the specified name
-    <br> `-tz, -timezone`
-    <br>  original timezone of FAT devices: GMT-3, GMT-4... If unspecified, local system timezone is used.
+To see all command line options run `iped.exe --help`.
 
 ## Processing options
 
