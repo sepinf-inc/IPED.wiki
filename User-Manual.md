@@ -417,15 +417,17 @@ Wav2Vec2 is another local transcription implementation option to Vosk, since som
 
 Currently we have a local and a remote implementation of Wav2Vec2 algorithm. You have to choose the implementation in `conf/AudioTranscriptConfig.txt` file.
 
-##### Local transcription
+#### Local transcription
 
 For the local one, you must set the `implementationClass` param to `iped.engine.task.transcript.Wav2Vec2TranscriptTask` and also the `huggingFaceModel` parameter. You must also [install huggingsound](https://github.com/sepinf-inc/IPED/wiki/User-Manual#wav2vec2-1) python lib. In the first run, the selected model will be downloaded.
 
-##### Remote transcription (client side)
+#### Remote transcription
+
+##### Client side
 
 For the remote one, if you already have access to a transcription service, you just need to set the `implementationClass` param to `iped.engine.task.transcript.RemoteWav2Vec2TranscriptTask` and also set the `wav2vec2Service` parameter in `conf/AudioTranscriptConfig.txt` file in your IPED instance with the `ip:port` address of the central/naming node.
 
-##### Remote transcription (service side)
+##### Service side
 
 If you have to configure the transcription GPU/CPU cluster, follow the steps below. It it composed of 2 types of nodes:
 - a central/naming node responsible to discover the transcription nodes and to point the clients to them: it is a lightweight node that don't need a powerful machine to run, but it should have some hardware redundancy to stay up and running. To start it: download IPED, switch to IPED folder then run:
@@ -584,7 +586,16 @@ Tested on Windows 10 with python 3.9.12, cmake 3.18.4.post1, face_recognition 1.
 pip install huggingsound
 ```
 
-We strongly recommend using a good GPU to run this **heavy **module. Depending on the model used, your GPU should have GBs of memory, maybe 10GB.
+We strongly recommend using a good GPU to run this **heavy** module. Depending on the model used, your GPU should have GBs of memory, maybe 8GB.
+
+#### Whisper
+
+```sh
+pip install gputil
+pip install faster-whisper
+```
+
+We strongly recommend using a high end GPU to run this **heavy** module. Depending on the model used, your GPU should have GBs of memory, maybe 8GB.
 
 #### Jabber Parser
 
