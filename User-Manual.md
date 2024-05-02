@@ -572,13 +572,38 @@ Copy the installation command, for example:
 pip3 install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
 ```
 
-Open a command prompt in the iped installation directory. Enter the python folder and execute the copied command with the modification of the 'pip3' part by '.\Scripts\pip.exe'. For example:
+Open a command prompt in the iped installation directory. Enter the "python" folder and execute the copied command with the modification of the 'pip3' part by '.\Scripts\pip.exe'. For example:
 
 ```sh
-c:\iped-4.1.2\python\.\Scripts\pip.exe' install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+c:\iped-4.1.2\python\>.\Scripts\pip.exe install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+```
+
+PS: For Cuda 11.6 version use:
+
+```sh
+c:\iped-4.1.2\python\>.\Scripts\pip.exe install torch==1.12.1+cu116 torchvision==0.13.1+cu116 torchaudio==0.12.1 --extra-index-url https://download.pytorch.org/whl/cu116
+```
+To verify that the CUDA installation worked and is operational, run the IPED python as below:
+```sh
+c:\iped-4.1.2\python\>.\python.exe
 ```
 
 
+```sh
+c:\iped-4.1.2\python\>.\python.exe
+```
+Enter the following commands, you can copy and paste directly.
+```sh
+import torch;
+print('CUDA Available: ',torch.cuda.is_available());
+print('CUDA FloatTensor: ',torch.cuda.FloatTensor());
+print('__CUDNN VERSION:', torch.backends.cudnn.version());
+print('__Number CUDA Devices:', torch.cuda.device_count());
+print('__CUDA Device Name:',torch.cuda.get_device_name(0));
+print('__CUDA Device Total Memory [GB]:',torch.cuda.get_device_properties(0).total_memory/1e9);
+```
+
+If the information appears error-free, it is very likely that CUDA is available for use in audio transcription.
 
 
 
