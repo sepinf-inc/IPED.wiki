@@ -517,13 +517,12 @@ To use audio transcription on the GPU, you must have a CUDA-compatible NVIDIA gr
 To check if your card is compatible, look for the product's official datasheet.
 
 It is recommended to update CUDA drivers to the latest version.
-To do this, download the CUDA toolkit from the NVIDIA website:
+Download the CUDA toolkit from the NVIDIA website:
+
 https://developer.nvidia.com/cuda-downloads
 
 In the installer, use the custom installation option.
 ![CUDA-person](https://github.com/sepinf-inc/IPED/assets/59742865/57a1d4b3-b359-4626-a1fa-2f4129520990)
-
-PHOTOGRAPH
 
 It is not necessary to install the other components, just "Driver components".
 ![CUDA-select](https://github.com/sepinf-inc/IPED/assets/59742865/120351f7-a8e4-43bf-acb9-daa3e1881125)
@@ -535,15 +534,15 @@ Check the "NVidia Control Panel" for the updated version of the driver. Click on
 View the version of NVCUDA64.dll ( For example "NVIDIA CUDA 12.4.89 driver").
 
 ![CUDA-control](https://github.com/sepinf-inc/IPED/assets/59742865/30c1222a-a9e7-43ef-9409-7d51979f007e)
-PHOTO
 
-Another way to see the driver version is via command line:
+Another way to see the driver version is via command line.
+
 Open the dos prompt in the windows root directory and run the command:
 ```sh
-dir /s /b nvcuda64.dll
+c:\> dir /s /b nvcuda64.dll
 ```
 
-Copy the dll path and run the following command in powershell:
+Copy the dll path and run the following command in powershell ( just a example, replace your path ):
 
 ```sh
 get-item C:\Windows\System32\nvcuda64.dll | fl VersionInfo
@@ -552,12 +551,33 @@ get-item C:\Windows\System32\nvcuda64.dll | fl VersionInfo
 
 
 Now check if your graphics card has a compatible version to run pytorch. 
-The minimum version of CUDA is 11.3
-For fastwhisper, the minimum version is 11.3.
+
+The minimum version of CUDA is 11.3. ( If your video card with the driver update did not become above or equal to 11.3, then it is not possible to use it to use PyTorch ).
+
+For fast-whisper, the minimum version is 11.3.
 For WhisperX, the minimum version is 11.7 as it has a prerequisite for version 2.0 of Pytorch.
 
 ![CUDA-version](https://github.com/sepinf-inc/IPED/assets/59742865/4f79fa44-977b-4fab-8c47-a103ad08f040)
 Source: https://github.com/pytorch/pytorch/blob/main/RELEASE.md
+
+The next step is to install Pytorch.
+Go to the link below to get the command line that will be used for installation:
+https://pytorch.org/get-started/locally/
+
+Choose the 'Compute Platform' based on the table presented by the installation link.
+
+Copy the installation command, for example:
+
+```sh
+pip3 install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+```
+
+Open a command prompt in the iped installation directory. Enter the python folder and execute the copied command with the modification of the 'pip3' part by '.\Scripts\pip.exe'. For example:
+
+```sh
+c:\iped-4.1.2\python\.\Scripts\pip.exe' install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+```
+
 
 
 
