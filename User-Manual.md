@@ -588,10 +588,6 @@ To verify that the CUDA installation worked and is operational, run the IPED pyt
 c:\iped-4.1.2\python\>.\python.exe
 ```
 
-
-```sh
-c:\iped-4.1.2\python\>.\python.exe
-```
 Enter the following commands, you can copy and paste directly.
 ```sh
 import torch;
@@ -605,7 +601,23 @@ print('__CUDA Device Total Memory [GB]:',torch.cuda.get_device_properties(0).tot
 
 If the information appears error-free, it is very likely that CUDA is available for use in audio transcription.
 
+Example:
 
+```sh
+>>> import torch;
+>>> print('CUDA Available: ',torch.cuda.is_available());
+CUDA Available:  True
+>>> print('CUDA FloatTensor: ',torch.cuda.FloatTensor());
+CUDA FloatTensor:  tensor([], device='cuda:0')
+>>> print('__CUDNN VERSION:', torch.backends.cudnn.version());
+__CUDNN VERSION: 8801
+>>> print('__Number CUDA Devices:', torch.cuda.device_count());
+__Number CUDA Devices: 1
+>>> print('__CUDA Device Name:',torch.cuda.get_device_name(0));
+__CUDA Device Name: Quadro P620
+>>> print('__CUDA Device Total Memory [GB]:',torch.cuda.get_device_properties(0).total_memory/1e9);
+__CUDA Device Total Memory [GB]: 2.147221504
+```
 
 
 ### Linux
