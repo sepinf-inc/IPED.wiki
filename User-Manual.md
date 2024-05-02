@@ -511,6 +511,10 @@ Then install numpy:
 pip install numpy
 ```
 
+### Windows PyTorch CUDA - DRAFT
+
+
+
 ### Linux
 
 If you are on Linux, first install python from your default repositories if you don't have it yet. Python 3.9.x was used in tests and is recommended, other versions are not supported and may result in unexpected errors (although they might work).
