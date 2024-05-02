@@ -554,8 +554,9 @@ Now check if your graphics card has a compatible version to run pytorch.
 
 The minimum version of CUDA is 11.3. ( If your video card with the driver update did not become above or equal to 11.3, then it is not possible to use it to use PyTorch ).
 
-For fast-whisper, the minimum version is 11.3.
-For WhisperX, the minimum version is 11.7 as it has a prerequisite for version 2.0 of Pytorch.
+For fast-whisper, the minimum CUDA version is 11.3.
+
+For WhisperX, the minimum CUDA version is 11.7 as it has a prerequisite for version 2.0 of Pytorch.
 
 ![CUDA-version](https://github.com/sepinf-inc/IPED/assets/59742865/4f79fa44-977b-4fab-8c47-a103ad08f040)
 Source: https://github.com/pytorch/pytorch/blob/main/RELEASE.md
