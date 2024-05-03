@@ -567,7 +567,7 @@ The next step is to install Pytorch.
 Go to the link below to get the command line that will be used for installation:
 https://pytorch.org/get-started/locally/
 
-Choose the 'Compute Platform' based on the table presented by the installation link.
+Choose the 'Compute Platform' based on the graphics card's CUDA driver version from the table presented in the installation link.
 
 Copy the installation command, for example:
 
