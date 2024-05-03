@@ -552,7 +552,9 @@ get-item C:\Windows\System32\nvcuda64.dll | fl VersionInfo
 
 Now check if your graphics card has a compatible version to run pytorch. 
 
-The minimum version of CUDA is 11.3. ( If your video card with the driver update did not become above or equal to 11.3, then it is not possible to use it to use PyTorch ).
+The minimum version of CUDA is 11.3.
+If, after updating the video card driver, it does not have a version higher than 11.3, it cannot be used for audio transcription. In this case, the audio transcription must be done only by the CPU.
+
 
 For fast-whisper, the minimum CUDA version is 11.3.
 
