@@ -537,7 +537,7 @@ View the version of NVCUDA64.dll ( For example "NVIDIA CUDA 12.4.89 driver").
 
 Another way to see the driver version is via command line.
 
-Open the dos prompt in the windows root directory and run the command:
+Open the dos prompt in the windows root directory and run the command ( If more than one dll appears, check both):
 ```sh
 c:\> dir /s /b nvcuda64.dll
 ```
