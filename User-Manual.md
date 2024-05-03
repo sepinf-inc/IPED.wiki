@@ -612,13 +612,13 @@ Example:
 CUDA Available:  True
 >>> print('CUDA FloatTensor: ',torch.cuda.FloatTensor());
 CUDA FloatTensor:  tensor([], device='cuda:0')
->>> print('__CUDNN VERSION:', torch.backends.cudnn.version());
+>>> print('CUDNN VERSION:', torch.backends.cudnn.version());
 CUDNN VERSION: 8801
->>> print('__Number CUDA Devices:', torch.cuda.device_count());
+>>> print('Number CUDA Devices:', torch.cuda.device_count());
 Number CUDA Devices: 1
->>> print('__CUDA Device Name:',torch.cuda.get_device_name(0));
+>>> print('CUDA Device Name:',torch.cuda.get_device_name(0));
 CUDA Device Name: Quadro P620
->>> print('__CUDA Device Total Memory [GB]:',torch.cuda.get_device_properties(0).total_memory/1e9);
+>>> print('CUDA Device Total Memory [GB]:',torch.cuda.get_device_properties(0).total_memory/1e9);
 CUDA Device Total Memory [GB]: 2.147221504
 ```
 
