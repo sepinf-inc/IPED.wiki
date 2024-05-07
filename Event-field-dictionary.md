@@ -6,7 +6,7 @@ Time the item was created on the evidence.
 ## modified
 Last Time the item was modified.
 
-# Basic
+# Communication
 ##communication:date
 Date the communication represented by the item was sent.
 
