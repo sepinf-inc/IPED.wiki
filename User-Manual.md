@@ -714,6 +714,7 @@ If you have a good GPU with plenty of VRAM memory, run commands below instead of
 pip install gputil
 pip install git+https://github.com/sepinf-inc/whisperx.git@confidence_score
 ``` 
+WhisperX also needs FFmpeg to be installed and put on PATH.
 
 #### Jabber Parser
 
