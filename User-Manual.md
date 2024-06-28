@@ -668,8 +668,8 @@ pip install numpy
 
 Prior to invoke IPED process, you have to setup some environment vars:
 ```sh
-source ~/.venv/IPED/bin/activate
-export LD_LIBRARY_PATH="~/.venv/IPED/lib/python3.11/site-packages/jep:$LD_LIBRARY_PATH"
+source $HOME/.venv/IPED/bin/activate
+export LD_LIBRARY_PATH="$VIRTUAL_ENV/lib/python3.12/site-packages/jep:$LD_LIBRARY_PATH"
 ```
 
 ### Advanced Modules
