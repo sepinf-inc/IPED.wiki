@@ -4,7 +4,7 @@ If you are on a Linux system, please first refer to the [Linux section](https://
 
 After you have built or downloaded the tool, it is recommended to set up its local configuration file _LocalConfig.txt_. It basically contains environment information about your computer.
 
-It is recommended, but not mandatory, to change the temporary processing folder:
+It is recommended to change the temporary processing folder:
 
 `indexTemp = default`
 
