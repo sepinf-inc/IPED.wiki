@@ -712,7 +712,7 @@ pip install faster-whisper
 ```
 We strongly recommend using a high end GPU to run this **heavy** module. Depending on the model used, your GPU should have GBs of memory, maybe 8GB.
 
-If you have a good GPU with plenty of VRAM memory, run commands below instead of above, it can speed up transcribing long audios a lot:
+ALTERNATIVELY, if you have a good GPU with plenty of VRAM memory, run commands below instead of above, it can speed up transcribing long audios a lot:
 
 ```sh
 pip install gputil
