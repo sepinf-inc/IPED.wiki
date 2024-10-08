@@ -716,7 +716,7 @@ ALTERNATIVELY, if you have a good GPU with plenty of VRAM memory, run commands b
 
 ```sh
 pip install gputil
-pip install git+https://github.com/sepinf-inc/whisperx.git@confidence_score
+pip install git+https://github.com/sepinf-inc/whisperx.git@multi-audio
 ``` 
 WhisperX also needs FFmpeg to be installed and put on PATH.
 
