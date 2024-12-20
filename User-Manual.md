@@ -564,8 +564,10 @@ For fast-whisper, the minimum CUDA version is 11.3.
 
 For WhisperX, the minimum CUDA version is 11.7 as it has a prerequisite for version 2.0 of Pytorch.
 
-![CUDA-version](https://github.com/sepinf-inc/IPED/assets/59742865/4f79fa44-977b-4fab-8c47-a103ad08f040)
-Source: https://github.com/pytorch/pytorch/blob/main/RELEASE.md
+![image](https://github.com/user-attachments/assets/4e2fc8e8-6956-4758-9ce5-9118776ef6bc)
+
+This table may be out of date, check the link below for updates.
+Source: https://github.com/pytorch/pytorch/blob/main/RELEASE.md#release-compatibility-matrix
 
 The next step is to install Pytorch.
 Go to the link below to get the command line that will be used for installation:
