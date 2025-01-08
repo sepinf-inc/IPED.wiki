@@ -732,9 +732,7 @@ Extract all 4 DLLs inside the IPED python folder.
 
 Make sure the latest version of the CUDA driver is installed and the CUDA DLL version is 12.x. 
 
-See this link how to do it.
-
-[CUDA driver install](https://github.com/sepinf-inc/IPED/wiki/User-Manual#windows-cuda-drivers---draft)
+See this link how to do it. [CUDA driver install](https://github.com/sepinf-inc/IPED/wiki/User-Manual#windows-cuda-drivers---draft)
 
 
 
