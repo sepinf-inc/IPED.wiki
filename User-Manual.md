@@ -716,6 +716,7 @@ This part is for a more stable installation for Windows using CUDA 12 and cuDNN 
 Inside the iped python directory, install the following:
 
 `c:\iped-4.2.0\python\>.\Scripts\pip.exe install gputil faster-whisper`
+
 `c:\iped-4.2.0\python\>.\Scripts\pip.exe --force-reinstall ctranslate2==4.4.0`
 
 Download the required DLLs from the link below and choose **cuBLAS.and.cuDNN_CUDA12_win_v1.7z**  (CUDA12_v1: - cuBLAS.and.cuDNN____v12.4.5.8___v8.9.7.29)
