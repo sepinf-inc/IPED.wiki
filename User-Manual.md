@@ -515,11 +515,7 @@ Then install numpy:
 pip install numpy
 ```
 
-### Windows PyTorch CUDA - DRAFT
-
-Pytorch is required to use transcription by Wav2Vec2.
- 
-In the case of fast-whisper it is not necessary. Check the Windows installation tips in the [Whisper](https://github.com/sepinf-inc/IPED/wiki/User-Manual#whisper) section below.
+### Windows CUDA Drivers - DRAFT
 
 To use audio transcription on the GPU, you must have a CUDA-compatible NVIDIA graphics card.
 To check if your card is compatible, look for the product's official datasheet.
@@ -535,7 +531,6 @@ In the installer, use the custom installation option.
 It is not necessary to install the other components, just "Driver components".
 ![CUDA-select](https://github.com/sepinf-inc/IPED/assets/59742865/120351f7-a8e4-43bf-acb9-daa3e1881125)
 
-
 After installation, restart your computer.
 
 Check the "NVidia Control Panel" for the updated version of the driver. Click on "System Information", then "Components".
@@ -543,7 +538,13 @@ View the version of NVCUDA64.dll ( For example "NVIDIA CUDA 12.4.89 driver").
 
 ![CUDA-control](https://github.com/sepinf-inc/IPED/assets/59742865/30c1222a-a9e7-43ef-9409-7d51979f007e)
 
-Now check if your graphics card has a compatible version to run pytorch. 
+### Windows PyTorch CUDA - DRAFT
+
+Pytorch is required to use transcription by Wav2Vec2.
+ 
+In the case of fast-whisper it is not necessary. Check the Windows installation tips in the [Whisper](https://github.com/sepinf-inc/IPED/wiki/User-Manual#faster-whisper---windows-tips---draft) section below.
+
+Check if your graphics card has a compatible version to run pytorch. 
 
 The minimum version of CUDA is 11.3.
 If, after updating the video card driver, it does not have a version higher than 11.3, it cannot be used for audio transcription. In this case, the audio transcription must be done only by the CPU.
