@@ -709,6 +709,10 @@ pip install git+https://github.com/sepinf-inc/whisperx.git@multi-audio
 ``` 
 WhisperX also needs FFmpeg to be installed and put on PATH.
 
+## Faster-Whisper - Windows Tips - DRAFT
+
+
+
 #### Jabber Parser
 
 ```sh
