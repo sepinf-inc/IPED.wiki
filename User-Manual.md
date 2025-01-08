@@ -729,8 +729,10 @@ Choose **cuBLAS.and.cuDNN_CUDA12_win_v1.7z**  (CUDA12_v1: - cuBLAS.and.cuDNN____
 Extract all DLLs inside the IPED python folder.
 
 Make sure the latest version of the CUDA driver is installed and the CUDA DLL version is 12.x. 
+
 See this link on how to do it (No need to install pytorch).
-[CUDA driver install](https://github.com/sepinf-inc/IPED/wiki/User-Manual#windows-pytorch-cuda---draft).
+
+[CUDA driver install](https://github.com/sepinf-inc/IPED/wiki/User-Manual#windows-cuda-drivers---draft)
 
 
 
