@@ -720,7 +720,7 @@ Inside the iped python directory, install the following:
 
 `c:\iped-4.2.0\python\>.\Scripts\pip.exe install gputil faster-whisper`
 
-`c:\iped-4.2.0\python\>.\Scripts\pip.exe --force-reinstall ctranslate2==4.4.0`
+`c:\iped-4.2.0\python\>.\Scripts\pip.exe install --force-reinstall ctranslate2==4.4.0`
 
 Download the required DLLs from the link below.
 
