@@ -709,7 +709,23 @@ pip install git+https://github.com/sepinf-inc/whisperx.git@multi-audio
 ``` 
 WhisperX also needs FFmpeg to be installed and put on PATH.
 
-## Faster-Whisper - Windows Tips - DRAFT
+**Faster-Whisper - Windows Tips - DRAFT**
+This part is for a more stable installation for Windows using CUDA 12 and cuDNN 8.
+
+Inside the iped python directory, install the following:
+
+`c:\iped-4.2.0\python\>.\Scripts\pip.exe install gputil faster-whisper`
+`c:\iped-4.2.0\python\>.\Scripts\pip.exe --force-reinstall ctranslate2==4.4.0`
+
+Download the required DLLs from the link below and choose **cuBLAS.and.cuDNN_CUDA12_win_v1.7z**  (CUDA12_v1: - cuBLAS.and.cuDNN____v12.4.5.8___v8.9.7.29)
+
+Extract all DLLs inside the IPED python folder.
+
+Make sure the latest version of the CUDA driver is installed and the CUDA DLL version is 12.x. 
+See this link on how to do it (No need to install pytorch).
+[CUDA driver install](https://github.com/sepinf-inc/IPED/wiki/User-Manual#windows-pytorch-cuda---draft).
+
+
 
 
 
