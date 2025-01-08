@@ -517,8 +517,9 @@ pip install numpy
 
 ### Windows PyTorch CUDA - DRAFT
 
-Pytorch is required to use transcription by Wav2Vec2. 
-In the case of fast-whisper it is not necessary. Check the Windows installation tips in the fast-whisper section below.
+Pytorch is required to use transcription by Wav2Vec2.
+ 
+In the case of fast-whisper it is not necessary. Check the Windows installation tips in the [Whisper](https://github.com/sepinf-inc/IPED/wiki/User-Manual#whisper) section below.
 
 To use audio transcription on the GPU, you must have a CUDA-compatible NVIDIA graphics card.
 To check if your card is compatible, look for the product's official datasheet.
