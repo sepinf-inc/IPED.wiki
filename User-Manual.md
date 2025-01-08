@@ -709,7 +709,7 @@ pip install git+https://github.com/sepinf-inc/whisperx.git@multi-audio
 ``` 
 WhisperX also needs FFmpeg to be installed and put on PATH.
 
-**Faster-Whisper - Windows Tips - DRAFT**
+#### Faster-Whisper - Windows Tips - DRAFT
 
 This part is for a more stable installation for Windows using CUDA 12 and cuDNN 8.
 
