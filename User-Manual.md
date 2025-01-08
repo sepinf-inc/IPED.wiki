@@ -712,7 +712,7 @@ WhisperX also needs FFmpeg to be installed and put on PATH.
 
 #### Faster-Whisper - Windows Tips - DRAFT
 
-This part is for a more stable installation for Windows using CUDA 12 and cuDNN 8.
+This part is for a more stable installation for Windows using CUDA 12 and cuDNN 8 ( GPU with Maxwell architecture or higher is required).
 
 Inside the iped python directory, install the following:
 
