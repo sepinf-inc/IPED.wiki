@@ -714,7 +714,7 @@ WhisperX also needs FFmpeg to be installed and put on PATH.
 
 This part is for a more stable installation for Windows using CUDA 12 and cuDNN 8 ( GPU with Maxwell [architecture](https://global.discourse-cdn.com/nvidia/original/4X/a/1/1/a115050c920924bd4cb211962a34de3c5e8500c2.png) or higher is required).
 
-Inside the iped python directory, install the following:
+Inside the iped python directory, install the following (Don't worry about the warnings):
 
 `c:\iped-4.2.0\python\>.\python.exe get-pip.py `
 
