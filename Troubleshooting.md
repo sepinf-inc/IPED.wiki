@@ -16,7 +16,7 @@ If none of the solutions above work, possibly the memory leak was caused by an i
 
 It rarely occurs, because problematic modules already have timeout control. But, sometimes, new version of libraries have new bugs and very simple tasks, without timeout control, like checking file signatures, could freeze. It will be solved in the future when timeout control is generalized for all modules.
 
-Please report the issue, taking a screenshot of the processing window and a thread dump of iped process, use jvisualvm (comes with oracle jdk8) or jstack (jstack -l \<pid\>) and attach them to the new issue.
+Please report the issue, taking a screenshot of the processing window and a thread dump of iped process, use jvisualvm (comes with oracle jdk8) or jstack (`jstack -l \<pid\>`) and attach them to the new issue.
 
 For now, to workaround the problem, take the fullpath of the problematic file from the processing window and create a script in `scripts/tasks/IgnoreFile.js` (based on `scripts/tasks/ExampleScriptTask.js`) with a rule like below to ignore the file:
 
