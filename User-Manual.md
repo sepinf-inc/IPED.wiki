@@ -702,6 +702,10 @@ pip install faster-whisper
 ```
 We strongly recommend using a high end GPU to run this **heavy** module. Depending on the model used, your GPU should have GBs of memory, maybe 8GB.
 
+Update in version 4.2.1 or higher: the use of transcription on the GPU must be explicitly activated in the configuration file "AudioTranscriptConfig.txt" in the parameter:
+`device = cpu`
+
+
 ALTERNATIVELY, if you have a good GPU with plenty of VRAM memory, run commands below instead of above, it can speed up transcribing long audios a lot:
 
 ```sh
