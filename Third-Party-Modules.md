@@ -12,3 +12,8 @@ If you are a developer, you are welcome to list your module here, please put the
 **Author**: @hilderonny<br>
 **Site**: https://github.com/hilderonny/iped-virusscantask?tab=readme-ov-file<br>
 **License**: MIT style<br>
+
+3. **Text Translation**: IPED plugin for translating foreign language texts.<br>
+**Author**: Dennis Schreiber<br>
+**Site**: https://github.com/mobab-th/IPED-scripts<br>
+**License**: Unknown<br>
