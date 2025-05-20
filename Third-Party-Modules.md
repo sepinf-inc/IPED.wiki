@@ -13,7 +13,12 @@ If you are a developer, you are welcome to list your module here, this page is p
 **Site**: https://github.com/hilderonny/iped-virusscantask<br>
 **License**: MIT style<br>
 
-3. **Text Translation**: IPED plugin for translating foreign language texts.<br>
+3. **iped-imageclassificationtask**: Task for image classification via distributed workers.<br>
+**Author**: Ronny Hildebrandt<br>
+**Site**: https://github.com/hilderonny/iped-imageclassificationtask<br>
+**License**: MIT style<br>
+
+5. **Text Translation**: IPED plugin for translating foreign language texts.<br>
 **Author**: Dennis Schreiber<br>
 **Site**: https://github.com/mobab-th/IPED-scripts<br>
 **License**: Unknown<br>
