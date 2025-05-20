@@ -10,7 +10,7 @@ If you are a developer, you are welcome to list your module here, this page is p
 
 2. **iped-virusscantask**: Task for virus scanning via distributed workers.<br>
 **Author**: Ronny Hildebrandt<br>
-**Site**: https://github.com/hilderonny/iped-virusscantask?tab=readme-ov-file<br>
+**Site**: https://github.com/hilderonny/iped-virusscantask<br>
 **License**: MIT style<br>
 
 3. **Text Translation**: IPED plugin for translating foreign language texts.<br>
