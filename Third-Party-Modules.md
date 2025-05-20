@@ -4,9 +4,11 @@ If you are a developer, you are welcome to list your module here, please put the
 
 
 1. **IPTCaptioning**: A tool that automatically generates captions for images during case processing in IPED.<br>
+**Author**: Thiago Figueiredo
 **Site**: https://github.com/thiagofuer/PyTools<br>
 **License**: GNU GPL v3<br>
 
 2. **iped-virusscantask**: Task for virus scanning via distributed workers.<br>
+**Author**: @hilderonny<br>
 **Site**: https://github.com/hilderonny/iped-virusscantask?tab=readme-ov-file<br>
 **License**: MIT style<br>
