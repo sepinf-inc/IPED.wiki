@@ -9,7 +9,7 @@ If you are a developer, you are welcome to list your module here. Please put the
 **License**: GNU GPL v3<br>
 
 2. **iped-virusscantask**: Task for virus scanning via distributed workers.<br>
-**Author**: @hilderonny<br>
+**Author**: Ronny Hildebrandt<br>
 **Site**: https://github.com/hilderonny/iped-virusscantask?tab=readme-ov-file<br>
 **License**: MIT style<br>
 
