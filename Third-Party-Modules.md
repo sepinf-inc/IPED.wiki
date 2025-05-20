@@ -8,14 +8,19 @@ If you are a developer, you are welcome to list your module here, this page is p
 **Site**: https://github.com/thiagofuer/PyTools<br>
 **License**: GNU GPL v3<br>
 
-2. **iped-virusscantask**: Task for virus scanning via distributed workers.<br>
+2. **VirusScanTask**: Task for virus scanning via distributed workers.<br>
 **Author**: Ronny Hildebrandt<br>
 **Site**: https://github.com/hilderonny/iped-virusscantask<br>
 **License**: MIT style<br>
 
-3. **iped-imageclassificationtask**: Task for image classification via distributed workers.<br>
+3. **ImageClassificationTask**: Task for image classification via distributed workers.<br>
 **Author**: Ronny Hildebrandt<br>
 **Site**: https://github.com/hilderonny/iped-imageclassificationtask<br>
+**License**: MIT style<br>
+
+4. **AudioTranslateTask**: Task for audio transcription and translation via distributed workers.<br>
+**Author**: Ronny Hildebrandt<br>
+**Site**: https://github.com/hilderonny/iped-audiotranslatetask<br>
 **License**: MIT style<br>
 
 5. **Text Translation**: IPED plugin for translating foreign language texts.<br>
