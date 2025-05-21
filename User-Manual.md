@@ -687,7 +687,7 @@ pip install opencv-python
 pip install --force-reinstall numpy==1.26.4
 ```
 
-Tested on Windows 10 with python 3.9.12, cmake 3.18.4.post1, face_recognition 1.3.0. Note: Make sure you have numpy 1.x installed!
+Tested on Windows 10 with python 3.9.12, cmake 3.18.4.post1, face_recognition 1.3.0. Make sure you have numpy 1.x installed, as shown above.
 
 Please note this module is, for example, slower on P620 GPU than on a 48 threads CPU. If you install the libs with GPU drivers installed, currently the module will run on GPU.
 
