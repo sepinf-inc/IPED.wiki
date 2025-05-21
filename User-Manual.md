@@ -682,9 +682,14 @@ We recommend using tensorflow on GPU, see the requirements at [tensorflow site](
 ```sh
 pip install face_recognition
 pip install opencv-python
+
+# install/update dependencies (numpy 1.x is required; numpy 2.x isn't supported)
+pip install --force-reinstall numpy==1.26.4
 ```
 
-Tested on Windows 10 with python 3.9.12, cmake 3.18.4.post1, face_recognition 1.3.0. Please note this module is, for example, slower on P620 GPU than on a 48 threads CPU. If you install the libs with GPU drivers installed, currently the module will run on GPU.
+Tested on Windows 10 with python 3.9.12, cmake 3.18.4.post1, face_recognition 1.3.0. Note: Make sure you have numpy 1.x installed!
+
+Please note this module is, for example, slower on P620 GPU than on a 48 threads CPU. If you install the libs with GPU drivers installed, currently the module will run on GPU.
 
 #### Wav2Vec2
 
