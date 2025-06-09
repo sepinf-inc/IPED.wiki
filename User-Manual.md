@@ -706,6 +706,30 @@ We strongly recommend using a good GPU to run this **heavy** module. Depending o
 pip install gputil
 pip install faster-whisper
 ```
+
+### ⚠️ Dependency: Visual C++ Redistributable (Windows)
+
+To use the `whisper`, `faster-whisper`, or `whisperx` libraries on **Windows**, you must install the **Visual C++ Redistributable** provided by Microsoft.  
+These libraries rely on native C++ components that require runtime DLLs from this package.
+
+#### ✅ How to install
+
+1. Go to the official Microsoft download page:  
+   👉 [https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist)
+
+2. Download and install the latest version for your system:
+   - `x64` for 64-bit systems (most common)
+   - `x86` for 32-bit systems
+
+3. After installation, restart your terminal or system if needed.
+
+#### 🛠 Common errors if not installed
+
+- `ImportError: DLL load failed`
+- `FileNotFoundError: Could not find module 'ctranslate2.dll'`
+- `Processing Error: Neither 'faster_whisper' nor 'whisperx' python libraries were loaded correctly.`
+
+
 We strongly recommend using a high end GPU to run this **heavy** module. Depending on the model used, your GPU should have GBs of memory, maybe 8GB.
 
 Update in version 4.2.1 or higher: the use of transcription on the GPU must be explicitly enabled in the Whisper configuration section in the "AudioTranscriptConfig.txt" file:
