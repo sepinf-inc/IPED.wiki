@@ -651,9 +651,9 @@ source ~/.venv/IPED/bin/activate
 # check where pip command is located (should be /home/xxxx/.venv/IPED/bin/pip)
 which pip
 
-# install dependencies (examples)
+# install dependencies in the following order (numpy must be installed before jep in order to support NDArray)
+pip install numpy==1.26.4
 pip install jep==4.0.3
-pip install numpy
 ```
 
 Prior to invoke IPED process, you have to setup some environment vars:
