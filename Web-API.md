@@ -47,7 +47,7 @@ Example of a json specifying two source cases:
 ## Selection
 - GET selection - List selected documents
 - PUT selection/add - Add documents to selection. Format: DocIDJSON[]
-- DELETE selection/remove - Remove documents from selection. Format: DocIDJSON[]
+- PUT selection/remove - Remove documents from selection. Format: DocIDJSON[]
 
 # Formats
 
