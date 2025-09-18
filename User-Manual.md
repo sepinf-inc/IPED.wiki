@@ -681,11 +681,10 @@ We recommend using tensorflow on GPU, see the requirements at [tensorflow site](
 
 ```sh
 pip install face_recognition
-pip install opencv-python
-
 # install/update dependencies (numpy 2.x isn't supported)
 # install latest numpy 1.x version
 pip install --force-reinstall numpy==1.26.4
+pip install opencv-python==4.11.0.86
 ```
 
 Tested on Windows 10/11 with python 3.9.12, cmake 3.18.4.post1, face_recognition 1.3.0. Make sure you have numpy <2.x installed.
