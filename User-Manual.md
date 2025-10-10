@@ -691,6 +691,13 @@ Tested on Windows 10/11 with python 3.9.12, cmake 3.18.4.post1, face_recognition
 
 Please note this module is, for example, slower on P620 GPU than on a 48 threads CPU. If you install the libs with GPU drivers installed, currently the module will run on GPU.
 
+#### AgeEstimation
+
+```sh
+pip install transformers
+pip install torch
+```
+
 #### Wav2Vec2
 
 ```sh
