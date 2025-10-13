@@ -670,10 +670,10 @@ Different modules will need different dependencies to be installed, check below:
 
 ```sh
 pip install pillow
-pip install tensorflow
+pip install tensorflow==2.10
 ```
 
-Tested on Windows with python 3.9.12, pillow 8.1.0, keras 2.4.3, tensorflow 2.4.1.
+Tested on Windows with python 3.9.12, pillow 8.1.0, tensorflow 2.10.0.
 
 We recommend using tensorflow on GPU, see the requirements at [tensorflow site](https://www.tensorflow.org/install/gpu). For example, running on a cheap P620 GPU made this module 5x times faster than running on a 48 threads CPU.
 
