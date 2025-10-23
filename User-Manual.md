@@ -130,7 +130,7 @@ If you have the files and want to create your own hash database in this format t
 
 A single SQLite database with all hash sets is used during IPED processing. So, before processing evidences, the user must import hash sets to be used (or use a SQLite already prepared, with all desired hash sets imported). 
 
-<img src="https://github.com/wladimirleite/images/blob/a5b15c1bf43e9058f5aea815a63d01baf8e7355e/IPED/hashes-db.png width="500" />
+<img src="https://github.com/wladimirleite/images/blob/a5b15c1bf43e9058f5aea815a63d01baf8e7355e/IPED/hashes-db.png" width="500" />
 
 In **LocalConfig.txt**, the full path of the hash database can be set in the entry **hashesDB**. It is highly recommended to store it on a fast disk, preferably SSD, and not the same used as "indexTemp", if other disk is available. In **IPEDConfig.txt** it is possible to enable/disable the hash lookup using **enableHashDBLookup**.
 
