@@ -696,6 +696,7 @@ Please note this module is, for example, slower on P620 GPU than on a 48 threads
 ```sh
 pip install transformers
 pip install torch
+pip install torchvision
 ```
 
 #### Wav2Vec2
