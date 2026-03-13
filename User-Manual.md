@@ -698,6 +698,18 @@ pip install transformers
 pip install torch
 ```
 
+#### CSAMDetector
+Detects **Child Sexual Abuse Material (CSAM)** using TensorFlow, PyTorch, or ONNX AI models. 
+
+The required dependencies depend on the model architecture used: **TensorFlow**, **onnxruntime**, or **PyTorch** (with the `timm` library). Note that these models are not included in the default IPED installation, as they are **restricted to Law Enforcement use**; they must be manually installed in the `models` folder of your IPED directory.
+
+To use **ONNX models** (optimized for CPU), simply install the optional Python plugins file already distributed with IPED. To use **PyTorch models with GPU** support, install `pytorch` and `timm` using the commands below, or follow the [official installation guide](https://pytorch.org/get-started/locally/):
+
+```sh
+pip install torch==2.7.1 torchvision==0.22.1 torchaudio==2.7.1 --index-url https://download.pytorch.org/whl/cu128
+pip install timm
+```
+
 #### Wav2Vec2
 
 ```sh
