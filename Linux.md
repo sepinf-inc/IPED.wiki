@@ -12,9 +12,9 @@ To use IPED on a Linux system, it is needed to compile The Sleuthkit Library wit
     ```
     git clone https://github.com/lfcnassif/sleuthkit-APFS.git
     ```
-- IPED-4.x: the following fork is recommended: https://github.com/sepinf-inc/sleuthkit/tree/4.12.0_iped_patch. It is based on sleuthkit-4.12.0, allows to decrypt APFS with non empty passwords, has important fixes for APFS and some optimization patches used by IPED already applied.
+- IPED-4.x: the following fork is recommended: https://github.com/sepinf-inc/sleuthkit/tree/4.15.0_iped_patch. It is based on sleuthkit-4.15.0, allows to decrypt APFS with non empty passwords, has important fixes for APFS and some optimization patches used by IPED already applied.
     ```
-    git clone -b 4.12.0_iped_patch https://github.com/sepinf-inc/sleuthkit
+    git clone -b 4.15.0_iped_patch https://github.com/sepinf-inc/sleuthkit
     ```
 After cloning do:
 ```
