@@ -679,17 +679,12 @@ We recommend using tensorflow on GPU, see the requirements at [tensorflow site](
 
 #### FaceRecognition
 
-```sh
-pip install face_recognition
-# install/update dependencies (numpy 2.x isn't supported)
-# install latest numpy 1.x version
-pip install --force-reinstall numpy==1.26.4
-pip install opencv-python==4.11.0.86
-```
+To enable Face Recognition support, follow these steps:
 
-Tested on Windows 10/11 with python 3.9.12, cmake 3.18.4.post1, face_recognition 1.3.0. Make sure you have numpy <2.x installed.
+1. Download the zip package:
+   [IPED-4.3.x_plugins_Whisper_FaceRecognition_AgeClassifier_Win64_CPU.zip](https://github.com/sepinf-inc/IPED/releases/download/4.3.1/IPED-4.3.x_plugins_Whisper_FaceRecognition_AgeClassifier_Win64_CPU.zip)
 
-Please note this module is, for example, slower on P620 GPU than on a 48 threads CPU. If you install the libs with GPU drivers installed, currently the module will run on GPU.
+2. Extract the archive and copy/move the `python` folder into your IPED installation directory .
 
 #### AgeEstimation
 
