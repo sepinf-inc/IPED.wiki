@@ -688,12 +688,12 @@ To enable Face Recognition support, follow these steps:
 
 #### AgeEstimation
 
-To enable Face Recognition support, follow these steps:
+To enable Age Estimation support, follow these steps:
 
 1. Download the zip package:
    [IPED-4.3.x_plugins_Whisper_FaceRecognition_AgeClassifier_Win64_CPU.zip](https://github.com/sepinf-inc/IPED/releases/download/4.3.1/IPED-4.3.x_plugins_Whisper_FaceRecognition_AgeClassifier_Win64_CPU.zip)
 
-2. Extract the archive and copy/move the `python` folder into your IPED installation directory (overwriting or merging files if prompted).
+2. Extract the archive and copy/move the `python` folder into your IPED installation directory .
 
 #### CSAMDetector
 Detects **Child Sexual Abuse Material (CSAM)** using TensorFlow, PyTorch, or ONNX AI models. 
