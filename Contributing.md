@@ -1,6 +1,8 @@
-All pull requests will be appreciated! There are lots of areas for contributing: user guide, documentation, bug reports, unit tests (we have very few), translation of old portuguese code, bug fixes...
+Contributions and pull requests are always welcome! There are plenty of ways to help: improving the user guide and documentation, reporting bugs, writing unit tests (we have very few), translating older Portuguese code, fixing bugs, etc.
 
-Please, before start working, check if an issue already exists and if someone else is already working on it. If not, create an issue if it does not exist and/or tell you are going to start working on it to avoid duplicate efforts.
+Before you start coding:
+- Check if an issue already exists and whether someone is already assigned or working on it.
+- **For non-trivial features, please create an issue first to outline your idea and discuss it before opening a PR.** This ensures alignment with the project's architecture and goals, and helps avoid wasted or duplicate effort.
 
 Use 4 spaces indentation in your PRs. If you use eclipse, [this](files/iped-eclipse-style.xml "eclipse code style") code style definition should be used.
 
