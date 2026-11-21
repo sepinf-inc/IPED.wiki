@@ -4,7 +4,7 @@ IPED is a multi-module Maven project. The Eclipse project files (`.project`, `.c
 
 Several modules (`iped-viewers`, `iped-geo`, `iped-app`) use JavaFX, which is not part of a regular JDK. Install the **Full** package of BellSoft Liberica JDK, which bundles JavaFX:
 
-- Download it from https://bell-sw.com/pages/downloads/, selecting the Java version required by IPED (see [Building](README.md#building)) and the package **Full JDK**. The "Standard" package does not include JavaFX.
+- Download it from https://bell-sw.com/pages/downloads/, selecting the Java version required by IPED (see [Building](https://github.com/sepinf-inc/IPED#building)) and the package **Full JDK**. The "Standard" package does not include JavaFX.
 
 On Debian, Ubuntu and derived Linux distributions it can be installed with `apt` instead:
 
@@ -33,7 +33,7 @@ Step 4 is needed because the imported projects are bound to an execution environ
 
 ## 4. Import the project
 
-1. Clone the repository (see [Building](README.md#building)).
+1. Clone the repository (see [Building](https://github.com/sepinf-inc/IPED#building)).
 2. In Eclipse, choose `File > Import... > Maven > Existing Maven Projects`.
 3. Set `Root Directory` to the folder of the clone, keep all the modules selected and click `Finish`.
 
@@ -45,7 +45,7 @@ The generated project files keep the Java version and the dependencies of the mo
 
 ## Running IPED
 
-The Eclipse build only compiles the classes. To get a runnable IPED, with its libraries, configuration files and tools, build it with Maven as described in [Building](README.md#building) and use the snapshot created in the `target/release` folder.
+The Eclipse build only compiles the classes. To get a runnable IPED, with its libraries, configuration files and tools, build it with Maven as described in [Building](https://github.com/sepinf-inc/IPED#building) and use the snapshot created in the `target/release` folder.
 
 ## Debugging a processing
 
