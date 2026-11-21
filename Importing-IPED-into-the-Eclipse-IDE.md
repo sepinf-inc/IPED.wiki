@@ -1,5 +1,3 @@
-# Importing IPED into the Eclipse IDE
-
 IPED is a multi-module Maven project. The Eclipse project files (`.project`, `.classpath` and `.settings`) are not versioned: Eclipse generates them from the `pom.xml` files when the project is imported.
 
 ## 1. Install a JDK with JavaFX
